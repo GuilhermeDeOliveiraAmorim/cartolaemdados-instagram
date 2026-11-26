@@ -25,7 +25,7 @@ Regras do conteúdo (as mesmas do site):
 - Times de especialistas só aparecem agregados (mediana e contagem), nunca com nome de time ou autor.
 - Ausência de dado aparece como `–`, nunca como `0`.
 - Sem travessão em nenhum texto (a legenda com travessão derruba a geração).
-- Sem escudos ou fotos da Globo: só siglas dos clubes.
+- Sem escudos ou fotos da Globo. Clube por sigla ou pelo nome, e a hashtag do clube pode ir na legenda.
 
 ## Fluxo
 

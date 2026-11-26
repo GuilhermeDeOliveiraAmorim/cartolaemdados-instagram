@@ -22,7 +22,7 @@ Elementos que aparecem em toda peça e fazem o perfil ser reconhecido sem logo:
 - Caneta azul para tudo que é previsto; preto (bola cheia) para o real
 - Topo com "Cartola em Dados" e "Rodada N · temporada" sobre fio preto; rodapé com o domínio e a paginação "arraste →"
 - Capitão marcado com círculo amarelo de borda preta
-- Só siglas dos clubes, sem escudo ou foto
+- Clube por sigla ou pelo nome por extenso, nunca escudo ou foto
 
 ## Grade padrão
 - Feed 4:5, 1080 x 1350 px
