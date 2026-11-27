@@ -121,7 +121,7 @@ episodios:
   # ---------------------------------------------------------------- grade, 2
   - id: goleiro-fantasma
     formato: reel
-    grade: "sex 18/12/2026, 12:00"
+    grade: "reserva (bloqueado: recorte a confirmar)"
     pergunta: "Goleiro que não joga para o reserva entrar: vale?"
     hooks:
       vencedor: "Goleiro que não joga para o reserva entrar: vale?"
@@ -161,7 +161,7 @@ episodios:
           campos:
             chapeu: "A jogada"
             titulo: "O goleiro fantasma"
-            texto: "No gol, um goleiro que não vai jogar. No banco, o titular de verdade. Os 9 cartoleiros que acompanhamos fizeram isso em 19% das rodadas 2 a 28 de 2026."
+            texto: "No gol, um goleiro que não vai jogar. No banco, o titular de verdade. Os 9 cartoleiros que acompanhamos fizeram isso em A VERIFICAR (19%) das rodadas 2 a 28 de 2026."
           acao_visual: "Fusão curta (0,3 s)."
           nota_de_corte: "Sai quando o 19% foi lido."
         - n: 3
@@ -173,9 +173,9 @@ episodios:
             selo: "Simulação no histórico"
             itens:
               - {rotulo: "Um gol", sub: "tabela do Cartola", valor: 8, texto: "8", classe: fraco}
-              - {rotulo: "Goleiro fantasma", sub: "por rodada, na simulação", valor: 0.15, texto: "0,15"}
-              - {rotulo: "Os 9 cartoleiros", sub: "o que ganharam por rodada", valor: 0.02, texto: "0,02"}
-            nota: "Simulação no histórico do Cartola."
+              - {rotulo: "Goleiro fantasma", sub: "A VERIFICAR", valor: 0.15, texto: "0,15"}
+              - {rotulo: "Os 9 cartoleiros", sub: "A VERIFICAR", valor: 0.02, texto: "0,02"}
+            nota: "A VERIFICAR: Simulação no histórico do Cartola."
           revelar: "revelados 0 (1,0 s), 1 (1,2 s), 2 (1,2 s), 3 (2,2 s). Uma barra por vez, como o halteres do reel-previsto-real."
           acao_visual: "O gol aparece primeiro para dar a régua; as duas barras seguintes quase não aparecem. A virada é visual."
           nota_de_corte: "Corte seco entre revelações; fusão só na entrada."
@@ -199,9 +199,9 @@ episodios:
     legenda: |
       Goleiro que não joga para o reserva entrar: vale? A gente fez a conta.
 
-      Os 9 cartoleiros que acompanhamos fizeram o goleiro fantasma em 19% das rodadas 2 a 28 de 2026. O titular de verdade fica no banco e só entra se pontuar.
+      Os 9 cartoleiros que acompanhamos fizeram o goleiro fantasma em A VERIFICAR (19%) das rodadas 2 a 28 de 2026. O titular de verdade fica no banco e só entra se pontuar.
 
-      Na simulação com o histórico, a jogada vale 0,15 ponto por rodada, e os 9 ganharam só 0,02 por rodada com ela. Uma falta sofrida dá 0,5.
+      Na simulação com o histórico, a jogada vale A VERIFICAR (0,15) ponto por rodada, e os 9 ganharam só A VERIFICAR (0,02) por rodada com ela. Uma falta sofrida dá 0,5.
 
       Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
 
@@ -216,6 +216,7 @@ episodios:
       - {valor: "só escala provável", o_que: "candidatos do modelo são os prováveis (sem número)", fonte: "seção 7, 'Estudo dos 9 times' ('o modelo escolhendo só entre os prováveis'); no código, rodada.py filtra status Provável", ref: 333}
     divergencias:
       - "A ficha e o exemplo do tom de voz dizem 'testamos nas temporadas passadas: vale 0,15'. O README diz 'no histórico' dentro do estudo das rodadas 2 a 28 de 2026, sem dizer qual histórico. Usei 'simulação no histórico' e não 'temporadas passadas'. Confirmar o recorte com o data-scientist."
+      - "BLOQUEIA (2026-11-27): o data-scientist não confirmou o recorte do 0,15 no histórico, nem o dos 19% e do 0,02. Os campos com esses números (cena 2, barras da cena 3, nota da cena 3 e legenda) estão marcados 'A VERIFICAR' e a geração falha até a confirmação. O episódio saiu da grade: o 18/12 passou para o `luxo`."
 
   # ---------------------------------------------------------------- grade, 3
   - id: capitao
@@ -933,7 +934,7 @@ episodios:
   # ================================================================ reserva
   - id: luxo
     formato: carrossel
-    grade: "reserva"
+    grade: "sex 18/12/2026, 12:00"
     pergunta: "Reserva de Luxo no gol ou no ataque?"
     hooks:
       vencedor: "Reserva de Luxo no gol ou no ataque?"
