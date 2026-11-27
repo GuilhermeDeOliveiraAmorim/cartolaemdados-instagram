@@ -5,6 +5,8 @@
   python gerar.py time-modelo --rodada 34  # uma pauta só
   python gerar.py pos --pr                 # gera, commita numa branch e abre o PR de aprovação
   python gerar.py pre --quando "2026-11-14 12:00"
+  python gerar.py testamos --episodio mando                # entressafra: sem rodada, na data da grade
+  python gerar.py apresentacao --variante volta --quando "2027-03-30 18:00"
 
 O merge do PR em main é a aprovação. O GitHub Actions publica no horário.
 """
@@ -50,7 +52,7 @@ def _renderizar(spec, p):
 
 def gerar_post(nome, t, n, opcoes):
     spec = PAUTAS[nome].montar(t, n, opcoes)
-    post_id = f"{t}-{n:02d}-{spec['pauta']}"
+    post_id = spec.get("id") or f"{t}-{n:02d}-{spec['pauta']}"
     p = fila.pasta(post_id)
     if (p / "publicado.json").exists():
         print(f"  {post_id}: já publicado, não regero")
@@ -63,7 +65,7 @@ def gerar_post(nome, t, n, opcoes):
     if exp and ag >= exp:
         print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")
     fila.gravar_json(p, "post.json", {
-        "id": post_id, "pauta": spec["pauta"], "temporada": t, "rodada": n, **midia,
+        "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": n, **midia,
         "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
         "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
         "depende_de": f"{t}-{n:02d}-{spec['depende_de']}" if spec.get("depende_de") else None,
@@ -84,12 +86,14 @@ def git(*args, **kw):
 def abrir_pr(ids, t, n, momento):
     repo = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
                           cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()
-    branch = f"post/{t}-{n:02d}-{momento}-{datetime.now():%H%M}"
+    # Sem rodada (entressafra), o post é identificado pelo próprio id.
+    branch = f"post/{t}-{n:02d}-{momento}-{datetime.now():%H%M}" if n else f"post/{ids[0]}-{datetime.now():%H%M}"
+    assunto = f"posts da rodada {n} ({momento})" if n else f"post {', '.join(ids)}"
     base = git("rev-parse", "--abbrev-ref", "HEAD")
     git("switch", "-c", branch)
     try:
         git("add", *[f"fila/{i}" for i in ids])
-        git("commit", "-m", f"chore(fila): posts da rodada {n} ({momento})")
+        git("commit", "-m", f"chore(fila): {assunto}")
         git("push", "-u", "origin", branch)
         corpo = []
         for i in ids:
@@ -107,7 +111,7 @@ def abrir_pr(ids, t, n, momento):
                 corpo.append("\nStory não tem legenda.\n")
         corpo.append("Merge = aprovação. O Actions publica no horário agendado.")
         url = subprocess.run(["gh", "pr", "create", "--base", "main", "--head", branch,
-                              "--title", f"Posts da rodada {n} ({momento})", "--body", "\n".join(corpo)],
+                              "--title", assunto[0].upper() + assunto[1:], "--body", "\n".join(corpo)],
                              cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()
         print(url)
     finally:
@@ -121,6 +125,8 @@ def main():
     ap.add_argument("--rodada", type=int)
     ap.add_argument("--quando", help="horário de Brasília, AAAA-MM-DD HH:MM (padrão: o de cada pauta)")
     ap.add_argument("--media-cartola", type=float, help="média do Cartola na rodada (aparece no app)")
+    ap.add_argument("--episodio", help="testamos: id do episódio em conteudo/testamos.yaml")
+    ap.add_argument("--variante", help="apresentacao: entressafra (carrossel, padrão) ou volta (reel)")
     ap.add_argument("--forcar", action="store_true", help="gera mesmo fora do momento certo (para teste)")
     ap.add_argument("--pr", action="store_true", help="commita numa branch e abre o PR de aprovação")
     a = ap.parse_args()
@@ -128,16 +134,19 @@ def main():
     nomes = PRE if a.o_que == "pre" else POS if a.o_que == "pos" else [a.o_que]
     if any(x not in PAUTAS for x in nomes):
         sys.exit(f"pauta desconhecida: {a.o_que}")
-    n = a.rodada or fonte.ultima_rodada(a.temporada)
-    opcoes = {"forcar": a.forcar, "media_cartola": a.media_cartola,
+    sem_rodada = all(getattr(PAUTAS[x], "SEM_RODADA", False) for x in nomes)
+    n = None if sem_rodada else a.rodada or fonte.ultima_rodada(a.temporada)
+    opcoes = {"forcar": a.forcar, "media_cartola": a.media_cartola, "episodio": a.episodio, "variante": a.variante,
               "quando": datetime.strptime(a.quando, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO) if a.quando else None}
-    print(f"rodada {n} de {a.temporada}")
+    print("sem rodada (entressafra)" if sem_rodada else f"rodada {n} de {a.temporada}")
     ids = []
     for nome in nomes:
         try:
             pid = gerar_post(nome, a.temporada, n, opcoes)
         except fonte.ErroFonte as e:
             print(f"  {nome}: {e}")
+            if len(nomes) == 1:
+                sys.exit(1)
             continue
         if pid:
             ids.append(pid)
