@@ -34,7 +34,7 @@ serie:
   # Slide 5 do carrossel e última cena do reel: só o título (pergunta para comentário) muda por episódio.
   cta_padrao:
     template: cta.html
-    chapeu: "Série Testamos"
+    chapeu: "Sua vez"
     texto: "Os testes, inclusive os que deram errado, estão no site, em Como funciona."
     itens: []
   # Parágrafo fixo da legenda, antes da pergunta final.
