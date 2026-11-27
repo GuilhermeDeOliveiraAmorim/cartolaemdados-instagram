@@ -7,7 +7,9 @@
 #   `ref` é a linha do README em 2026-11-26, só para achar rápido). O revisor-senior confere cada um antes do merge.
 # * Frase com número de simulação leva "simulação" ou "testamos nas temporadas passadas" na mesma frase.
 #   Número observado nos times reais (os 9 cartoleiros) não é simulação; o do modelo nesse estudo é.
-# * Os 9 times são sempre "os 9 cartoleiros que acompanhamos", sem nome.
+# * Os 9 times são sempre "os 9 cartoleiros que acompanhamos", sem nome. "9 cartoleiros" ou "os 9" só no slide
+#   ou cena (e no texto alternativo dele) que já traz "que acompanhamos"; "os cartoleiros" sozinho generaliza.
+# * Diferença a menos de 2 erros-padrão sai como "cabe no acaso" no mesmo slide e na legenda.
 # * `campos` são as variáveis do template, com os nomes que o template usa. `alt` é o texto alternativo do slide.
 # * `barras.html`: `valor` é o número do gráfico (ponto decimal), `texto` é o que aparece escrito.
 # * Nada de travessão. Ausência de dado é "–".
@@ -19,7 +21,7 @@
 #   [x] voz ativa, frases curtas; "você" só em pergunta e convite (tom-de-voz.md)
 #   [x] jargão traduzido pelo glossário (teto, backtest, ensemble, erro-padrão e correlação não aparecem)
 #   [~] um único CTA: a ficha pede convite para o site e pergunta para comentário no último slide.
-#       A pergunta é o CTA; o site entra como informação ("estão no Laboratório"), sem imperativo,
+#       A pergunta é o CTA; o site entra como informação ("estão no site, em Como funciona"), sem imperativo,
 #       porque o tom proíbe ordem ("escale", "não deixe de").
 #   [x] as duas primeiras linhas da legenda funcionam antes do "mais": pergunta + resposta curta
 #   [x] nada que o perfil não possa provar: cada número tem fonte; o que não tem fonte ficou de fora
@@ -33,10 +35,10 @@ serie:
   cta_padrao:
     template: cta.html
     chapeu: "Série Testamos"
-    texto: "Todos os testes, inclusive os que deram errado, estão no Laboratório do site."
+    texto: "Os testes, inclusive os que deram errado, estão no site, em Como funciona."
     itens: []
   # Parágrafo fixo da legenda, antes da pergunta final.
-  legenda_convite: "Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio)."
+  legenda_convite: "Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio)."
 
 episodios:
 
@@ -95,7 +97,7 @@ episodios:
         alt: "O que ficou: o modelo usa a média junto com forma recente, adversário, mando e quanto o jogador pode fazer se der tudo certo."
       - template: cta.html
         campos: {titulo: "Você escala pela média?"}
-        alt: "Convite: todos os testes, inclusive os que deram errado, no Laboratório do site cartolaemdados.com.br. Você escala pela média?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site cartolaemdados.com.br, em Como funciona. Você escala pela média?"
     legenda: |
       Escalar pela média do jogador funciona? A gente testou nas temporadas passadas.
 
@@ -103,7 +105,7 @@ episodios:
 
       A média entra no modelo, mas junto com a forma recente, o adversário e o jogo em casa ou fora.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você escala pela média? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -174,7 +176,7 @@ episodios:
             itens:
               - {rotulo: "Um gol", sub: "tabela do Cartola", valor: 8, texto: "8", classe: fraco}
               - {rotulo: "Goleiro fantasma", sub: "A VERIFICAR", valor: 0.15, texto: "0,15"}
-              - {rotulo: "Os 9 cartoleiros", sub: "A VERIFICAR", valor: 0.02, texto: "0,02"}
+              - {rotulo: "Os 9 cartoleiros", sub: "que acompanhamos · A VERIFICAR", valor: 0.02, texto: "0,02"}
             nota: "A VERIFICAR: Simulação no histórico do Cartola."
           revelar: "revelados 0 (1,0 s), 1 (1,2 s), 2 (1,2 s), 3 (2,2 s). Uma barra por vez, como o halteres do reel-previsto-real."
           acao_visual: "O gol aparece primeiro para dar a régua; as duas barras seguintes quase não aparecem. A virada é visual."
@@ -203,7 +205,7 @@ episodios:
 
       Na simulação com o histórico, a jogada vale A VERIFICAR (0,15) ponto por rodada, e os 9 ganharam só A VERIFICAR (0,02) por rodada com ela. Uma falta sofrida dá 0,5.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você já escalou goleiro fantasma? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -261,7 +263,7 @@ episodios:
           campos:
             chapeu: "O que a gente testou"
             titulo: "7 regras contra a do modelo"
-            texto: "Maior projeção, mais caro, só atacantes, atacantes e meias, mais gols e assistências e duas misturas de projeção e máximo. Nenhuma ganhou nos dois anos."
+            texto: "Quem o modelo espera que faça mais, o mais caro, só atacantes, atacantes e meias, a maior média de gols e assistências e mais duas contas do modelo. Nenhuma ganhou nos dois anos."
             nota: "A maioria perdeu de 0,1 a 0,6 ponto por rodada na simulação."
           acao_visual: "Fusão curta."
           nota_de_corte: "Sai depois da nota."
@@ -273,7 +275,7 @@ episodios:
             titulo: "Pontos do capitão"
             selo: "Rodadas 2 a 28 de 2026"
             itens:
-              - {rotulo: "9 cartoleiros", sub: "91% dos capitães eram atacantes", valor: 7.3, texto: "7,3"}
+              - {rotulo: "9 cartoleiros", sub: "que acompanhamos · 91% atacantes", valor: 7.3, texto: "7,3"}
               - {rotulo: "Modelo", sub: "simulação · 77% atacantes", valor: 7.4, texto: "7,4"}
             nota: "Pontos sem o 1,5× da braçadeira. Modelo em simulação."
           revelar: "revelados 0 (1,0 s), 1 (1,2 s), 2 (2,2 s)."
@@ -299,13 +301,13 @@ episodios:
     legenda: |
       Qual o melhor jeito de escolher capitão? A gente testou 7.
 
-      Maior projeção, mais caro, só atacantes, atacantes e meias, mais gols e assistências e duas misturas entre o que o modelo espera e o máximo que o jogador pode fazer. Testamos nas temporadas passadas, em 2025 e 2026: nenhuma regra ganhou da do modelo nos dois anos, e na simulação a maioria perdeu de 0,1 a 0,6 ponto por rodada.
+      Quem o modelo espera que faça mais, o mais caro, só atacantes, atacantes e meias, a maior média de gols e assistências e mais duas contas do próprio modelo. Testamos nas temporadas passadas, em 2025 e 2026: nenhuma regra ganhou da do modelo nos dois anos, e na simulação a maioria perdeu de 0,1 a 0,6 ponto por rodada.
 
       Entre os 9 cartoleiros que acompanhamos, 91% dos capitães foram atacantes e fizeram 7,3 pontos, sem contar a braçadeira. Na simulação, o capitão do modelo fez 7,4, e 77% deles foram atacantes. Empate.
 
       Na simulação, acertar sempre o capitão que mais pontuou daria uns 4 pontos a mais por rodada. Só que ninguém sabe antes quem é.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Como você escolhe o capitão? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -320,6 +322,7 @@ episodios:
       - "A ficha diz 'nenhuma ganhou do maior teto'. O README diz 'nenhuma ganhou do maior teto nos dois anos' (2025 e 2026, regra antiga). O texto leva o 'nos dois anos'."
       - "O README tem mais duas regras de capitão fora das 7: 'capitão com regularidade' (H3, rejeitada, de -0,14 a +0,10) e 'capitão só entre atacantes' no bloco do Luxo (+0,16 e +0,15 sobre o maior teto, negativo em 1 de 4 combinações; não entrou). Nenhuma muda a conclusão; ficaram fora para não confundir a conta de 7."
       - "7,3 e 7,4 vêm de outro recorte (rodadas 2 a 28 de 2026) que as 7 regras (2025 e 2026). Cada cena leva o seu rótulo."
+      - "Revisão (2026-11-27): 'projeção' virou 'quem o modelo espera que faça mais' (glossário). 'Objetivo' e 'teto 75' ficaram como 'mais duas contas do modelo': o README só lista os nomes e não define o teto 75, então o texto não descreve como elas funcionam."
 
   # ---------------------------------------------------------------- grade, 4
   - id: mando
@@ -375,7 +378,7 @@ episodios:
         alt: "O que ficou: o mando entrou no modelo. Jogador provável faz em média 3,89 em casa e 3,10 fora."
       - template: cta.html
         campos: {titulo: "Você olha o mando antes de escalar?"}
-        alt: "Convite: todos os testes no Laboratório do site. Você olha o mando antes de escalar?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Você olha o mando antes de escalar?"
     legenda: |
       Jogar em casa conta? Conta, e entrou no modelo.
 
@@ -383,7 +386,7 @@ episodios:
 
       Testamos nas temporadas passadas: na simulação de 2025, o time com o mando fez 7,2 pontos a mais por rodada e ganhou em 24 de 36 rodadas. Na simulação de 2026, fez 2,9 a mais e ganhou em 13 de 26, uma diferença que cabe no acaso.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você olha o mando antes de escalar? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -418,7 +421,7 @@ episodios:
         - "Limite por clube: testamos"
         - "Clássico pede time empilhado?"
     roteiro:
-      valor_que_muda: "Crença de que limitar por clube protege o time → em todos os 8 testes o time fez menos pontos e o risco quase não caiu."
+      valor_que_muda: "Crença de que limitar por clube protege o time → em todos os 8 testes o time fez menos pontos e, com até 3 por clube, o sobe e desce quase não mudou."
       fala: "Sem fala (faixa silenciosa)."
       tres_primeiros_segundos: "Pergunta que divide opinião. A cena 2 abre com um caso real do próprio modelo, o que prova que o perfil mostra os próprios exageros."
       cenas:
@@ -453,7 +456,7 @@ episodios:
               - {rotulo: "Até 3 por clube", sub: "o pior caso", valor: -4.7, texto: "-4,7", classe: neg}
               - {rotulo: "Até 2 por clube", sub: "o melhor caso", valor: -2.3, texto: "-2,3", classe: neg}
               - {rotulo: "Até 2 por clube", sub: "o pior caso", valor: -9.2, texto: "-9,2", classe: neg}
-            nota: "Simulação. Com até 3, em dois casos a diferença cabe no acaso."
+            nota: "Simulação. Parte das diferenças cabe no acaso; nenhuma foi a favor."
           revelar: "revelados 0 (1,0 s), 1 a 3 (1,2 s cada), 4 (2,2 s)."
           acao_visual: "Barras vermelhas crescendo para a esquerda; a última é a maior."
           nota_de_corte: "Corte seco entre revelações."
@@ -463,7 +466,7 @@ episodios:
           campos:
             chapeu: "O que ficou no modelo"
             titulo: "Sem limite por clube"
-            texto: "Nos 8 testes o time fez menos pontos, e o sobe e desce da pontuação quase não mudou. O modelo segue livre para repetir clube."
+            texto: "Nos 8 testes o time fez menos pontos. Com até 3 por clube, o sobe e desce da pontuação quase não mudou. O modelo segue livre para repetir clube."
           acao_visual: "Fusão curta."
           nota_de_corte: "3,5 s."
         - n: 5
@@ -477,26 +480,26 @@ episodios:
     legenda: |
       Encher o time de um clube só dá certo? Na rodada 30 de 2026, o modelo escalou 3 jogadores e o técnico do Flamengo para o Fla-Flu, mais o goleiro no banco.
 
-      Testamos nas temporadas passadas limitar o time a 3 e a 2 jogadores por clube. Na simulação de 2025 e 2026, o time fez menos pontos nos 8 testes: com até 3, de 0,2 a 4,7 a menos por rodada; com até 2, de 2,3 a 9,2 a menos.
+      Testamos nas temporadas passadas limitar o time a 3 e a 2 jogadores por clube. Na simulação de 2025 e 2026, o time fez menos pontos nos 8 testes: com até 3, de 0,2 a 4,7 a menos por rodada; com até 2, de 2,3 a 9,2 a menos. Parte dessas diferenças cabe no acaso, mas nenhuma foi a favor.
 
-      O sobe e desce da pontuação quase não mudou. Por isso o modelo segue sem limite por clube.
+      Com até 3 por clube, o sobe e desce da pontuação quase não mudou. Por isso o modelo segue sem limite por clube.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Quantos do mesmo clube você escala? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
       - {valor: "rodada 30 de 2026, Fla-Flu", o_que: "gatilho do teste", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro parágrafo", ref: 380}
-      - {valor: "3 jogadores + técnico titulares, goleiro no banco", o_que: "composição do time publicado", fonte: "não é do README: ../cartola/content/rodadas/2026-30.json (Carrascal MEI, Samuel Lino ATA, Pedro ATA, Leonardo Jardim TEC titulares; Rossi GOL reserva), igual a dados_api/2026/rodada-30/modelo/*/escalacao.csv", ref: null}
+      - {valor: "3 jogadores + técnico titulares, goleiro no banco", o_que: "composição do time publicado", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro parágrafo ('4 titulares do Flamengo, contando o técnico, mais o goleiro Rossi no banco'); confere com ../cartola/content/rodadas/2026-30.json (Carrascal MEI, Samuel Lino ATA, Pedro ATA, Leonardo Jardim TEC titulares; Rossi GOL reserva)", ref: 380}
       - {valor: "3 e 2", o_que: "limites testados (L), contando técnico", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro parágrafo", ref: 380}
       - {valor: "8 testes", o_que: "2 limites × 2 anos × 2 ensembles, todos negativos", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', tabela e primeiro item", ref: 393}
       - {valor: "-0,2 a -4,7", o_que: "faixa com L = 3 (-0,22; -3,35; -2,36; -4,74)", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', tabela, linhas L = 3", ref: 384}
       - {valor: "-2,3 a -9,2", o_que: "faixa com L = 2 (-3,95; -9,22; -2,34; -7,66)", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', tabela, linhas L = 2, e primeiro item", ref: 393}
-      - {valor: "dois casos no acaso", o_que: "L = 3 empata dentro da margem em 2026 (0 a 4) e 2025 (5 a 9)", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro item", ref: 393}
-      - {valor: "sobe e desce quase não mudou", o_que: "desvio-padrão cai no máximo 1,5 pt com L = 3", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro item", ref: 393}
+      - {valor: "parte cabe no acaso; nenhuma a favor", o_que: "5 das 8 diferenças a menos de 2 erros-padrão (L = 3: -0,22 ± 1,90, -2,36 ± 2,11, -3,35 ± 1,76; L = 2: -2,34 ± 1,88, -3,95 ± 2,18); as 8 são negativas", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', tabela, coluna Diferença", ref: 384}
+      - {valor: "com até 3, sobe e desce quase não mudou", o_que: "desvio-padrão cai no máximo 1,5 pt com L = 3 (com L = 2 cai até 2,7, de 17,7 para 15,0); por isso a frase fica só no até 3", fonte: "seção 7, bloco 'Limite de jogadores por clube no otimizador', primeiro item e coluna dp da tabela", ref: 393}
     divergencias:
-      - "README e ficha dizem '5 do Flamengo, com o técnico'. O diário publicado da rodada 30 (e as duas execuções do modelo em dados_api) tem 4 titulares do Flamengo contando o técnico (Carrascal, Samuel Lino, Pedro e Leonardo Jardim) e o goleiro Rossi no banco. Os 5 só fecham contando o reserva. O texto diz '3 jogadores e o técnico, mais o goleiro no banco'. Vale corrigir a frase no README."
+      - "Resolvida: o README (PR #25 do cartola-dados) passou a dizer '4 titulares do Flamengo, contando o técnico, mais o goleiro Rossi no banco', igual ao diário. A ficha ainda diz '5 do Flamengo, com o técnico'; o texto segue o README."
       - "A ficha e o exemplo do tom de voz falam em '8 simulações'. São 8 combinações (2 limites × 2 anos × 2 ensembles); no texto ficou '8 testes'."
-      - "A ficha diz que todas perderam 'de 0,2 a 9,2'. Correto, mas com até 3 dois casos cabem no acaso; o slide diz isso."
+      - "A ficha diz que todas perderam 'de 0,2 a 9,2'. Correto, mas 5 das 8 diferenças (3 com até 3 e 2 com até 2) cabem no acaso; o slide e a legenda dizem isso sem contar quantas."
 
   # ---------------------------------------------------------------- grade, 6
   - id: consenso
@@ -526,14 +529,14 @@ episodios:
           chapeu: "Pergunta de cartoleiro"
           titulo: "O jogador que todo mundo escala"
           marca: "rende mais?"
-          selo: {etiqueta: "O que a gente olhou", texto: "9 cartoleiros · rodadas 2 a 28 de 2026"}
-        alt: "Capa: o jogador que todo mundo escala rende mais? Olhamos 9 cartoleiros nas rodadas 2 a 28 de 2026."
+          selo: {etiqueta: "Rodadas 2 a 28 de 2026", texto: "9 cartoleiros que acompanhamos"}
+        alt: "Capa: o jogador que todo mundo escala rende mais? Olhamos os 9 cartoleiros que acompanhamos, nas rodadas 2 a 28 de 2026."
       - template: texto.html
         campos:
           chapeu: "O que a gente testou"
           titulo: "Os escolhidos por 5 ou mais"
           texto: "Em cada rodada, a gente separou os jogadores que pelo menos 5 dos 9 cartoleiros que acompanhamos escalaram e comparou com os do modelo, em simulação."
-        alt: "O teste: jogadores escalados por 5 ou mais dos 9 cartoleiros contra os escolhidos pelo modelo em simulação."
+        alt: "O teste: jogadores escalados por 5 ou mais dos 9 cartoleiros que acompanhamos contra os escolhidos pelo modelo em simulação."
       - template: barras.html
         campos:
           chapeu: "O resultado"
@@ -543,24 +546,24 @@ episodios:
             - {rotulo: "5 ou mais dos 9", sub: "cartoleiros que acompanhamos", valor: 6.7, texto: "6,7"}
             - {rotulo: "Modelo", sub: "simulação", valor: 5.5, texto: "5,5", classe: fraco}
           nota: "Aqui o modelo perdeu."
-        alt: "Gráfico de barras: escalados por 5 ou mais dos 9 cartoleiros fizeram 6,7 pontos; escolhidos pelo modelo em simulação, 5,5."
+        alt: "Gráfico de barras: escalados por 5 ou mais dos 9 cartoleiros que acompanhamos fizeram 6,7 pontos; escolhidos pelo modelo em simulação, 5,5."
       - template: texto.html
         campos:
           chapeu: "O que fica"
           titulo: "Essa o modelo perdeu"
-          texto: "Na simulação, o modelo esperava 5,6 pontos desses jogadores e escalou eles em metade das rodadas. Usar quem os cartoleiros escalam é um dos próximos testes."
+          texto: "Na simulação, o modelo esperava 5,6 pontos desses jogadores e escalou eles em metade das rodadas. Usar os mais escalados do Cartola na previsão é um dos próximos testes."
         alt: "O que fica: o modelo esperava 5,6 desses jogadores e só os escalou em metade das rodadas. Popularidade é um dos próximos testes."
       - template: cta.html
         campos: {titulo: "Você segue o consenso?"}
-        alt: "Convite: todos os testes no Laboratório do site. Você segue o consenso?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Você segue o consenso?"
     legenda: |
       O jogador que todo mundo escala rende mais? Rende, e aqui o modelo perdeu.
 
       Nas rodadas 2 a 28 de 2026, os jogadores escalados por pelo menos 5 dos 9 cartoleiros que acompanhamos fizeram 6,7 pontos. Na simulação, os escolhidos pelo modelo fizeram 5,5.
 
-      Na simulação, o modelo esperava 5,6 desses jogadores e escalou eles em metade das rodadas. Usar quem os cartoleiros escalam é um dos próximos testes.
+      Na simulação, o modelo esperava 5,6 desses jogadores e escalou eles em metade das rodadas. Usar os mais escalados do Cartola na previsão é um dos próximos testes.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você segue o consenso? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -574,14 +577,14 @@ episodios:
   - id: quem-joga
     formato: reel
     grade: "sex 26/02/2027, 12:00"
-    pergunta: "Por que os cartoleiros fizeram mais que o modelo?"
+    pergunta: "Como 9 cartoleiros que acompanhamos bateram o modelo?"
     hooks:
-      vencedor: "Por que os cartoleiros fizeram mais que o modelo?"
+      vencedor: "Como 9 cartoleiros que acompanhamos bateram o modelo?"
       reservas:
         - "85,0 contra 79,0. Metade da diferença é saber quem joga."
         - "O modelo perdeu para os cartoleiros. A gente foi ver por quê."
       por_que:
-        - "Vencedor: admite a derrota na capa e promete o motivo; curiosidade e credibilidade juntas."
+        - "Vencedor: admite a derrota na capa e promete o motivo; curiosidade e credibilidade juntas. Nomeia os 9 em 53 caracteres (limite do reel: 55)."
         - "Reserva 1: placar + virada; entrega a resposta cedo."
         - "Reserva 2: tom de investigação, bom para o reel."
       descartados:
@@ -602,9 +605,9 @@ episodios:
           template: capa_pergunta.html
           campos:
             chapeu: "Pergunta de cartoleiro"
-            titulo: "Por que os cartoleiros fizeram mais que"
+            titulo: "Como 9 cartoleiros que acompanhamos bateram"
             marca: "o modelo?"
-            selo: {etiqueta: "O que a gente olhou", texto: "9 cartoleiros · rodadas 2 a 28 de 2026"}
+            selo: {etiqueta: "O que a gente olhou", texto: "Rodadas 2 a 28 de 2026"}
           acao_visual: "Dois quadros: de 0 a 1,2 s sem o marca-texto; de 1,2 s em diante com o marca-texto (mudança de estado no gancho). A capa do reel é o quadro com marca-texto."
           nota_de_corte: "Corte seco."
         - n: 2
@@ -628,7 +631,7 @@ episodios:
           campos:
             chapeu: "A virada"
             titulo: "Metade é saber quem joga"
-            texto: "Na simulação, o modelo escalou 1,28 titular por rodada que não entrou em campo. Os cartoleiros, 0,54. Sabendo quem joga, a diferença cai pela metade."
+            texto: "Na simulação, o modelo escalou 1,28 titular por rodada que não entrou em campo. Os 9 cartoleiros que acompanhamos, 0,54. Sabendo quem joga, a diferença cai pela metade."
           acao_visual: "Fusão curta."
           nota_de_corte: "3,5 s."
         - n: 4
@@ -637,7 +640,7 @@ episodios:
           campos:
             chapeu: "O que vem"
             titulo: "A chance de entrar em campo"
-            texto: "Separar a chance de o jogador entrar em campo do quanto ele pode pontuar é o próximo teste do modelo."
+            texto: "Separar a chance de o jogador entrar em campo do quanto ele pode pontuar é um dos próximos testes do modelo."
           acao_visual: "Fusão curta."
           nota_de_corte: "3 s."
         - n: 5
@@ -650,15 +653,15 @@ episodios:
       duracao: "18,1 s (as fusões ficam dentro do tempo de cada cena, como em ig/video.py)"
       nota: "Aqui o placar vem antes do 'testamos', porque a pergunta já é sobre o placar. Mesmo construtor, ordem das cenas 2 e 3 trocada."
     legenda: |
-      Por que os cartoleiros fizeram mais que o modelo? Metade é saber quem entra em campo.
+      Como 9 cartoleiros que acompanhamos bateram o modelo? Metade da diferença é saber quem entra em campo.
 
-      Nas rodadas 2 a 28 de 2026, os 9 cartoleiros que acompanhamos fizeram 85,0 pontos por rodada. Na simulação, o modelo fez 79,0.
+      Nas rodadas 2 a 28 de 2026, os 9 fizeram 85,0 pontos por rodada. Na simulação, o modelo fez 79,0.
 
-      Na simulação, o modelo escalou 1,28 titular por rodada que não entrou em campo, contra 0,54 dos cartoleiros. Sabendo quem joga, a simulação do modelo vai a 82,1 e a diferença cai pela metade.
+      Na simulação, o modelo escalou 1,28 titular por rodada que não entrou em campo, contra 0,54 dos 9. Sabendo quem joga, a simulação do modelo vai a 82,1 e a diferença cai pela metade.
 
-      Separar a chance de o jogador entrar em campo é o próximo teste do modelo.
+      Separar a chance de o jogador entrar em campo é um dos próximos testes do modelo.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você escala antes ou depois de sair a provável? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -666,7 +669,7 @@ episodios:
       - {valor: "0,54 e 1,28", o_que: "titulares de linha que não jogaram por rodada: times e modelo", fonte: "seção 7, bloco 'Estudo dos 9 times', tabela, última linha", ref: 341}
       - {valor: "metade", o_que: "diferença cai de -6,0 para -3,0", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'Metade da diferença é informação de quem joga'", ref: 343}
       - {valor: "status do começo do mercado", o_que: "limitação da simulação", fonte: "seção 7, bloco 'Limitações do backtest'", ref: 413}
-      - {valor: "próximo teste", o_que: "probabilidade de jogar (sem número)", fonte: "seção 9, item 2", ref: 428}
+      - {valor: "um dos próximos testes", o_que: "probabilidade de jogar (sem número); a seção 9 não tem ordem de prioridade", fonte: "seção 9, item 2", ref: 428}
     divergencias:
       - "O README tem dois 'times reais': 85,0 no 'Estudo dos 9 times' (pontos recalculados pelo pontuar) e 85,3 na 'Comparação com times reais'. A ficha usa 85,0, coerente com o 79,0 e o 82,1 da mesma tabela. Mantido."
 
@@ -704,12 +707,12 @@ episodios:
         campos:
           chapeu: "O que a gente olhou"
           titulo: "Os 9 times contra o modelo"
-          texto: "A gente comparou as escalações dos 9 cartoleiros com as do modelo em simulação, nas mesmas rodadas: esquema, onde gastam, quem escolhem e o Luxo."
-        alt: "O que comparamos: esquema, gasto por posição, clubes escolhidos e Reserva de Luxo, dos 9 cartoleiros e do modelo em simulação."
+          texto: "A gente comparou as escalações dos 9 cartoleiros que acompanhamos com as do modelo em simulação, nas mesmas rodadas: esquema, onde gastam, quem escolhem e o Luxo."
+        alt: "O que comparamos: esquema, gasto por posição, clubes escolhidos e Reserva de Luxo, dos 9 cartoleiros que acompanhamos e do modelo em simulação."
       - template: cartoes.html
         campos:
-          chapeu: "O estilo"
-          titulo: "Os 9 cartoleiros"
+          chapeu: "9 cartoleiros que acompanhamos"
+          titulo: "O estilo deles"
           cartoes:
             - {etiqueta: "Esquema", nome: "Sempre", linha: "os 9, em todas as rodadas", valor: "4-3-3"}
             - {etiqueta: "Por atacante", nome: "Ataque caro", linha: "modelo em simulação: C$ 12,4", valor: "C$ 14,2"}
@@ -720,19 +723,19 @@ episodios:
         campos:
           chapeu: "E o modelo?"
           titulo: "Cada um acerta num setor"
-          texto: "Os 9 gastam mais no ataque e menos em laterais, zagueiros e técnico. Na simulação, o modelo escolhe melhor laterais e goleiros; eles, atacantes e meias."
-        alt: "Comparação: os 9 escolhem melhor atacantes e meias; o modelo em simulação escolhe melhor laterais e goleiros."
+          texto: "Contando só titulares que entraram em campo, contra a simulação do modelo que sabe quem joga, os 9 cartoleiros que acompanhamos escolhem melhor atacantes e meias; o modelo, laterais e goleiros."
+        alt: "Comparação por titular que entrou em campo, contra a simulação do modelo que sabe quem joga: os 9 cartoleiros que acompanhamos escolhem melhor atacantes e meias; o modelo, laterais e goleiros."
       - template: cta.html
         campos: {titulo: "Qual o seu esquema?"}
-        alt: "Convite: todos os testes no Laboratório do site. Qual o seu esquema?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Qual o seu esquema?"
     legenda: |
       Como montam o time os 9 cartoleiros que acompanhamos? Olhamos as rodadas 2 a 28 de 2026.
 
       Sempre no 4-3-3. Gastam C$ 14,2 por atacante, e o modelo, na simulação, C$ 12,4. Preferem favoritos: os clubes deles tinham 55,6% de chance de vitória, contra 52,0% dos do modelo na simulação. E 97% usam o Reserva de Luxo no ataque, como o modelo.
 
-      Na simulação, o modelo escolhe melhor laterais e goleiros. Eles escolhem melhor atacantes e meias.
+      Contando só os titulares que entraram em campo, e contra a simulação do modelo que sabe quem joga, eles escolhem melhor atacantes e meias. O modelo escolhe melhor laterais e goleiros.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Qual o seu esquema? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -741,10 +744,10 @@ episodios:
       - {valor: "55,6% e 52,0%", o_que: "chance de vitória pelas odds dos clubes escolhidos: times e modelo", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'Estilo'", ref: 347}
       - {valor: "97%", o_que: "times com Luxo atacante", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'Luxo'", ref: 346}
       - {valor: "o modelo também usa", o_que: "Luxo no ataque é o padrão do modelo", fonte: "seção 6, 'Otimizador' ('Reserva de Luxo no ataque') e seção 7, bloco 'Reserva de Luxo'", ref: 230}
-      - {valor: "laterais e goleiros / atacantes e meias", o_que: "quem escolhe melhor cada setor", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'O resto é escolha entre quem joga'", ref: 344}
-      - {valor: "menos em laterais, zagueiros e técnico", o_que: "onde os 9 gastam menos", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'Estilo'", ref: 347}
+      - {valor: "laterais e goleiros / atacantes e meias", o_que: "quem escolhe melhor cada setor, por titular de linha que entrou em campo, contra o modelo que sabe quem joga (6,40 contra 6,08; atacantes 7,55 contra 6,85; meias 7,05 contra 6,51)", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'O resto é escolha entre quem joga'", ref: 344}
     divergencias:
-      - "Sem divergência de número. A ficha não diz que o 'escolhe melhor' do modelo é o modelo que sabe quem joga; no README a comparação por setor é contra esse modelo. O texto diz só 'na simulação'. Confirmar com o data-scientist se 'escolhe melhor laterais e goleiros' vale para o modelo comum."
+      - "Resolvida: o README (PR #25 do cartola-dados) diz que 'escolhe melhor laterais e goleiros' vale para o modelo que sabe quem joga, na comparação por titular de linha que entrou em campo. Slide 4, alt e legenda dizem isso. A ficha não faz a ressalva."
+      - "O slide 4 deixou de dizer que os 9 gastam menos em laterais, zagueiros e técnico, para caber a ressalva; o gasto por atacante segue no slide 3."
 
   # ---------------------------------------------------------------- grade, 9
   - id: valorizacao
@@ -755,7 +758,7 @@ episodios:
       vencedor: "Vale escalar pensando em valorizar?"
       reservas:
         - "Mais C$ 11 no fim da temporada. E menos pontos."
-        - "Valorizar ajudou num ano e atrapalhou no outro"
+        - "O patrimônio subiu. Os pontos, não."
       por_que:
         - "Vencedor: dúvida clássica do começo de temporada, publicada perto da volta do Cartola."
         - "Reserva 1: troca concreta (patrimônio contra pontos), mas mistura dois anos."
@@ -769,7 +772,7 @@ episodios:
         - "Quem valoriza, pontua?"
         - "C$ 126,6 contra 115,2"
     roteiro:
-      valor_que_muda: "Crença de que valorizar paga → um ano ajudou, outro atrapalhou; o patrimônio subiu, os pontos não acompanharam."
+      valor_que_muda: "Crença de que valorizar paga → o patrimônio subiu, os pontos não acompanharam; a única diferença clara foi uma perda em 2025."
       fala: "Sem fala (faixa silenciosa)."
       tres_primeiros_segundos: "Pergunta que todo cartoleiro faz no começo da temporada; o vídeo sai a dias da volta."
       cenas:
@@ -814,7 +817,7 @@ episodios:
           campos:
             chapeu: "E o patrimônio?"
             titulo: "Subiu, mas não entrou"
-            texto: "Na simulação de 2026, o time terminou com C$ 126,6 e 125,7, contra 115,2 e 114,7 sem o empurrão. Como em 2025 custou pontos, não entrou no modelo."
+            texto: "Na simulação de 2026, o time terminou com C$ 126,6 e 125,7, contra 115,2 e 114,7 sem o empurrão. Como em 2025 custou pontos numa simulação, não entrou."
           acao_visual: "Fusão curta."
           nota_de_corte: "3,5 s."
         - n: 5
@@ -822,28 +825,28 @@ episodios:
           template: cta.html
           campos:
             titulo: "Você valoriza ou pontua?"
-            texto: "Só vale testar de novo com o patrimônio de quem joga de verdade. Todos os testes estão no Laboratório do site."
+            texto: "Só vale testar de novo com o patrimônio de quem joga de verdade. Os testes estão no site, em Como funciona."
           acao_visual: "Fusão curta."
           nota_de_corte: "Fim."
       capa: "cena 1"
       duracao: "19,8 s (as fusões ficam dentro do tempo de cada cena, como em ig/video.py)"
     legenda: |
-      Vale escalar pensando em valorizar? Testamos nas temporadas passadas: um ano ajudou, o outro atrapalhou.
+      Vale escalar pensando em valorizar? Testamos nas temporadas passadas: o patrimônio subiu, os pontos não.
 
-      A gente deu ao modelo um empurrão para quem deve subir de preço. Na simulação de 2026, o time fez 2,56 e 2,68 pontos a mais por rodada e terminou com C$ 126,6 e 125,7, contra 115,2 e 114,7 sem o empurrão.
+      A gente deu ao modelo um empurrão para quem deve subir de preço. Na simulação de 2026, o time terminou com C$ 126,6 e 125,7, contra 115,2 e 114,7 sem o empurrão, e fez 2,56 e 2,68 pontos a mais por rodada, diferença que cabe no acaso.
 
-      Na simulação de 2025, rodada duas vezes, o empurrão tirou 4,36 pontos por rodada numa e deu 0,58 na outra. Por isso não entrou.
+      Na simulação de 2025, rodada duas vezes, o empurrão tirou 4,36 pontos por rodada numa, a única diferença que passa do acaso, e deu 0,58 na outra. Por isso não entrou.
 
       Só vale testar de novo começando com um patrimônio parecido com o de quem joga, no começo de 2027.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você valoriza ou pontua? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
       - {valor: "-4,36 e +0,58", o_que: "diferença em 2025, ensembles 0 a 4 e 5 a 9", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', tabela, linhas 2025", ref: 371}
       - {valor: "+2,56 e +2,68", o_que: "diferença em 2026, ensembles 0 a 4 e 5 a 9", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', tabela, linhas 2026", ref: 372}
       - {valor: "C$ 126,6 e 125,7 contra 115,2 e 114,7", o_que: "patrimônio final em 2026, variante contra base", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', tabela, coluna 'Patrimônio final', linhas 2026", ref: 372}
-      - {valor: "só o -4,36 passa do acaso", o_que: "-4,4 com mais de 2 EP; as outras três dentro do ruído", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', primeiro item", ref: 376}
+      - {valor: "só o -4,36 passa do acaso", o_que: "-4,4 com mais de 2 EP; as outras três dentro do ruído (+0,58 ± 1,91; +2,56 ± 2,29 e +2,68 ± 2,68, cerca de 1 EP)", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', tabela e primeiro item", ref: 376}
       - {valor: "mais força no começo e com patrimônio baixo", o_que: "forma do bônus: (1 - r/38) e sat(patrimônio)", fonte: "seção 7, bloco 'Valorização no objetivo do otimizador (H1)', primeiro parágrafo", ref: 367}
       - {valor: "patrimônio de quem joga, começo de 2027", o_que: "condição para retomar", fonte: "seção 9, item 1", ref: 427}
     divergencias:
@@ -858,7 +861,7 @@ episodios:
     hooks:
       vencedor: "O que muda no modelo em 2027?"
       reservas:
-        - "4 testes na fila para 2027"
+        - "3 testes na fila para 2027"
         - "O que a gente vai testar antes da rodada 1"
       por_que:
         - "Vencedor: gancho de calendário (a temporada está voltando) e pergunta curta."
@@ -878,57 +881,58 @@ episodios:
           chapeu: "Pergunta de cartoleiro"
           titulo: "O que muda no modelo"
           marca: "em 2027?"
-          selo: {etiqueta: "Plano, não promessa", texto: "4 testes na fila"}
-        alt: "Capa: o que muda no modelo em 2027? Plano, não promessa: 4 testes na fila."
+          selo: {etiqueta: "Plano, não promessa", texto: "3 testes na fila"}
+        alt: "Capa: o que muda no modelo em 2027? Plano, não promessa: 3 testes na fila."
       - template: texto.html
         campos:
           chapeu: "Como a gente decide"
           titulo: "Só entra o que ganhar"
-          texto: "Cada ideia é testada nas temporadas passadas. Se não melhorar o time, fica de fora e vai para o Laboratório do site, com os números."
-        alt: "Regra: cada ideia é testada nas temporadas passadas e só entra se melhorar o time; o que fica de fora vai para o Laboratório."
+          texto: "Cada ideia é testada nas temporadas passadas. Se não melhorar o time, fica de fora, e o resultado fica registrado com os números."
+        alt: "Regra: cada ideia é testada nas temporadas passadas e só entra se melhorar o time; o que fica de fora fica registrado com os números."
       - template: texto.html
         campos:
           chapeu: "Na fila"
-          titulo: "4 testes para 2027"
+          titulo: "3 testes para 2027"
           texto: "Cada um só entra se melhorar o time nas temporadas passadas."
           itens:
             - "A chance de cada jogador entrar em campo, separada de quanto ele pode pontuar."
             - "Quem os cartoleiros mais escalam, coletado antes do fechamento."
-            - "Valorização de novo, com um patrimônio parecido com o de quem joga."
             - "Peso maior nos jogos mais recentes."
-        alt: "Lista dos 4 testes: chance de entrar em campo; mais escalados antes do fechamento; valorização com patrimônio realista; peso maior nos jogos recentes."
+          nota: "A valorização só volta se der para simular com o patrimônio de quem joga."
+        alt: "Lista dos 3 testes: chance de entrar em campo; mais escalados antes do fechamento; peso maior nos jogos recentes. A valorização só volta se der para simular com o patrimônio de quem joga."
       - template: texto.html
         campos:
-          chapeu: "Por que o primeiro"
+          chapeu: "Chance de entrar em campo"
           titulo: "A maior diferença"
           texto: "Nas rodadas 2 a 28 de 2026, saber quem entra em campo levaria o modelo, em simulação, de 79,0 a 82,1 pontos por rodada."
           nota: "É a maior diferença para os 9 cartoleiros que acompanhamos."
-        alt: "Motivo do primeiro teste: na simulação, saber quem joga levaria o modelo de 79,0 a 82,1 pontos por rodada."
+        alt: "A maior diferença: na simulação, saber quem entra em campo levaria o modelo de 79,0 a 82,1 pontos por rodada."
       - template: cta.html
         campos: {titulo: "O que você testaria?"}
-        alt: "Convite: todos os testes no Laboratório do site. O que você testaria?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. O que você testaria?"
     legenda: |
       O que muda no modelo em 2027? Plano, não promessa: cada teste só entra se melhorar o time nas temporadas passadas.
 
       Na fila:
       1. A chance de cada jogador entrar em campo, separada de quanto ele pode pontuar.
       2. Quem os cartoleiros mais escalam, coletado antes do fechamento.
-      3. Valorização de novo, com um patrimônio parecido com o de quem joga.
-      4. Peso maior nos jogos mais recentes.
+      3. Peso maior nos jogos mais recentes.
 
-      O primeiro vem da maior diferença para os 9 cartoleiros que acompanhamos: na simulação das rodadas 2 a 28 de 2026, saber quem entra em campo levaria o modelo de 79,0 a 82,1 pontos por rodada.
+      A valorização só volta à fila se der para simular começando com um patrimônio parecido com o de quem joga.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      A chance de entrar em campo vem da maior diferença para os 9 cartoleiros que acompanhamos: na simulação das rodadas 2 a 28 de 2026, saber quem entra em campo levaria o modelo de 79,0 a 82,1 pontos por rodada.
+
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       O que você testaria? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
-      - {valor: "4 testes", o_que: "itens 1 (condicional), 2, 3 e 4 da seção 9; o item 5 (confrontos suspeitos) é correção de dado e ficou fora", fonte: "seção 9, itens 1 a 4", ref: 427}
+      - {valor: "3 testes", o_que: "itens 2, 3 e 4 da seção 9; o item 1 (valorização) está riscado e condicionado a patrimônio realista e sai como condição, fora da fila; o item 5 (confrontos suspeitos) é correção de dado e ficou fora", fonte: "seção 9, itens 1 a 4", ref: 427}
       - {valor: "79,0 e 82,1", o_que: "modelo e modelo que sabe quem joga, rodadas 2 a 28 de 2026", fonte: "seção 7, bloco 'Estudo dos 9 times', tabela, linha 'Pontos por rodada'", ref: 337}
       - {valor: "maior diferença", o_que: "probabilidade de jogar é a maior diferença para os times de referência", fonte: "seção 9, item 2", ref: 428}
       - {valor: "só entra o que ganhar", o_que: "regra de decisão (sem número)", fonte: "seção 7, 'Regra de decisão (desde 10/10/2026)'", ref: 245}
     divergencias:
-      - "Seção 9, item 1 (valorização) está riscado e condicionado a patrimônio realista. Entra como 'plano, não promessa', conforme a ficha."
-      - "Seção 9 não tem ordem de prioridade declarada. O slide 4 diz 'por que o primeiro' só porque é o primeiro da lista do post; não afirma que será testado antes."
+      - "Seção 9, item 1 (valorização) está riscado e condicionado a patrimônio realista. A ficha põe na fila; por decisão do revisor (2026-11-27) sai da lista e vira a nota do slide 3 e um parágrafo da legenda."
+      - "Seção 9 não tem ordem de prioridade declarada. O slide 4 fala da chance de entrar em campo por ser a maior diferença, sem dizer que é testada primeiro."
     checklist_obs: "Sem número principal no slide 3 (a ficha pede 'sem número'); o número fica no slide 4."
 
   # ================================================================ reserva
@@ -975,8 +979,8 @@ episodios:
           itens:
             - {rotulo: "2025", sub: "contra o Luxo goleiro", valor: 1.1, texto: "+1,1", classe: pos}
             - {rotulo: "2026", sub: "contra o Luxo goleiro", valor: 0.7, texto: "+0,7", classe: pos}
-          nota: "Simulação. Diferença pequena, mas a favor nos dois anos e nas duas simulações."
-        alt: "Gráfico de barras, simulação: Luxo atacante fez 1,1 ponto a mais por rodada em 2025 e 0,7 em 2026."
+          nota: "Simulação. A favor nos dois anos e nas duas simulações, mas cabe no acaso."
+        alt: "Gráfico de barras, simulação: Luxo atacante fez 1,1 ponto a mais por rodada em 2025 e 0,7 em 2026, diferenças que cabem no acaso."
       - template: texto.html
         campos:
           chapeu: "O que ficou no modelo"
@@ -986,20 +990,21 @@ episodios:
         alt: "O que ficou: Luxo no ataque, como seguro do capitão. 97% dos 9 cartoleiros que acompanhamos também usam."
       - template: cta.html
         campos: {titulo: "Onde fica o seu Luxo?"}
-        alt: "Convite: todos os testes no Laboratório do site. Onde fica o seu Luxo?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Onde fica o seu Luxo?"
     legenda: |
-      Reserva de Luxo no gol ou no ataque? Testamos nas temporadas passadas: no ataque.
+      Reserva de Luxo no gol ou no ataque? Testamos nas temporadas passadas, e o modelo ficou com o ataque.
 
-      Na simulação, o Luxo atacante fez 1,1 ponto a mais por rodada que o goleiro em 2025 e 0,7 a mais em 2026. É pouco, mas foi a favor nos dois anos e nas duas simulações.
+      Na simulação, o Luxo atacante fez 1,1 ponto a mais por rodada que o goleiro em 2025 e 0,7 a mais em 2026. Foi a favor nos dois anos e nas duas simulações, mas é pouco: as duas diferenças cabem no acaso.
 
       O Luxo atacante vira seguro do capitão: se o capitão for o pior atacante do time e o Luxo fizer mais, o Luxo entra e herda a braçadeira. 97% dos 9 cartoleiros que acompanhamos também usam o Luxo no ataque.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Onde fica o seu Luxo? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
       - {valor: "+1,1 e +0,7", o_que: "Luxo atacante contra goleiro, 2025 e 2026", fonte: "seção 7, bloco 'Reserva de Luxo', tabela, linha 'Luxo atacante'", ref: 288}
       - {valor: "dois anos e duas simulações", o_que: "ganha nos dois anos e nos dois ensembles", fonte: "seção 7, bloco 'Reserva de Luxo', primeiro item", ref: 292}
+      - {valor: "cabe no acaso", o_que: "+1,1 ± 0,9 e +0,7 ± 0,6: pouco mais de 1 erro-padrão cada", fonte: "seção 7, bloco 'Reserva de Luxo', tabela, linha 'Luxo atacante'", ref: 288}
       - {valor: "seguro do capitão", o_que: "mecanismo da troca com o capitão", fonte: "seção 7, bloco 'Reserva de Luxo', primeiro item; regra na seção 5", ref: 292}
       - {valor: "97%", o_que: "times com Luxo atacante", fonte: "seção 7, bloco 'Estudo dos 9 times', item 'Luxo'", ref: 346}
     divergencias:
@@ -1060,7 +1065,7 @@ episodios:
         alt: "O que ficou: entrou em outubro de 2026, com ressalva; o ganho vem de 2024 e pode ser acaso."
       - template: cta.html
         campos: {titulo: "Você olha gols esperados?"}
-        alt: "Convite: todos os testes no Laboratório do site. Você olha gols esperados?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Você olha gols esperados?"
     legenda: |
       Gols esperados ajudam a escalar? Entraram no modelo, mas pode ser acaso.
 
@@ -1068,7 +1073,7 @@ episodios:
 
       Ninguém achou um motivo para 2024 ser diferente. Por isso o dado entrou em outubro de 2026 com ressalva, e a conta é refeita com mais rodadas.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você olha gols esperados? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -1137,7 +1142,7 @@ episodios:
         alt: "O que ficou: nenhum dos dois entrou. Odds melhoraram a ordem dos jogadores, não o time; finalizações pioraram a escolha dos atacantes."
       - template: cta.html
         campos: {titulo: "Você olha as odds antes de escalar?"}
-        alt: "Convite: todos os testes no Laboratório do site. Você olha as odds antes de escalar?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Você olha as odds antes de escalar?"
     legenda: |
       Odds e finalizações melhoram o time? Testamos nas temporadas passadas e nenhuma das duas entrou.
 
@@ -1145,7 +1150,7 @@ episodios:
 
       Na simulação, as finalizações tiraram 2,8 e 1,4 pontos por rodada e pioraram a escolha dos atacantes.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você olha as odds antes de escalar? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -1214,7 +1219,7 @@ episodios:
         alt: "Por que não entrou: o melhor jeito usava a contagem de escalações do fechamento e perdeu 3,73 pontos por rodada em 2026 numa simulação."
       - template: cta.html
         campos: {titulo: "Você joga liga de uma rodada?"}
-        alt: "Convite: todos os testes no Laboratório do site. Você joga liga de uma rodada?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Você joga liga de uma rodada?"
     legenda: |
       Dá para montar time para ficar no topo de uma rodada? Testamos nas temporadas passadas 5 jeitos, e nenhum entrou.
 
@@ -1222,7 +1227,7 @@ episodios:
 
       Só que ele usava a contagem de escalações do fechamento, que não existe na hora de escalar. E em 2026 custou 3,73 pontos por rodada numa simulação. A contagem antes do fechamento é coletada desde a rodada 30 de 2026.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Você joga liga de uma rodada? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:
@@ -1291,7 +1296,7 @@ episodios:
         alt: "O que ficou: o modelo separa gols e assistências dos scouts básicos e a forma recente da média da temporada."
       - template: cta.html
         campos: {titulo: "Em qual posição você gasta mais?"}
-        alt: "Convite: todos os testes no Laboratório do site. Em qual posição você gasta mais?"
+        alt: "Convite: os testes, inclusive os que deram errado, estão no site, em Como funciona. Em qual posição você gasta mais?"
     legenda: |
       O que os dados de 2025 e 2026 mostram? Três coisas que ajudam a escalar.
 
@@ -1301,7 +1306,7 @@ episodios:
 
       De um turno para o outro, gols e assistências se repetiram um pouco mais do que os outros scouts, ao contrário do que muita gente diz.
 
-      Todos os testes, inclusive os que deram errado, estão em cartolaemdados.com.br/laboratorio (link na bio).
+      Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
 
       Em qual posição você gasta mais? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
     numeros:

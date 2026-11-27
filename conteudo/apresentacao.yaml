@@ -45,7 +45,7 @@ carrossel:
     - template: capa_pergunta.html
       campos:
         topo_dir: "Quem somos"
-        chapeu: "Cartola em Dados"
+        chapeu: "Para quem joga Cartola"
         titulo: "Um modelo escala o Cartola. A gente mostra o resultado,"
         marca: "acerte ou erre."
         selo: {etiqueta: "Antes da bola rolar e depois do jogo", texto: "O time e o resultado"}
@@ -80,9 +80,9 @@ carrossel:
         titulo: "Uma boa, uma ruim"
         cartoes:
           - {etiqueta: "Rodada 35", nome: "O time fez", linha: "12,20 acima do esperado", valor: "101,69", classe: pos}
-          - {etiqueta: "Rodada 35", nome: "O modelo esperava", linha: "soma dos titulares", valor: "89,49", classe: prev}
+          - {etiqueta: "Rodada 35", nome: "O modelo esperava", linha: "titulares, capitão 1,5×", valor: "89,49", classe: prev}
           - {etiqueta: "Rodada 36", nome: "O time fez", linha: "24,08 abaixo do esperado", valor: "62,23", classe: neg}
-          - {etiqueta: "Rodada 36", nome: "O modelo esperava", linha: "soma dos titulares", valor: "86,31", classe: prev}
+          - {etiqueta: "Rodada 36", nome: "O modelo esperava", linha: "titulares, capitão 1,5×", valor: "86,31", classe: prev}
       alt: "Rodada 35: o time fez 101,69, o modelo esperava 89,49, 12,20 acima. Rodada 36: o time fez 62,23, o modelo esperava 86,31, 24,08 abaixo."
     - template: cta.html
       campos:
@@ -120,12 +120,16 @@ carrossel:
     - {valor: "se der tudo certo", o_que: "teto (percentil 90) no objetivo e no capitão", fonte: "README seção 6, 'Modelos' e 'Otimizador'", ref: 228}
   divergencias:
     - "A ficha diz 'rodada 35 (101,69 contra 89,49 esperados) e rodada 36 (62,23 contra 86,31)'. Confere com os JSONs."
-    - "No slide 4, 'soma dos titulares' na linha do esperado é a definição da projeção do time usada na capa do time-modelo ('Soma das projeções dos titulares, com o capitão valendo 1,5×'). Se o revisor achar redundante, a linha pode ficar vazia."
+    - "No slide 4, a linha do esperado resume a projeção do time (time.projecao do diário = soma das projeções dos titulares com a do capitão vezes 1,5, rodada.py, projecao_total), como na capa do time-modelo. 'Soma dos titulares' deixava o capitão de fora; virou 'titulares, capitão 1,5×' (23 caracteres, limite do cartão no reel: 26)."
+    - "O chapéu da capa (carrossel e reel) era 'Cartola em Dados' e repetia o topo; virou 'Para quem joga Cartola'."
 
 reel_volta:
   id: apresentacao-volta
   formato: reel
   grade: "ter 30/03/2027, 18:00 (ou a semana da abertura do mercado de 2027)"
+  # PENDENTE: rever a escolha das rodadas antes de gerar (30/03). O reel usa as rodadas 35 e 36 fixas
+  # (RODADAS em ig/pautas/apresentacao.py); até lá as rodadas 37 e 38 de 2026 terão saído. Ver divergencias.
+  rever_antes_de_gerar: "Rever a escolha das rodadas antes de gerar (30/03): o reel usa as rodadas 35 e 36 de 2026."
   hooks:
     vencedor: "O Cartola volta. O modelo também."
     reservas:
@@ -153,11 +157,11 @@ reel_volta:
         template: capa_pergunta.html
         campos:
           topo_dir: "Temporada 2027"
-          chapeu: "Cartola em Dados"
+          chapeu: "Para quem joga Cartola"
           titulo: "O Cartola volta."
           marca: "O modelo também."
           selo: {etiqueta: "Antes da bola rolar e depois do jogo", texto: "O time e o resultado"}
-        acao_visual: "Dois quadros: de 0 a 1,2 s sem o marca-texto; de 1,2 s em diante com o marca-texto (mudança de estado no gancho). A capa do reel é o quadro com marca-texto."
+        acao_visual: "Dois quadros: de 0 a 1,0 s sem o marca-texto; de 1,0 s em diante com o marca-texto (mudança de estado no gancho). A capa do reel é o quadro com marca-texto."
         nota_de_corte: "Corte seco."
       - n: 2
         tempo: "2,5 a 8,5"
@@ -189,7 +193,7 @@ reel_volta:
         template: cta.html
         campos:
           topo_dir: "Temporada 2027"
-          chapeu: "Temporada 2027"
+          chapeu: "O compromisso"
           titulo: "Acerte ou erre, a gente mostra"
           texto: "O time do modelo sai depois do fechamento, aqui e no site."
           itens: []
