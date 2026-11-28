@@ -57,9 +57,10 @@ def _trocar(texto, troca):
 
 def _carrossel(y, bloco, cartoes, troca):
     slides = []
-    for s in bloco["slides"]:
+    for i, s in enumerate(bloco["slides"], 1):
         campos = {**s["campos"], "cartoes": cartoes} if s["template"] == "cartoes.html" else s["campos"]
-        slides.append((s["template"], conteudo.contexto(s["template"], campos, topo_dir=y["topo_dir"]), _trocar(s["alt"], troca)))
+        ctx = conteudo.contexto(s["template"], campos, reel=False, onde=f"apresentacao, slide {i}", topo_dir=y["topo_dir"])
+        slides.append((s["template"], ctx, _trocar(s["alt"], troca)))
     return {"slides": numerar(slides)}
 
 
@@ -69,7 +70,7 @@ def _reel(bloco, cartoes):
     for c in roteiro:
         tpl, dur = c["template"], conteudo.segundos(c["tempo"])
         campos = {**c["campos"], "cartoes": cartoes} if tpl == "cartoes.html" else c["campos"]
-        ctx = conteudo.contexto(tpl, campos)
+        ctx = conteudo.contexto(tpl, campos, reel=True, onde=f"apresentacao volta, cena {c['n']}")
         if tpl == "capa_pergunta.html":
             cenas += conteudo.capa_reel(tpl, ctx, dur, APAGADA)
             capa = (tpl, ctx)
@@ -100,7 +101,7 @@ def montar(t, n, opcoes):
     sufixo = "" if variante == "entressafra" else "-volta"
     return {
         "pauta": "apresentacao", "id": f"{conteudo.ENTRESSAFRA}-entressafra-apresentacao{sufixo}",
-        "temporada": conteudo.ENTRESSAFRA, **midia, "legenda": legenda(_trocar(bloco["legenda"], troca)),
+        "temporada": conteudo.ENTRESSAFRA, **midia, "legenda": conteudo.conferir_legenda(nome, legenda(_trocar(bloco["legenda"], troca))),
         "agendado_para": conteudo.horario(bloco["grade"], opcoes, nome), "expira_em": None,
         "origem": {"conteudo": "conteudo/apresentacao.yaml", "variante": variante,
                    "diario": [f"{TEMPORADA}-{r}" for r, _ in RODADAS]},

@@ -80,8 +80,92 @@ def segundos(tempo):
     return round(fim - ini, 2)
 
 
-def contexto(tpl, campos, **extra):
+# Limites de caracteres da seção 4 do conteudo/ESPEC-fase2.md, (feed, reel). Passou, volta ao copywriter.
+# A guarda do render (estouro medido no Chrome) vale além destes.
+LIMITES = {
+    "capa_pergunta.html": {"pergunta": (72, 55), "selo.etiqueta": (40, 40), "selo.texto": (38, 38)},
+    "texto.html": {"titulo": (44, 40), "texto": (220, 180), "texto com lista": (110, 60), "nota": (85, 75)},
+    "barras.html": {"titulo": (44, 40), "titulo com 4 linhas": (24, 20), "selo": (32, 32), "rotulo": (24, 24),
+                    "sub": (34, 32), "texto": (6, 6), "nota": (85, 75), "nota com 4 linhas": (85, 68)},
+    "cartoes.html": {"titulo": (24, 21), "nome": (18, 18), "linha": (30, 26), "valor": (7, 7)},
+    "cta.html": {"titulo": (40, 40), "texto": (120, 110)},
+}
+CHAPEU = 30
+LEGENDA, HASHTAGS = 2200, 30
+
+
+def _medir(tpl, c, reel):
+    """[(campo, texto, limite)] de um slide, com as regras de combinação da seção 4."""
+    lim = LIMITES.get(tpl, {})
+    k = 1 if reel else 0
+    campos = [("chapeu", c.get("chapeu"), CHAPEU)]
+    if tpl == "capa_pergunta.html":
+        pergunta = c["titulo"] + (" " + c["marca"] if c.get("marca") else "")
+        campos.append(("titulo + marca", pergunta, lim["pergunta"][k]))
+        if c.get("selo"):
+            campos += [("selo.etiqueta", c["selo"]["etiqueta"], lim["selo.etiqueta"][k]),
+                       ("selo.texto", c["selo"]["texto"], lim["selo.texto"][k])]
+    elif tpl == "texto.html":
+        itens = c.get("itens") or []
+        if itens and not reel:
+            # Com lista no feed: título de 1 linha; 4 itens de até 80 sem nota, ou 3 de até 120 (90 com nota).
+            if len(itens) > 4 or (len(itens) == 4 and c.get("nota")):
+                raise fonte.ErroFonte(f"texto.html com {len(itens)} itens{' e nota' if c.get('nota') else ''}; "
+                                      "no feed cabem 4 sem nota ou 3")
+            teto = 80 if len(itens) == 4 else 90 if c.get("nota") else 120
+            campos.append(("titulo (com lista)", c["titulo"], 24))
+        elif itens:
+            if len(itens) > 3:
+                raise fonte.ErroFonte(f"texto.html com {len(itens)} itens; no reel cabem 3")
+            teto = 90
+        campos.append(("titulo", c["titulo"], lim["titulo"][k]))
+        campos.append(("texto", c.get("texto"), lim["texto com lista" if itens else "texto"][k]))
+        campos += [(f"item {i}", x, teto) for i, x in enumerate(itens, 1)]
+        campos.append(("nota", c.get("nota"), lim["nota"][k]))
+    elif tpl == "barras.html":
+        n = len(c["itens"])
+        if n > 4:
+            raise fonte.ErroFonte(f"barras.html com {n} linhas; o limite é 4")
+        quatro = " com 4 linhas" if n == 4 else ""
+        campos += [("titulo", c["titulo"], lim["titulo" + quatro][k]), ("selo", c.get("selo"), lim["selo"][k]),
+                   ("nota", c.get("nota"), lim["nota" + quatro][k])]
+        for i, a in enumerate(c["itens"], 1):
+            campos += [(f"linha {i}, {f}", a.get(f), lim[f][k]) for f in ("rotulo", "sub", "texto")]
+    elif tpl == "cartoes.html":
+        campos.append(("titulo", c["titulo"], lim["titulo"][k]))
+        for i, a in enumerate(c["cartoes"], 1):
+            campos += [(f"cartão {i}, {f}", a.get(f), lim[f][k]) for f in ("nome", "linha", "valor")]
+    elif tpl == "cta.html":
+        campos += [("titulo", c["titulo"], lim["titulo"][k]), ("texto", c.get("texto"), lim["texto"][k])]
+    return campos
+
+
+def conferir_limites(onde, tpl, c, reel):
+    """Falha se algum campo do slide passa do limite de caracteres do ESPEC (seção 4)."""
+    try:
+        campos = _medir(tpl, c, reel)
+    except fonte.ErroFonte as e:
+        raise fonte.ErroFonte(f"{onde}: {e} (ESPEC-fase2.md, seção 4)") from None
+    for campo, texto, teto in campos:
+        if texto and len(texto) > teto:
+            raise fonte.ErroFonte(f"{onde} ({tpl}): {campo} com {len(texto)} caracteres, limite {teto} no "
+                                  f"{'reel' if reel else 'feed'} (ESPEC-fase2.md, seção 4); volta ao copywriter")
+
+
+def conferir_legenda(nome, texto):
+    if len(texto) > LEGENDA:
+        raise fonte.ErroFonte(f"{nome}: legenda com {len(texto)} caracteres, limite {LEGENDA}")
+    n = len(re.findall(r"(?<!\w)#\w", texto))
+    if n > HASHTAGS:
+        raise fonte.ErroFonte(f"{nome}: legenda com {n} hashtags, limite {HASHTAGS}")
+    return texto
+
+
+def contexto(tpl, campos, *, reel=None, onde=None, **extra):
+    """Contexto do template. Com `onde` (nome da pauta e do slide), confere os limites do ESPEC."""
     c = {**OPCIONAIS.get(tpl, {}), **campos, **extra}
+    if onde is not None:
+        conferir_limites(onde, tpl, c, bool(reel))
     if tpl == "barras.html":
         c["x"] = escala([i["valor"] for i in c["itens"]])
     return c

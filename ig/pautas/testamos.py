@@ -25,18 +25,18 @@ def _episodio(y, opcoes):
     return ep
 
 
-def _ctx(serie, tpl, campos):
+def _ctx(serie, tpl, campos, reel, onde):
     if tpl == "cta.html":
         padrao = {k: v for k, v in serie["cta_padrao"].items() if k != "template"}
         campos = {**padrao, **campos}
-    return conteudo.contexto(tpl, campos, topo_dir=serie["topo_dir"])
+    return conteudo.contexto(tpl, campos, reel=reel, onde=onde, topo_dir=serie["topo_dir"])
 
 
 def _cenas(serie, roteiro, nome):
     cenas, capa = [], None
     for c in roteiro["cenas"]:
         tpl, dur = c["template"], conteudo.segundos(c["tempo"])
-        ctx = _ctx(serie, tpl, c["campos"])
+        ctx = _ctx(serie, tpl, c["campos"], True, f"{nome}, cena {c['n']}")
         if tpl == "capa_pergunta.html":
             cenas += conteudo.capa_reel(tpl, ctx, dur, APAGADA)
             capa = (tpl, ctx)
@@ -66,12 +66,13 @@ def montar(t, n, opcoes):
 
     spec = {
         "pauta": "testamos", "id": f"{conteudo.ENTRESSAFRA}-entressafra-testamos-{ep['id']}",
-        "temporada": conteudo.ENTRESSAFRA, "legenda": legenda(ep["legenda"]),
+        "temporada": conteudo.ENTRESSAFRA, "legenda": conteudo.conferir_legenda(nome, legenda(ep["legenda"])),
         "agendado_para": conteudo.horario(ep["grade"], opcoes, nome), "expira_em": None,
         "origem": {"conteudo": "conteudo/testamos.yaml", "episodio": ep["id"]},
     }
     if reel:
         cenas, capa = _cenas(serie, ep["roteiro"], nome)
         return {**spec, "formato": "reel", "cenas": cenas, "capa": capa}
-    slides = numerar([(s["template"], _ctx(serie, s["template"], s["campos"]), s["alt"]) for s in ep["slides"]])
+    slides = numerar([(s["template"], _ctx(serie, s["template"], s["campos"], False, f"{nome}, slide {i}"), s["alt"])
+                      for i, s in enumerate(ep["slides"], 1)])
     return {**spec, "slides": slides}
