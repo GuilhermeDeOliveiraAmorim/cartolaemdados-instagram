@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% block folga %}24{% endblock %}
 {% block estilo %}
+.corpo { padding-bottom: 24px; }
 .selo { display: inline-block; align-self: flex-start; margin-top: 28px; padding: 8px 12px; border: 2px solid var(--tinta); font: 600 22px/1 var(--f-dado); letter-spacing: .08em; text-transform: uppercase; }
 .lista { margin-top: 36px; border-top: 2px solid var(--tinta); flex: 1; display: flex; flex-direction: column; }
 .item { flex: 1; max-height: 210px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--linha); padding: 12px 0; }
@@ -15,13 +17,14 @@
 .item.pos .barra { background: var(--gramado); } .item.pos .val { color: var(--gramado); }
 .item.neg .barra { background: var(--erro); } .item.neg .val { color: var(--erro); }
 .item.oculto .barra { display: none; } .item.oculto .val { visibility: hidden; }
+.lista.densa .item { padding: 6px 0; } .lista.densa .graf { margin-top: 10px; }
 {% endblock %}
 {% block corpo %}
 {% set rev = revelados if revelados is defined and revelados is not none else itens|length %}
 <div class="chapeu">{{ chapeu }}</div>
 <h2>{{ titulo }}</h2>
 {% if selo %}<span class="selo">{{ selo }}</span>{% endif %}
-<div class="lista">
+<div class="lista{% if itens|length >= 4 %} densa{% endif %}">
 {% for a in itens %}
 <div class="item {{ a.get('classe','') }}{% if loop.index > rev %} oculto{% endif %}">
   <div class="cab"><div><div class="rot">{{ a.rotulo }}</div>{% if a.get('sub') %}<div class="sub">{{ a.sub }}</div>{% endif %}</div><span class="val">{{ a.texto }}</span></div>
