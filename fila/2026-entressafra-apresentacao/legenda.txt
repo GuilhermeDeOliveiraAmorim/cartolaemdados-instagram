@@ -1,0 +1,11 @@
+Um modelo escala o Cartola. A gente mostra o resultado, acerte ou erre.
+
+Antes de o mercado fechar, o modelo escala o time. Ele fica registrado com data e hora e sai aqui depois do fechamento. Depois da rodada, sai o que o modelo esperava e o que aconteceu.
+
+Rodada 35: 101,69 pontos para o time do modelo. Ele esperava 89,49 e passou 12,20 disso. Rodada 36: 62,23 pontos. O modelo esperava 86,31 e ficou 24,08 abaixo. Rodada ruim aparece aqui do mesmo tamanho que a boa.
+
+Até 2027: cada clube no Cartola 2026, os melhores de cada posição e a série Testamos.
+
+O diário de todas as rodadas está em cartolaemdados.com.br (link na bio).
+
+Qual foi a sua melhor rodada em 2026? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
