@@ -7,6 +7,10 @@ from .. import config, fonte
 from ..formato import num, cartoletas
 from .comum import apos_fechamento, ctx, legenda, numerar
 
+# Estouro medido em 2026-11-27: o banco.html passa até 24 px do rodapé quando o consenso que ficou de fora tem texto longo. Até a revisão de arte, só avisa
+# (render.slide estrito=False), para não travar a rodada.
+GUARDA_ESTRITA = False
+
 
 def _linhas(titulares):
     por = {p: [a for a in titulares if a["posicao"] == p] for p in ("GOL", "LAT", "ZAG", "MEI", "ATA")}

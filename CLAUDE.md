@@ -22,7 +22,7 @@ Mudou algo disso lá, confira aqui. Mudou a leitura aqui, atualize o `docs/insta
 * O time do modelo (escalação, capitão, banco, raio-x) só sai depois do fechamento: posts pré publicam a partir dele, como o site. Pautas sem o time podem publicar com o mercado aberto.
 * Times de especialistas só agregados, sem nome de time ou autor.
 * Ausência de dado é `–`, nunca `0`.
-* Só siglas dos clubes, sem escudos ou fotos da Globo.
+* Clube por sigla ou pelo nome, com a hashtag do clube na legenda se quiser. Nunca escudo ou foto da Globo.
 
 ## Git
 

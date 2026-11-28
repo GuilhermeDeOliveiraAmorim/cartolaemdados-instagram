@@ -15,8 +15,12 @@ O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai
 | Depois da rodada | `story-resultado` | story, 1 imagem 9:16 | 1 min depois do `previsto-real` | placar previsto × real, média do Cartola e mediana dos especialistas |
 | Depois da rodada | `reel-previsto-real` | reel, uns 22 s | 19:00 do dia do `previsto-real` | o previsto × real em cenas: gancho com o real escondido, revelação, titulares um a um, destaques |
 | Depois da rodada | `temporada` | carrossel, 3 slides | dia seguinte, 18:00 | acumulado previsto × real das rodadas registradas ao vivo |
+| Entressafra | `apresentacao` | carrossel, 5 slides (`--variante entressafra`) ou reel, 15,5 s (`--variante volta`) | data da grade (10/12 18:00 e 30/03 18:00) | quem somos: os 3 passos, o que o modelo olha, a rodada boa e a ruim (35 e 36 de 2026, lidas do diário) e o que vem até 2027 |
+| Entressafra | `testamos` | carrossel, 5 slides, ou reel, 17 a 20 s, conforme o episódio (`--episodio <id>`) | data da grade do episódio; da reserva, só com `--quando` | uma crença de cartoleiro posta à prova nas temporadas passadas |
 
-Com `--quando`, todas as pautas usam o horário dado; o story sai 1 min depois e o reel 2 min depois.
+Com `--quando`, todas as pautas usam o horário dado; o story sai 1 min depois e o reel 2 min depois (menos nas pautas de entressafra, que usam o horário exato).
+
+As pautas de entressafra (`apresentacao` e `testamos`) não dependem de rodada nem mostram o time do modelo, então podem publicar com o mercado aberto. O texto aprovado fica em `conteudo/<pauta>.yaml` (arte e roteiro em `conteudo/ESPEC-fase2.md`); o código não reescreve texto. Campo com "A VERIFICAR" derruba a geração, e também campo acima do limite de caracteres da seção 4 do ESPEC (`LIMITES` em `ig/pautas/conteudo.py`). Sem `--quando`, o horário é o do campo `grade` do YAML, que segue o `calendario.md` do hub; grade sem data e hora (episódio da reserva) ou já passada exige `--quando`. A `apresentacao` entressafra vai fixada no perfil à mão, pelo app.
 
 Os stories chamam para o carrossel ("no post de hoje"), por isso só publicam depois que o carrossel da mesma rodada sai (`depende_de` no `post.json`). Se o carrossel falhar, o story espera.
 
@@ -25,7 +29,7 @@ Regras do conteúdo (as mesmas do site):
 - Times de especialistas só aparecem agregados (mediana e contagem), nunca com nome de time ou autor.
 - Ausência de dado aparece como `–`, nunca como `0`.
 - Sem travessão em nenhum texto (a legenda com travessão derruba a geração).
-- Sem escudos ou fotos da Globo: só siglas dos clubes.
+- Sem escudos ou fotos da Globo. Clube por sigla ou pelo nome, e a hashtag do clube pode ir na legenda.
 
 ## Fluxo
 
@@ -58,10 +62,16 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # uma pauta, rodada e horário específicos, sem PR (para revisar as imagens em fila/)
 .venv/bin/python gerar.py previsto-real --rodada 33 --quando "2026-11-14 12:00"
+
+# entressafra: sem rodada, no horário da grade do YAML (ou --quando)
+.venv/bin/python gerar.py apresentacao --pr                      # carrossel de 10/12
+.venv/bin/python gerar.py apresentacao --variante volta --pr     # reel de 30/03
+.venv/bin/python gerar.py testamos --episodio media-simples --pr
+.venv/bin/python gerar.py testamos --episodio xg --quando "2027-04-04 11:00" --pr   # episódio da reserva
 ```
 
 - `gerar.py` lê `../cartola-dados` e `../cartola` (troque com `CARTOLA_DADOS` e `CARTOLA_SITE`) e precisa do Google Chrome (`CHROME`) e do ffmpeg (`FFMPEG`, só para reel).
-- Cada post vira `fila/<temporada>-<rodada>-<pauta>/` com `post.json` e, conforme o formato:
+- Cada post vira `fila/<temporada>-<rodada>-<pauta>/` (na entressafra, `fila/2026-entressafra-<pauta>[-<episódio ou variante>]/`) com `post.json` e, conforme o formato:
   - carrossel: `legenda.txt` e `01.jpg`, `02.jpg`... (1080×1350)
   - story: `01.jpg` (1080×1920), sem legenda, porque a API não aceita legenda em story
   - reel: `legenda.txt`, `video.mp4` (1080×1920, H.264, 30 fps, áudio AAC silencioso) e `capa.jpg`
@@ -109,6 +119,7 @@ renovar_token.py   renova o token do login do Instagram legado (Actions)
 checar.py          confere token, conta e cota de publicação
 ig/                config, leitura dos dados, renderização, vídeo (ffmpeg), fila, cliente da API
 ig/pautas/         uma pauta por arquivo: monta slides, legenda e horário
+conteudo/          texto aprovado das pautas de entressafra (YAML) e a especificação de arte e roteiro
 templates/         HTML/CSS dos slides (1080×1350 no feed, 1080×1920 em story e reel) e as fontes do site (OFL)
 fila/              posts gerados, aprovados e publicados
 metricas/          CSVs, relatório e histórico de testes (testes.md)
@@ -119,4 +130,6 @@ contexto/          perfil, tom de voz e identidade visual, lidos pelos agentes
 
 Os subagentes servem para pauta nova, mudança de legenda ou arte e análise de métricas, na ordem descrita em `.claude/CLAUDE.md`. Antes de usar, complete o que está marcado "a preencher" em `contexto/perfil.md`.
 
-Pauta nova: um arquivo em `ig/pautas/` com `montar(temporada, rodada, opcoes)` e o registro em `ig/pautas/__init__.py`. O formato sai do campo `formato` do dict (carrossel por padrão, `story` ou `reel`); o contrato de cada um está no docstring de `ig/pautas/__init__.py`. Reel é uma sequência de cenas estáticas (template, contexto, segundos, fusão); a animação vem de renderizar o mesmo template em passos, como o `revelados` de `halteres.html`.
+Pauta nova: um arquivo em `ig/pautas/` com `montar(temporada, rodada, opcoes)` e o registro em `ig/pautas/__init__.py`. Pauta sem rodada declara `SEM_RODADA = True`, recebe `rodada` `None` e devolve o próprio `id`. O formato sai do campo `formato` do dict (carrossel por padrão, `story` ou `reel`); o contrato de cada um está no docstring de `ig/pautas/__init__.py`. Reel é uma sequência de cenas estáticas (template, contexto, segundos, fusão); a animação vem de renderizar o mesmo template em passos, como o `revelados` de `halteres.html`.
+
+Guarda de estouro: o `render.slide` mede cada slide no Chrome e falha a geração (`render.Estouro`) quando o conteúdo passa do fio do rodapé (ou fica a menos de `data-folga` px dele; 24 no `barras.html`), passa da lateral ou transborda a própria caixa; a pasta do post é apagada. Pauta com `GUARDA_ESTRITA = False` só recebe o aviso: hoje `time-modelo`, `story-time` e `reel-previsto-real`, com estouros já medidos (`banco.html`, `capa_time.html` do story e `halteres.html` do reel) à espera da revisão de arte.

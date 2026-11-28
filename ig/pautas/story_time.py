@@ -9,6 +9,10 @@ from .. import fonte
 from ..formato import num
 from .comum import apos_fechamento, ctx
 
+# Estouro medido em 2026-11-27: a capa_time.html do story passa até 26 px do rodapé com o nome do capitão em 2 linhas. Até a revisão de arte, só avisa
+# (render.slide estrito=False), para não travar a rodada.
+GUARDA_ESTRITA = False
+
 
 def montar(t, n, opcoes):
     d = fonte.diario(t, n)

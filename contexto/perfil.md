@@ -18,9 +18,11 @@ Para quem joga Cartola, é o perfil que mostra o time de um modelo estatístico 
 (Rascunho deduzido do conceito no `README.md`. Revise.)
 
 ## Objetivo do ciclo atual
-- Métrica principal: **a preencher**
-- Meta: **a preencher**
-- Prazo: **a preencher** (o Brasileirão 2026 termina na rodada 38)
+Definido em 2026-11-26 (Fase 2 do `cartola-hub`, `../cartola-hub/docs/fase2-pautas.md`):
+- Métrica principal: seguidores (`metricas/conta.csv`). Apoio: `seguiu` por post e alcance médio por pauta.
+- Meta: 100 seguidores. É o piso a partir do qual a API devolve as métricas de conta que hoje vêm vazias. Aposta declarada, sem histórico que a sustente.
+- Prazo: rodada 1 de 2027 ou 31/03/2027, o que vier primeiro. Revisão em 31/01/2027: se a curva não andar, rever pauta e formato antes da meta.
+- Grade da entressafra: `../cartola-hub/docs/calendario.md`.
 
 ## Histórico
 Dados em `metricas/`. Retrato de 2026-11-25:

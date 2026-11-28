@@ -1,0 +1,216 @@
+# Pauta "apresentacao": texto aprovado pelo copywriter para o dev-pautas transformar em ig/pautas/apresentacao.py.
+# Ficha: ../cartola-hub/docs/fase2-pautas.md, seção 1. Arte e roteiro: conteudo/ESPEC-fase2.md.
+# Mesmas regras de testamos.yaml: número com fonte, sem travessão, ausência como "–".
+# Números das rodadas 35 e 36 conferidos em 2026-11-26 contra ../cartola/content/rodadas/2026-35.json
+# e 2026-36.json (iguais no origin/master do site). O código deve ler os dois JSONs (fonte.py já lê o diário)
+# e não fixar os números no texto: se o diário for corrigido, o post acompanha.
+#
+# Checklist da skill copy-persuasiva:
+#   [x] hook sem som e sem imagem: a frase da capa explica o perfil sozinha
+#   [x] uma ideia: o modelo escala antes e mostra o resultado depois, acerte ou erre
+#   [x] número no lugar de adjetivo: a rodada boa e a ruim com os pontos
+#   [x] voz ativa, "a gente" para o projeto, terceira pessoa para o modelo
+#   [x] sem jargão: "teto" virou "quanto pode fazer se der tudo certo"
+#   [~] um CTA: a pergunta final; o site entra como informação (o tom proíbe "siga", "acesse")
+#   [x] duas primeiras linhas funcionam antes do "mais"
+#   [x] nada sem prova: "registrado com data e hora" está no diário (escalado_em_utc)
+
+pauta: apresentacao
+topo_dir: "Quem somos"
+hashtags: "#CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience"
+
+carrossel:
+  id: apresentacao
+  formato: carrossel
+  grade: "qui 10/12/2026, 18:00 (decisão do usuário, 2026-11-27)"
+  fixar_no_perfil: true
+  hooks:
+    vencedor: "Um modelo escala o Cartola. A gente mostra o resultado, acerte ou erre."
+    reservas:
+      - "101,69 numa rodada, 62,23 na outra. A gente mostra as duas."
+      - "O time sai antes da bola rolar. O resultado, depois."
+    por_que:
+      - "Vencedor: é a da ficha e diz o que o perfil faz em uma frase; vai fixado, então precisa explicar, não só intrigar."
+      - "Reserva 1: número e honestidade na capa; bom para teste A/B quando houver alcance."
+      - "Reserva 2: curta, mostra o compromisso com a ordem antes/depois."
+    descartados:
+      - "Conheça o Cartola em Dados"
+      - "O perfil que mostra quando erra"
+      - "Um time por rodada, registrado antes do jogo"
+      - "Estatística contra palpite"
+      - "Quem somos e por que seguir"
+      - "O Cartola com dados de verdade"
+      - "Nem toda rodada é boa. A gente mostra todas."
+  slides:
+    - template: capa_pergunta.html
+      campos:
+        topo_dir: "Quem somos"
+        chapeu: "Para quem joga Cartola"
+        titulo: "Um modelo escala o Cartola. A gente mostra o resultado,"
+        marca: "acerte ou erre."
+        selo: {etiqueta: "Antes da bola rolar e depois do jogo", texto: "O time e o resultado"}
+      alt: "Capa: um modelo escala o Cartola. A gente mostra o resultado, acerte ou erre."
+    - template: texto.html
+      campos:
+        topo_dir: "Quem somos"
+        chapeu: "Como funciona"
+        titulo: "3 passos por rodada"
+        texto: "O time sai antes da bola rolar. O resultado, depois."
+        itens:
+          - "O modelo escala o time antes de o mercado fechar."
+          - "O time fica registrado com data e hora e sai aqui e no site depois do fechamento."
+          - "Depois da rodada sai o que o modelo esperava e o que aconteceu."
+      alt: "Como funciona: o modelo escala antes do fechamento; o time fica registrado com data e hora e sai depois do fechamento; depois da rodada sai o esperado contra o que aconteceu."
+    - template: texto.html
+      campos:
+        topo_dir: "Quem somos"
+        chapeu: "O que o modelo olha"
+        titulo: "Só o que se sabia antes"
+        texto: "O modelo aprende com todas as rodadas do Cartola desde 2021, sempre com o que se sabia antes de cada uma."
+        itens:
+          - "A forma do jogador nas últimas 5 partidas."
+          - "O adversário: gols que faz, gols que sofre e pontos que cede à posição."
+          - "Se o jogo é em casa ou fora."
+          - "Quanto cada um pode fazer se der tudo certo."
+      alt: "O que o modelo olha, aprendendo com as rodadas desde 2021 e só com o que se sabia antes de cada uma: forma nas últimas 5 partidas, adversário, mando e quanto o jogador pode fazer se der tudo certo."
+    - template: cartoes.html
+      campos:
+        topo_dir: "Quem somos"
+        chapeu: "Do mesmo tamanho"
+        titulo: "Uma boa, uma ruim"
+        cartoes:
+          - {etiqueta: "Rodada 35", nome: "O time fez", linha: "12,20 acima do esperado", valor: "101,69", classe: pos}
+          - {etiqueta: "Rodada 35", nome: "O modelo esperava", linha: "titulares, capitão 1,5×", valor: "89,49", classe: prev}
+          - {etiqueta: "Rodada 36", nome: "O time fez", linha: "24,08 abaixo do esperado", valor: "62,23", classe: neg}
+          - {etiqueta: "Rodada 36", nome: "O modelo esperava", linha: "titulares, capitão 1,5×", valor: "86,31", classe: prev}
+      alt: "Rodada 35: o time fez 101,69, o modelo esperava 89,49, 12,20 acima. Rodada 36: o time fez 62,23, o modelo esperava 86,31, 24,08 abaixo."
+    - template: cta.html
+      campos:
+        topo_dir: "Quem somos"
+        chapeu: "Até 2027"
+        titulo: "O que vem por aí"
+        texto: "Até a volta do Cartola, a gente posta o que 2026 deixou. Na volta, o time de cada rodada."
+        itens:
+          - "Cada clube no Cartola 2026."
+          - "Os melhores de cada posição."
+          - "Testamos: crenças de cartoleiro postas à prova."
+      alt: "O que vem até 2027: cada clube no Cartola 2026, os melhores de cada posição e a série Testamos. Site cartolaemdados.com.br."
+  legenda: |
+    Um modelo escala o Cartola. A gente mostra o resultado, acerte ou erre.
+
+    Antes de o mercado fechar, o modelo escala o time. Ele fica registrado com data e hora e sai aqui depois do fechamento. Depois da rodada, sai o que o modelo esperava e o que aconteceu.
+
+    Rodada 35: 101,69 pontos para o time do modelo. Ele esperava 89,49 e passou 12,20 disso. Rodada 36: 62,23 pontos. O modelo esperava 86,31 e ficou 24,08 abaixo. Rodada ruim aparece aqui do mesmo tamanho que a boa.
+
+    Até 2027: cada clube no Cartola 2026, os melhores de cada posição e a série Testamos.
+
+    O diário de todas as rodadas está em cartolaemdados.com.br (link na bio).
+
+    Qual foi a sua melhor rodada em 2026? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
+  numeros:
+    - {valor: "101,69", o_que: "pontos do time na rodada 35", fonte: "../cartola/content/rodadas/2026-35.json, resultado.pontos (101.69)"}
+    - {valor: "89,49", o_que: "projeção da rodada 35", fonte: "../cartola/content/rodadas/2026-35.json, time.projecao (89.49)"}
+    - {valor: "12,20", o_que: "101,69 - 89,49", fonte: "calculado dos dois campos acima"}
+    - {valor: "62,23", o_que: "pontos do time na rodada 36", fonte: "../cartola/content/rodadas/2026-36.json, resultado.pontos (62.23)"}
+    - {valor: "86,31", o_que: "projeção da rodada 36", fonte: "../cartola/content/rodadas/2026-36.json, time.projecao (86.31)"}
+    - {valor: "24,08", o_que: "86,31 - 62,23", fonte: "calculado dos dois campos acima"}
+    - {valor: "data e hora", o_que: "registro antes do fechamento", fonte: "escalado_em_utc nos dois JSONs (2026-11-18T19:59:59Z e 2026-11-21T14:07:31Z)"}
+    - {valor: "desde 2021", o_que: "base histórica do modelo", fonte: "README seção 4, 'Escopo' ('Usamos 2021 a 2026')", ref: 153}
+    - {valor: "últimas 5 partidas; adversário; casa ou fora", o_que: "o que o modelo usa", fonte: "README seção 6, 'Features' (Jogador, Adversário, Mando de campo)", ref: 219}
+    - {valor: "se der tudo certo", o_que: "teto (percentil 90) no objetivo e no capitão", fonte: "README seção 6, 'Modelos' e 'Otimizador'", ref: 228}
+  divergencias:
+    - "A ficha diz 'rodada 35 (101,69 contra 89,49 esperados) e rodada 36 (62,23 contra 86,31)'. Confere com os JSONs."
+    - "No slide 4, a linha do esperado resume a projeção do time (time.projecao do diário = soma das projeções dos titulares com a do capitão vezes 1,5, rodada.py, projecao_total), como na capa do time-modelo. 'Soma dos titulares' deixava o capitão de fora; virou 'titulares, capitão 1,5×' (23 caracteres, limite do cartão no reel: 26)."
+    - "O chapéu da capa (carrossel e reel) era 'Cartola em Dados' e repetia o topo; virou 'Para quem joga Cartola'."
+
+reel_volta:
+  id: apresentacao-volta
+  formato: reel
+  grade: "ter 30/03/2027, 18:00 (ou a semana da abertura do mercado de 2027)"
+  # PENDENTE: rever a escolha das rodadas antes de gerar (30/03). O reel usa as rodadas 35 e 36 fixas
+  # (RODADAS em ig/pautas/apresentacao.py); até lá as rodadas 37 e 38 de 2026 terão saído. Ver divergencias.
+  rever_antes_de_gerar: "Rever a escolha das rodadas antes de gerar (30/03): o reel usa as rodadas 35 e 36 de 2026."
+  hooks:
+    vencedor: "O Cartola volta. O modelo também."
+    reservas:
+      - "O time do modelo volta a sair antes da bola rolar"
+      - "Temporada nova, mesmo compromisso: acerte ou erre"
+    por_que:
+      - "Vencedor: gancho de calendário, curto, com promessa de continuidade."
+      - "Reserva 1: explica o produto, mas é longa para 3 s."
+      - "Reserva 2: reforça a honestidade, tom de slogan."
+    descartados:
+      - "2027 começou"
+      - "Voltamos"
+      - "O modelo está pronto"
+      - "Prepare o seu time"
+      - "Cartola 2027: o modelo escala"
+      - "Mercado aberto, modelo ligado"
+      - "Nova temporada, mesmas regras"
+  roteiro:
+    valor_que_muda: "Quem não conhece o perfil → sabe o que ele faz e que ele mostra a rodada ruim."
+    fala: "Sem fala (faixa silenciosa, ig/video.py)."
+    tres_primeiros_segundos: "A volta do Cartola é o assunto da semana de quem joga; a frase amarra o perfil a ele."
+    cenas:
+      - n: 1
+        tempo: "0,0 a 2,5"
+        template: capa_pergunta.html
+        campos:
+          topo_dir: "Temporada 2027"
+          chapeu: "Para quem joga Cartola"
+          titulo: "O Cartola volta."
+          marca: "O modelo também."
+          selo: {etiqueta: "Antes da bola rolar e depois do jogo", texto: "O time e o resultado"}
+        acao_visual: "Dois quadros: de 0 a 1,0 s sem o marca-texto; de 1,0 s em diante com o marca-texto (mudança de estado no gancho). A capa do reel é o quadro com marca-texto."
+        nota_de_corte: "Corte seco."
+      - n: 2
+        tempo: "2,5 a 8,5"
+        template: texto.html
+        campos:
+          topo_dir: "Temporada 2027"
+          chapeu: "Como funciona"
+          titulo: "3 passos por rodada"
+          texto: "O time sai antes da bola rolar. O resultado, depois."
+          itens:
+            - "O modelo escala o time antes de o mercado fechar."
+            - "O time fica registrado com data e hora e sai aqui e no site depois do fechamento."
+            - "Depois da rodada sai o que o modelo esperava e o que aconteceu."
+        revelar: "revelados 1 (1,5 s), 2 (1,5 s), 3 (3,0 s)."
+        acao_visual: "Um passo por vez; fusão curta só na entrada."
+        nota_de_corte: "Corte seco entre passos."
+      - n: 3
+        tempo: "8,5 a 12,5"
+        template: cartoes.html
+        campos:
+          topo_dir: "Temporada 2027"
+          chapeu: "Do mesmo tamanho"
+          titulo: "Uma boa, uma ruim"
+          cartoes: "os mesmos 4 do slide 4 do carrossel"
+        acao_visual: "Fusão curta. 4,0 s: são 4 números, no limite de 4 s por plano."
+        nota_de_corte: "Sai quando o -24,08 foi lido."
+      - n: 4
+        tempo: "12,5 a 15,5"
+        template: cta.html
+        campos:
+          topo_dir: "Temporada 2027"
+          chapeu: "O compromisso"
+          titulo: "Acerte ou erre, a gente mostra"
+          texto: "O time do modelo sai depois do fechamento, aqui e no site."
+          itens: []
+        acao_visual: "Fusão curta."
+        nota_de_corte: "Fim. Loop: a última frase responde a primeira ('o modelo também')."
+    capa: "cena 1"
+    duracao: "15,5 s (as fusões ficam dentro do tempo de cada cena, como em ig/video.py)"
+  legenda: |
+    O Cartola volta. O modelo também.
+
+    Antes de o mercado fechar, o modelo escala o time. Ele sai aqui depois do fechamento e, depois da rodada, sai o que o modelo esperava e o que aconteceu.
+
+    Em 2026 teve rodada de 101,69 pontos, quando o modelo esperava 89,49, e de 62,23, quando esperava 86,31. As duas aparecem do mesmo tamanho.
+
+    O diário de todas as rodadas está em cartolaemdados.com.br (link na bio).
+
+    Quem vai ser o seu primeiro capitão de 2027? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
+  numeros: "os mesmos do carrossel (rodadas 35 e 36)"
+  divergencias:
+    - "A ficha manda usar as rodadas 35 e 36. Até 30/03 as rodadas 37 e 38 de 2026 já terão saído. Se uma delas for mais alta que 101,69 ou mais baixa que 62,23, rever com o estrategista; o princípio é mostrar a boa e a ruim do mesmo tamanho, não escolher a que favorece."
