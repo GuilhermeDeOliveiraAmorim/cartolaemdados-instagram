@@ -1,0 +1,30 @@
+{
+  "id": "2026-entressafra-testamos-media-simples",
+  "pauta": "testamos",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
+  ],
+  "alt_text": [
+    "Capa: escalar pela média do jogador funciona? Testamos de 2023 a 2026, em 135 rodadas.",
+    "O teste: em cada rodada, um time escalado pela média e outro pelo modelo, os dois começando com C$ 100.",
+    "Gráfico de barras, simulação de 2023 a 2026: time pela média 48,7 pontos por rodada; modelo 69,4 e 66,9 nas duas simulações.",
+    "O que ficou: o modelo usa a média junto com forma recente, adversário, mando e quanto o jogador pode fazer se der tudo certo.",
+    "Convite: os testes, inclusive os que deram errado, estão no site cartolaemdados.com.br, em Como funciona. Você escala pela média?"
+  ],
+  "agendado_para": "2026-12-13T11:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Escalar pela média do jogador funciona? A gente testou nas temporadas passadas.\n\nNa simulação de 2023 a 2026, o time escalado só pela média fez 48,7 pontos por rodada. Na mesma simulação, rodada duas vezes, o modelo fez 69,4 e 66,9.\n\nA média entra no modelo, mas junto com a forma recente, o adversário e o jogo em casa ou fora.\n\nOs testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).\n\nVocê escala pela média? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience",
+  "gerado_em": "2026-11-28T15:11:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/testamos.yaml",
+    "episodio": "media-simples"
+  },
+  "depende_de": null
+}
