@@ -55,7 +55,7 @@ Regra de cor nesta fase: azul caneta é só para "o modelo esperava" das rodadas
    ```
    <main class="corpo" data-folga="{% block folga %}0{% endblock %}">
    ```
-   Padrão 0 (o selo da capa e as listas ancoradas encostam no rodapé de propósito); `barras.html` usa 24. O `render.slide` mede no Chrome, depois de carregar as fontes, e **falha a geração** se: (a) o conteúdo termina a menos de `data-folga` px do fio do rodapé ou passa dele; (b) algum bloco passa da lateral da coluna; (c) algum bloco transborda a própria caixa em mais de 0,3 da altura da fonte (abaixo disso é a letra de título com entrelinha menor que 1, não estouro). Vale para todas as pautas; as três da rodada com estouro já medido (`time-modelo`, `story-time` e `reel-previsto-real`, com `GUARDA_ESTRITA = False`) só recebem o aviso até a revisão de arte delas.
+   Padrão 0 (o selo da capa encosta no rodapé de propósito); `barras.html` e `texto.html` usam 24. O `render.slide` mede no Chrome, depois de carregar as fontes, e **falha a geração** se: (a) o conteúdo termina a menos de `data-folga` px do fio do rodapé ou passa dele; (b) algum bloco passa da lateral da coluna; (c) algum bloco transborda a própria caixa em mais de 0,3 da altura da fonte (abaixo disso é a letra de título com entrelinha menor que 1, não estouro). Vale para todas as pautas; as três da rodada com estouro já medido (`time-modelo`, `story-time` e `reel-previsto-real`, com `GUARDA_ESTRITA = False`) só recebem o aviso até a revisão de arte delas.
 
 ## 3. Templates novos
 
@@ -91,10 +91,13 @@ Slide de texto: "o que a gente testou", "o que ficou no modelo", passos e listas
 * **Sem lista** (revisão de 2026-11-27): o texto é a resposta do slide e desce para a base, no mesmo lugar e com o mesmo fio de 2 px tinta da lista e do selo da capa (`margin-top: auto`, `padding-top: 28px`). Corpo 46 px, entrelinha 1,3, cor tinta, linha de até 30ch (~31 caracteres a 46 px). Antes ele ficava a 40 px colado no título e o slide saía com 42% a 60% de área vazia embaixo, que lia como peça inacabada. Agora o vazio fica entre a pergunta (título) e a resposta (texto), como entre a pergunta e o selo na capa: respiro com função, e a mesma estrutura em capa, lista e texto. O tamanho sobe 15%, não mais, para o título (76 px, Archivo 800 caixa alta) continuar o primeiro nível.
 * `revelados` (opcional): mostra só os N primeiros itens; os outros ficam com `visibility: hidden` (não mudam o layout entre quadros).
 * `nota` opcional: itálico 26 px, 20 px abaixo do texto ou da lista.
+* Folga (2ª revisão, 2026-11-27): no mínimo 24 px entre o fim do conteúdo (texto, lista ou nota) e o fio do rodapé, como no `barras.html`: `.corpo { padding-bottom: 24px; }` e `data-folga="24"`. Com o texto ancorado na base e folga 0, a última linha encostava no fio (3 px no feed do `estilo-dos-times` slide 4 e nas cenas 2 e 4 do `um-clube-so`).
 
 ```html
 {% extends "base.html" %}
+{% block folga %}24{% endblock %}
 {% block estilo %}
+.corpo { padding-bottom: 24px; }
 .texto { font: 400 40px/1.35 var(--f-texto); color: var(--tinta2); margin-top: 36px; max-width: 30ch; }
 ul { list-style: none; margin-top: auto; border-top: 2px solid var(--tinta); }
 li { padding: 26px 0; border-bottom: 1px solid var(--linha); font: 400 34px/1.35 var(--f-texto); color: var(--tinta2); display: flex; gap: 24px; align-items: baseline; }
