@@ -1,0 +1,9 @@
+Escalar pela média do jogador funciona? A gente testou nas temporadas passadas.
+
+Na simulação de 2023 a 2026, o time escalado só pela média fez 48,7 pontos por rodada. Na mesma simulação, rodada duas vezes, o modelo fez 69,4 e 66,9.
+
+A média entra no modelo, mas junto com a forma recente, o adversário e o jogo em casa ou fora.
+
+Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
+
+Você escala pela média? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
