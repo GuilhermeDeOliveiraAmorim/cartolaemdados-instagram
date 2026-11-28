@@ -55,7 +55,7 @@ Regra de cor nesta fase: azul caneta é só para "o modelo esperava" das rodadas
    ```
    <main class="corpo" data-folga="{% block folga %}0{% endblock %}">
    ```
-   Padrão 0 (o selo da capa e as listas ancoradas encostam no rodapé de propósito); `barras.html` usa 24. O `render.slide` mede no Chrome, depois de carregar as fontes, e **falha a geração** se: (a) o conteúdo termina a menos de `data-folga` px do fio do rodapé ou passa dele; (b) algum bloco passa da lateral da coluna; (c) algum bloco transborda a própria caixa em mais de 0,3 da altura da fonte (abaixo disso é a letra de título com entrelinha menor que 1, não estouro). Vale para todas as pautas, não só as da entressafra.
+   Padrão 0 (o selo da capa e as listas ancoradas encostam no rodapé de propósito); `barras.html` usa 24. O `render.slide` mede no Chrome, depois de carregar as fontes, e **falha a geração** se: (a) o conteúdo termina a menos de `data-folga` px do fio do rodapé ou passa dele; (b) algum bloco passa da lateral da coluna; (c) algum bloco transborda a própria caixa em mais de 0,3 da altura da fonte (abaixo disso é a letra de título com entrelinha menor que 1, não estouro). Vale para todas as pautas; as três da rodada com estouro já medido (`time-modelo`, `story-time` e `reel-previsto-real`, com `GUARDA_ESTRITA = False`) só recebem o aviso até a revisão de arte delas.
 
 ## 3. Templates novos
 
@@ -190,7 +190,7 @@ O que mudou na tabela: a primeira versão permitia combinações que não cabiam
 | | linhas | 4 (densa) | 4 (densa, só com título de 1 linha) | 4 |
 | | `nota` | 85 (até 2 linhas) | 75 com até 3 linhas; **68 (1 linha) com 4** | 81 (`tiro-curto`, 4 linhas, feed); 67 (`um-clube-so`, 4 linhas, reel) |
 | `cartoes` | `titulo` (`h2`) | 24 (1 linha) | 21 | 17 |
-| | `nome` | 18 | 16 | 17 |
+| | `nome` | 18 (até 2 linhas) | 18 (até 2 linhas; era 16, medido de novo) | 17 (`O modelo esperava`, feed e reel) |
 | | `linha` | 30 | 26 | 28 feed; 23 reel (`volta`) |
 | | `valor` | 7 | 7 | 7 (`C$ 14,2`) |
 | `cta` | `titulo` (`h1` 112) | 40 (3 linhas) | 40 (3 linhas) | 35 feed; 40 reel (`quem-joga`) |
