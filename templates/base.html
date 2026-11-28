@@ -50,7 +50,7 @@ h2 { font: 800 76px/0.98 var(--f-titulo); font-stretch: 75%; text-transform: upp
 <body>
 <div class="slide">
   <header class="topo"><span><b>Cartola em Dados</b></span><span>{% block topo_dir %}{% if topo_dir is defined and topo_dir %}{{ topo_dir }}{% else %}Rodada {{ rodada }} · {{ temporada }}{% endif %}{% endblock %}</span></header>
-  <main class="corpo">{% block corpo %}{% endblock %}</main>
+  <main class="corpo" data-folga="{% block folga %}0{% endblock %}">{% block corpo %}{% endblock %}</main>
   {% if chamada %}<div class="chamada">{{ chamada }}</div>{% endif %}
   <footer class="rodape"><span class="site">{{ DOMINIO }}</span><span>{% block rodape_dir %}{% if pagina %}{{ pagina }}/{{ paginas }}{% if pagina < paginas %} &nbsp;arraste →{% endif %}{% endif %}{% endblock %}</span></footer>
 </div>

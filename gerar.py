@@ -23,17 +23,20 @@ from ig.pautas import PAUTAS, POS, PRE
 from ig.pautas.comum import agora
 
 
-def _renderizar(spec, p):
-    """Grava as mídias do post em p e devolve os campos de post.json que dependem do formato."""
+def _renderizar(spec, p, estrito=True):
+    """Grava as mídias do post em p e devolve os campos de post.json que dependem do formato.
+
+    Conteúdo que passa da área útil derruba a geração (render.Estouro); com estrito=False, só avisa.
+    """
     formato = spec.get("formato")
     if formato == "reel":
         with tempfile.TemporaryDirectory() as tmp:
             cenas = []
             for i, (tpl, c, segundos, fundir) in enumerate(spec["cenas"], 1):
-                cenas.append((render.slide(tpl, Path(tmp) / f"{i:02d}.jpg", reel=True, **c), segundos, fundir))
+                cenas.append((render.slide(tpl, Path(tmp) / f"{i:02d}.jpg", reel=True, estrito=estrito, **c), segundos, fundir))
             duracao = video.compor(cenas, p / "video.mp4")
         tpl, c = spec["capa"]
-        render.slide(tpl, p / "capa.jpg", reel=True, **c)
+        render.slide(tpl, p / "capa.jpg", reel=True, estrito=estrito, **c)
         if not 3 <= duracao <= 15 * 60:
             raise ValueError(f"reel com {duracao:.1f} s; a API aceita de 3 s a 15 min")
         return {"formato": "reel", "video": "video.mp4", "capa": "capa.jpg", "duracao_s": round(duracao, 1),
@@ -44,7 +47,7 @@ def _renderizar(spec, p):
     imagens, alts = [], []
     for i, (tpl, c, alt) in enumerate(spec["slides"], 1):
         nome_img = f"{i:02d}.jpg"
-        render.slide(tpl, p / nome_img, vertical=vertical, **c)
+        render.slide(tpl, p / nome_img, vertical=vertical, estrito=estrito, **c)
         imagens.append(nome_img)
         alts.append(alt)
     return {"formato": formato or ("carrossel" if len(imagens) > 1 else "imagem"), "imagens": imagens, "alt_text": alts}
@@ -60,7 +63,11 @@ def gerar_post(nome, t, n, opcoes):
     if p.exists():
         shutil.rmtree(p)
     p.mkdir(parents=True)
-    midia = _renderizar(spec, p)
+    try:
+        midia = _renderizar(spec, p, estrito=getattr(PAUTAS[nome], "GUARDA_ESTRITA", True))
+    except Exception:
+        shutil.rmtree(p, ignore_errors=True)  # estouro ou falha no meio: não deixa post pela metade na fila
+        raise
     ag, exp = spec["agendado_para"], spec.get("expira_em")
     if exp and ag >= exp:
         print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")

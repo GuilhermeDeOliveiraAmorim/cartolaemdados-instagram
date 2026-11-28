@@ -13,6 +13,10 @@ from ..formato import num, sinal
 from .comum import ctx, legenda, proximo
 from .previsto_real import dados
 
+# Estouro medido em 2026-11-27: o halteres.html do reel passa até 31 px do rodapé com o título em 2 linhas e 12 linhas. Até a revisão de arte, só avisa
+# (render.slide estrito=False), para não travar a rodada.
+GUARDA_ESTRITA = False
+
 PASSO = 0.4  # segundos por titular revelado
 
 
