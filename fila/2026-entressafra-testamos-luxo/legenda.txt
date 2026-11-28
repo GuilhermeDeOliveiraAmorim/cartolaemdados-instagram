@@ -1,0 +1,9 @@
+Reserva de Luxo no gol ou no ataque? Testamos nas temporadas passadas, e o modelo ficou com o ataque.
+
+Na simulação, o Luxo atacante fez 1,1 ponto a mais por rodada que o goleiro em 2025 e 0,7 a mais em 2026. Foi a favor nos dois anos e nas duas simulações, mas é pouco: as duas diferenças cabem no acaso.
+
+O Luxo atacante vira seguro do capitão: se o capitão for o pior atacante do time e o Luxo fizer mais, o Luxo entra e herda a braçadeira. 97% dos 9 cartoleiros que acompanhamos também usam o Luxo no ataque.
+
+Os testes, inclusive os que deram errado, estão no site, em Como funciona (cartolaemdados.com.br, link na bio).
+
+Onde fica o seu Luxo? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
