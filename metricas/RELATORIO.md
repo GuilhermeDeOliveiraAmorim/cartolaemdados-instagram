@@ -1,11 +1,11 @@
 # Relatório do Instagram
 
-Gerado em 28/11/2026 16:29 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
+Gerado em 29/11/2026 16:52 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
 
 ## Conta
 
-- Seguidores: **8** em 2026-11-27 (+0 desde 2026-11-12).
-- Alcance, últimos 7 dias: 8.
+- Seguidores: **8** em 2026-11-28 (+0 desde 2026-11-12).
+- Alcance, últimos 7 dias: 5.
 - Visitas ao perfil, últimos 7 dias: 0.
 - Cliques no link, últimos 7 dias: 0.
 
