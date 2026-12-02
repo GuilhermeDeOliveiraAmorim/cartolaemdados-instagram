@@ -1,11 +1,11 @@
 # Relatório do Instagram
 
-Gerado em 30/11/2026 21:53 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
+Gerado em 02/12/2026 07:00 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
 
 ## Conta
 
-- Seguidores: **8** em 2026-11-29 (+0 desde 2026-11-12).
-- Alcance, últimos 7 dias: 5.
+- Seguidores: **8** em 2026-12-01 (+0 desde 2026-11-12).
+- Alcance, últimos 7 dias: 6.
 - Visitas ao perfil, últimos 7 dias: 0.
 - Cliques no link, últimos 7 dias: 0.
 
@@ -13,7 +13,7 @@ Gerado em 30/11/2026 21:53 (Brasília). Métricas da coleta mais recente de cada
 
 | Post | Formato | Publicado | Alcance | Curtidas | Coment. | Salvos | Compart. | Seguiu | Interação/alcance |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|
-| 2026-36-temporada | carrossel | 27/11 sex 00:24 | 2 | 2 | 0 | 0 | 0 | 0 | 100,0% |
+| 2026-36-temporada | carrossel | 27/11 sex 00:24 | 3 | 2 | 0 | 0 | 0 | 0 | 66,7% |
 | 2026-36-previsto-real | carrossel | 26/11 qui 16:05 | 3 | 1 | 0 | 0 | 0 | 0 | 33,3% |
 | 2026-35-temporada | carrossel | 20/11 sex 19:52 | 5 | 1 | 0 | 0 | 0 | 0 | 20,0% |
 | 2026-35-previsto-real | carrossel | 20/11 sex 08:43 | 3 | 2 | 0 | 0 | 0 | 0 | 66,7% |
