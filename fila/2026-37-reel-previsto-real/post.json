@@ -1,0 +1,24 @@
+{
+  "id": "2026-37-reel-previsto-real",
+  "pauta": "reel-previsto-real",
+  "temporada": 2026,
+  "rodada": 37,
+  "formato": "reel",
+  "video": "video.mp4",
+  "capa": "capa.jpg",
+  "duracao_s": 22.4,
+  "imagens": [
+    "capa.jpg"
+  ],
+  "alt_text": [],
+  "agendado_para": "2026-12-02T19:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Rodada 37: o modelo projetou 77,97 pontos e o time fez 94,16 (+16,19).\n\nMelhor: Neymar (21,9). Pior: Wallace (-1,8). Capitão Renê: 17,3 pontos, 26,0 com o 1,5×.\n\nToda rodada o time é escalado antes do fechamento do mercado e publicado depois. O resultado sai depois do jogo, acerte ou erre. Times de especialistas entram só agregados, sem nome.\n\nTodas as rodadas em cartolaemdados.com.br (link na bio).\n\nQuanto seu time fez? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience",
+  "gerado_em": "2026-12-01T21:18:00-03:00",
+  "origem": {
+    "estado": "fechada",
+    "pontuado_em_utc": "2026-12-01T23:01:32Z",
+    "commit_modelo": "0861658"
+  },
+  "depende_de": null
+}

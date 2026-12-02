@@ -1,0 +1,29 @@
+{
+  "id": "2026-37-previsto-real",
+  "pauta": "previsto-real",
+  "temporada": 2026,
+  "rodada": 37,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg"
+  ],
+  "alt_text": [
+    "Rodada 37: o time do modelo fez 94,16 pontos contra 77,97 projetados (+16,19).",
+    "Gráfico de previsto contra real por titular: Ronaldo previsto 5,0, real 7,3; Natanael previsto 5,7, real 1,7; Matheus Bidu previsto 6,6, real 3,1; Ruan previsto 3,7, real 1,2; Wallace previsto 4,2, real -1,8; Neymar previsto 5,0, real 21,9; Danilo previsto 5,3, real 4,3; Alan Patrick previsto 4,6, real 4,8; Samuel Lino previsto 9,1, real 9,7; Kaio César previsto 9,2, real 10,5; Renê previsto 8,9, real 17,3; Leonardo Jardim previsto 6,2, real 5,5.",
+    "Destaques: Melhor do time Neymar 21,9; Pior do time Wallace -1,8; Capitão (1,5×) Renê 26,0; Reserva de Luxo Cuello 5,2.",
+    "Chamada para o diário em cartolaemdados.com.br."
+  ],
+  "agendado_para": "2026-12-02T12:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Rodada 37: o time do modelo fez 94,16 pontos. A projeção era 77,97 (+16,19).\n\nMelhor: Neymar (21,9). Pior: Wallace (-1,8). Capitão Renê: 17,3 pontos, 26,0 com o 1,5×.\n\nEntre 7 times de especialistas que acompanhamos, a mediana foi 93,85.\n\nTodas as rodadas, previsto × real, em cartolaemdados.com.br (link na bio).\n\nQuanto seu time fez? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience",
+  "gerado_em": "2026-12-01T21:17:00-03:00",
+  "origem": {
+    "estado": "fechada",
+    "pontuado_em_utc": "2026-12-01T23:01:32Z",
+    "commit_modelo": "0861658"
+  },
+  "depende_de": null
+}
