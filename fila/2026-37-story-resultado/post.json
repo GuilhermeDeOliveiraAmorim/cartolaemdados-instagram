@@ -1,0 +1,23 @@
+{
+  "id": "2026-37-story-resultado",
+  "pauta": "story-resultado",
+  "temporada": 2026,
+  "rodada": 37,
+  "formato": "story",
+  "imagens": [
+    "01.jpg"
+  ],
+  "alt_text": [
+    "Rodada 37: o time do modelo fez 94,16 pontos contra 77,97 projetados (+16,19)."
+  ],
+  "agendado_para": "2026-12-02T12:01:00-03:00",
+  "expira_em": null,
+  "legenda": "",
+  "gerado_em": "2026-12-01T21:17:00-03:00",
+  "origem": {
+    "estado": "fechada",
+    "pontuado_em_utc": "2026-12-01T23:01:32Z",
+    "commit_modelo": "0861658"
+  },
+  "depende_de": "2026-37-previsto-real"
+}
