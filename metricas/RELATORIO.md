@@ -1,11 +1,11 @@
 # Relatório do Instagram
 
-Gerado em 03/12/2026 11:23 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
+Gerado em 04/12/2026 17:15 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
 
 ## Conta
 
-- Seguidores: **8** em 2026-12-02 (+0 desde 2026-11-12).
-- Alcance, últimos 7 dias: 10.
+- Seguidores: **8** em 2026-12-03 (+0 desde 2026-11-12).
+- Alcance, últimos 7 dias: 90.
 - Visitas ao perfil, últimos 7 dias: 0.
 - Cliques no link, últimos 7 dias: 0.
 
@@ -13,8 +13,8 @@ Gerado em 03/12/2026 11:23 (Brasília). Métricas da coleta mais recente de cada
 
 | Post | Formato | Publicado | Alcance | Curtidas | Coment. | Salvos | Compart. | Seguiu | Interação/alcance |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|
-| 2026-37-reel-previsto-real | reel | 03/12 qui 08:53 | 64 | 0 | 0 | 0 | 0 | – | 0,0% |
-| 2026-37-temporada | carrossel | 03/12 qui 08:52 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 2026-37-reel-previsto-real | reel | 03/12 qui 08:53 | 84 | 1 | 0 | 0 | 0 | – | 1,2% |
+| 2026-37-temporada | carrossel | 03/12 qui 08:52 | 0 | 1 | 0 | 0 | 0 | 0 | – |
 | 2026-37-previsto-real | carrossel | 02/12 qua 17:55 | 2 | 1 | 0 | 0 | 0 | 0 | 50,0% |
 | 2026-37-story-resultado | story | 02/12 qua 17:55 | – | – | – | – | – | – | – |
 | 2026-36-temporada | carrossel | 27/11 sex 00:24 | 3 | 2 | 0 | 0 | 0 | 0 | 66,7% |
@@ -29,7 +29,7 @@ Gerado em 03/12/2026 11:23 (Brasília). Métricas da coleta mais recente de cada
 | Pauta | Posts | Alcance médio | Salvos/alcance | Compart./alcance | Seguiu por post |
 |---|--:|--:|--:|--:|--:|
 | previsto-real | 4 | 4 | 0,0% | 0,0% | 0,0 |
-| reel-previsto-real | 1 | 64 | 0,0% | 0,0% | – |
+| reel-previsto-real | 1 | 84 | 0,0% | 0,0% | – |
 | story-resultado | 1 | – | – | – | – |
 | temporada | 4 | 3 | 0,0% | 0,0% | 0,0 |
 
@@ -39,10 +39,10 @@ Story só tem métrica nas primeiras 24 h; o número é o da última coleta ante
 
 | Post | Formato | Horas | Views | Tempo médio assistido | Taxa de pulo | Respostas |
 |---|---|--:|--:|--:|--:|--:|
-| 2026-37-reel-previsto-real | reel | 2 | 73 | 3,6 s | 71,2% | – |
+| 2026-37-reel-previsto-real | reel | 32 | 101 | 3,4 s | 74,2% | – |
 | 2026-37-story-resultado | story | 17 | – | – | – | – |
 
 ## Para olhar
 
-- **previsto-real** alcança 37% da média geral em 4 posts: rever formato ou horário.
-- **temporada** alcança 30% da média geral em 4 posts: rever formato ou horário.
+- **previsto-real** alcança 30% da média geral em 4 posts: rever formato ou horário.
+- **temporada** alcança 24% da média geral em 4 posts: rever formato ou horário.
