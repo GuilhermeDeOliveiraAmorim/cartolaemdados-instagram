@@ -1,0 +1,23 @@
+{
+  "id": "2026-38-story-resultado",
+  "pauta": "story-resultado",
+  "temporada": 2026,
+  "rodada": 38,
+  "formato": "story",
+  "imagens": [
+    "01.jpg"
+  ],
+  "alt_text": [
+    "Rodada 38: o time do modelo fez 113,06 pontos contra 86,32 projetados (+26,74)."
+  ],
+  "agendado_para": "2026-12-05T12:01:00-03:00",
+  "expira_em": null,
+  "legenda": "",
+  "gerado_em": "2026-12-04T18:49:00-03:00",
+  "origem": {
+    "estado": "fechada",
+    "pontuado_em_utc": "2026-12-04T21:32:41Z",
+    "commit_modelo": "d769f4c"
+  },
+  "depende_de": "2026-38-previsto-real"
+}
