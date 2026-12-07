@@ -1,5 +1,5 @@
 {# Componentes do design system (4.x): importe com {% from "componentes.html" import ... %} dentro do bloco que usa. #}
-{% macro titulo(primeira, segunda) %}<h1><span>{{ primeira }}</span><span class="v2">{{ segunda }}</span></h1>{% endmacro %}
+{% macro duas_vozes(primeira, segunda) %}<h1><span>{{ primeira }}</span><span class="v2">{{ segunda }}</span></h1>{% endmacro %}
 {% macro pilula(sigla) %}<span class="pilula" data-clube="{{ sigla }}">{{ sigla }}</span>{% endmacro %}
 {% macro selo(valor, estado="neutro", rotulo=None) %}<span class="selo {{ estado }}">{% if rotulo %}<small>{{ rotulo }}</small>{% endif %}{{ valor }}</span>{% endmacro %}
 {% macro cap(vazado=False) %}<span class="cap{{ ' vazado' if vazado else '' }}">C</span>{% endmacro %}

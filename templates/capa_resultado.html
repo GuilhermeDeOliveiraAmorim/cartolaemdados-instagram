@@ -8,9 +8,9 @@
 .comp b { font-weight: 700; color: var(--cor-texto); white-space: nowrap; }
 {% endblock %}
 {% block corpo %}
-{% from "componentes.html" import titulo, selo %}
+{% from "componentes.html" import duas_vozes, selo %}
 {% set oculto = ocultar_real is defined and ocultar_real %}
-{% if gancho is defined and gancho %}{{ titulo(gancho.titulo, gancho.marca) }}{% else %}{{ titulo("Previsto × real", "Rodada " ~ rodada) }}{% endif %}
+{% if gancho is defined and gancho %}{{ duas_vozes(gancho.titulo, gancho.marca) }}{% else %}{{ duas_vozes("Previsto × real", "Rodada " ~ rodada) }}{% endif %}
 {% set hero = "?" if oculto else real|num %}
 <div class="cartao">
   <span class="aba">O time fez</span>

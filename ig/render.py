@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 from PIL import Image
 
 from . import config, fonte, formato, tokens
@@ -20,7 +21,7 @@ _env = Environment(loader=FileSystemLoader(config.TEMPLATES), undefined=StrictUn
 _env.filters.update(num=formato.num, sinal=formato.sinal, cartoletas=formato.cartoletas, estado=formato.estado)
 _env.globals.update(MANDO=formato.MANDO, POSICAO=formato.POSICAO, POSICAO_PLURAL=formato.POSICAO_PLURAL,
                     DOMINIO=config.DOMINIO, PERFIL=config.PERFIL,
-                    FONTES=(config.TEMPLATES / "fontes").as_uri(), TOKENS_CSS=tokens.css())
+                    FONTES=(config.TEMPLATES / "fontes").as_uri(), TOKENS_CSS=Markup(tokens.css()))  # CSS de arquivo nosso: sem escapar as aspas das fontes
 
 
 class Estouro(fonte.ErroFonte):
