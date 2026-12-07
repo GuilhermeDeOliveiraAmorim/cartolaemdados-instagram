@@ -41,3 +41,19 @@ def legenda(*blocos):
     if "—" in texto:
         raise ValueError("legenda com travessão")
     return texto
+
+
+def marcar_trocas(d):
+    """Diz o que a rodada fechada trocou, por atleta. Sem `trocas` (v1), nada muda.
+
+    Devolve {atleta_id: {"saiu": bool, "entrou": "reserva"|"luxo"|None, "cap_vazado": bool, "capitao": bool}}.
+    """
+    marcas = {a["atleta_id"]: {"saiu": False, "entrou": None, "cap_vazado": False, "capitao": bool(a["capitao"])} for a in d["atletas"]}
+    for t in fonte.trocas(d) or []:
+        marcas[t["saiu"]]["saiu"] = True
+        marcas[t["entrou"]]["entrou"] = t["tipo"]
+        if marcas[t["saiu"]]["capitao"]:
+            marcas[t["saiu"]]["capitao"] = False
+            marcas[t["saiu"]]["cap_vazado"] = True
+            marcas[t["entrou"]]["capitao"] = True
+    return marcas

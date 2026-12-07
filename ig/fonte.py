@@ -1,6 +1,6 @@
 """Leitura dos dados do cartola-dados.
 
-A fonte principal é o JSON do diário (contrato v1 do site), gerado na hora pelo
+A fonte principal é o JSON do diário (contrato v1 ou v2 do site), gerado na hora pelo
 exportar_diario.py do cartola-dados. Assim o post mostra exatamente o que o site
 mostra. Notas e média do Cartola vêm do arquivo publicado no site, se existir.
 """
@@ -45,7 +45,35 @@ def diario(t, n, media_cartola=None):
         r = subprocess.run(cmd, cwd=config.CARTOLA_DADOS, capture_output=True, text=True)
         if r.returncode != 0:
             raise ErroFonte(f"exportar_diario.py falhou na rodada {n}:\n{r.stdout}{r.stderr}")
-        return json.loads(destino.read_text(encoding="utf-8"))
+        return validar(json.loads(destino.read_text(encoding="utf-8")))
+
+
+VERSOES = (1, 2)
+
+
+def validar(d):
+    """Aceita o JSON v1 (sem `resultado.trocas`) e o v2; qualquer outra versão é erro de fonte."""
+    if d.get("versao") not in VERSOES:
+        raise ErroFonte(f"diário na versão {d.get('versao')}; as pautas leem {VERSOES}")
+    return d
+
+
+def trocas(d):
+    """Trocas da rodada fechada, na ordem das regras: [{saiu, entrou, tipo}] com ids de `atletas`.
+
+    None quando a rodada é v1 ou aberta (sem `resultado.trocas`): nunca se deduz troca.
+    """
+    lista = (d.get("resultado") or {}).get("trocas")
+    if lista is None:
+        return None
+    ids = {a["atleta_id"] for a in d["atletas"]}
+    for t in lista:
+        if t.get("tipo") not in ("reserva", "luxo") or t.get("saiu") not in ids or t.get("entrou") not in ids:
+            raise ErroFonte(f"rodada {d.get('rodada')}: troca inválida no diário: {t}")
+    subs = d["resultado"].get("substituicoes")
+    if subs is not None and subs != len(lista):
+        raise ErroFonte(f"rodada {d.get('rodada')}: {len(lista)} trocas para {subs} substituições no diário")
+    return lista
 
 
 def pasta_rodada(t, n):

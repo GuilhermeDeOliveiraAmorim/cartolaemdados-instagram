@@ -13,13 +13,13 @@
 .vazio { margin-top: var(--esp-2); }
 {% endblock %}
 {% block corpo %}
-{% from "componentes.html" import duas_vozes, selo, pilula, luxo %}
+{% from "componentes.html" import duas_vozes, selo, pilula, luxo, cap %}
 {{ duas_vozes("Quem entra se alguém não jogar", "Banco") }}
 <div class="cartao sem-aba">
   {% for a in banco %}
   <div class="linha">
     {{ pilula(a.clube) }}<span class="pos">{{ a.posicao }}</span>
-    <span class="nome"><span>{{ a.apelido }}</span>{% if a.papel == 'reserva_de_luxo' %}{{ luxo("Luxo") }}{% endif %}</span>
+    <span class="nome"><span>{{ a.apelido }}</span>{% if a.papel == 'reserva_de_luxo' %}{{ luxo("Luxo") }}{% endif %}{% if a.capitao %}{{ cap() }}{% endif %}</span>
     {{ selo(a.proj|num(1), "previsto") }}
   </div>
   {% endfor %}

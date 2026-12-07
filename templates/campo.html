@@ -21,8 +21,8 @@ h1 { font-size: 76px; }
 {% from "componentes.html" import duas_vozes, selo, pilula, cap %}
 {{ duas_vozes("Escalação", time.esquema) }}
 {% macro mini(a) %}
-<div class="mini{% if a.capitao %} capitao{% endif %}">
-  {% if a.capitao %}{{ cap() }}{% endif %}
+<div class="mini{% if a.capitao or a.cap_vazado %} capitao{% endif %}">
+  {% if a.cap_vazado %}{{ cap(True) }}{% elif a.capitao %}{{ cap() }}{% endif %}
   <div class="l1">{{ pilula(a.clube) }}{{ selo(a.proj|num(1), "previsto") }}</div>
   <div class="nome">{{ a.apelido }}</div>
 </div>

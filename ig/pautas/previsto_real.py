@@ -3,7 +3,7 @@ import statistics
 
 from .. import config, fonte
 from ..formato import num, sinal
-from .comum import ctx, legenda, numerar, proximo
+from .comum import ctx, legenda, marcar_trocas, numerar, proximo
 
 ORDEM = {"GOL": 0, "LAT": 1, "ZAG": 2, "MEI": 3, "ATA": 4, "TEC": 5}
 
@@ -41,7 +41,21 @@ def dados(t, n, opcoes):
     if subs is not None:
         comp.append({"texto": "Substituições automáticas do banco", "valor": str(subs)})
 
-    itens = [{"rotulo": a["posicao"], "clube": a["clube"], "nome": a["apelido"], "capitao": a["capitao"], "prev": a["proj"], "real": a["pontos"]} for a in tit]
+    marcas = marcar_trocas(d)
+    por_id = {a["atleta_id"]: a for a in d["atletas"]}
+
+    def item(a):
+        m = marcas[a["atleta_id"]]
+        return {"rotulo": a["posicao"], "clube": a["clube"], "nome": a["apelido"], "capitao": m["capitao"], "cap_vazado": m["cap_vazado"],
+                "saiu": m["saiu"], "entrou": m["entrou"], "prev": a["proj"], "real": a["pontos"]}
+
+    # quem entrou fica logo abaixo de quem saiu
+    itens = []
+    for a in tit:
+        itens.append(item(a))
+        for t in fonte.trocas(d) or []:
+            if t["saiu"] == a["atleta_id"]:
+                itens.append(item(por_id[t["entrou"]]))
     x = escala([v for i in itens for v in (i["prev"], i["real"]) if v is not None])
 
     melhor = max(jogaram, key=lambda a: a["pontos"])

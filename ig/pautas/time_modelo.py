@@ -5,7 +5,7 @@ Sai depois do fechamento do mercado, como no site.
 
 from .. import config, fonte
 from ..formato import num, cartoletas
-from .comum import apos_fechamento, ctx, legenda, numerar
+from .comum import apos_fechamento, ctx, legenda, marcar_trocas, numerar
 
 # Estouro medido em 2026-11-27: o banco.html passa até 24 px do rodapé quando o consenso que ficou de fora tem texto longo. Até a revisão de arte, só avisa
 # (render.slide estrito=False), para não travar a rodada.
@@ -23,10 +23,12 @@ def montar(t, n, opcoes):
     d = fonte.diario(t, n)
     if d["estado"] != "aberta" and not opcoes.get("forcar"):
         raise fonte.ErroFonte(f"rodada {n} já está fechada; o time do modelo sai entre o fechamento e o pós")
-    tit = [a for a in d["atletas"] if a["papel"] == "titular"]
-    banco = [a for a in d["atletas"] if a["papel"] != "titular"]
+    marcas = marcar_trocas(d)  # rodada aberta ou v1: sem trocas, nada muda
+    atletas = [{**a, **{k: marcas[a["atleta_id"]][k] for k in ("capitao", "cap_vazado")}} for a in d["atletas"]]
+    tit = [a for a in atletas if a["papel"] == "titular"]
+    banco = [a for a in atletas if a["papel"] != "titular"]
     tec = next((a for a in tit if a["posicao"] == "TEC"), None)
-    cap = next(a for a in tit if a["capitao"])
+    cap = next(a for a in d["atletas"] if a["papel"] == "titular" and a["capitao"])  # o capitão escalado, mesmo que tenha saído
     tm = d["time"]
     consenso = d.get("consenso") or []
 

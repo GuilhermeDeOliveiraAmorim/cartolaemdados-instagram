@@ -29,9 +29,13 @@
 .lista.densa .anel, .lista.densa .disco { width: 22px; height: 22px; margin-left: -11px; border-width: 5px; }
 .lista.densa .regua { height: 22px; } .lista.densa .eixo { top: 9px; } .lista.densa .barra { top: 8px; }
 .lista.densa .cap { width: 36px; height: 36px; font-size: 24px; }
+.lista.densa .item { grid-template-columns: auto minmax(0, 1fr) 104px 70px 112px; }
+.item .nome .luxo { flex: none; overflow: visible; text-overflow: clip; }
+.lista.densa .nome .luxo { padding: 4px 6px; font-size: 16px; }
+.lista.densa .nome { gap: var(--esp-1, 6px); }
 {% endblock %}
 {% block corpo %}
-{% from "componentes.html" import duas_vozes, pilula, selo, cap %}
+{% from "componentes.html" import duas_vozes, pilula, selo, cap, luxo %}
 {% set rev = revelados if revelados is defined and revelados is not none else itens|length %}
 {{ duas_vozes(titulo, chapeu) }}
 <div class="cartao sem-aba" style="padding: 0; display:flex; flex-direction:column; flex:1; min-height:0">
@@ -40,7 +44,7 @@
   {% set mostra = loop.index <= rev and a.real is not none %}
   <div class="item{% if a.real is none %} nj{% endif %}">
     {% if a.get("clube") %}{{ pilula(a.clube) }}{% else %}<span class="rot">{{ a.rotulo }}</span>{% endif %}
-    <span class="nome"><span>{{ a.nome }}</span>{% if a.capitao %}{{ cap() }}{% endif %}</span>
+    <span class="nome"><span>{{ a.nome }}</span>{% if a.cap_vazado %}{{ cap(True) }}{% elif a.capitao %}{{ cap() }}{% endif %}{% if a.entrou == 'luxo' %}{{ luxo('Luxo') }}{% elif a.entrou %}{{ luxo('Entrou', fora=True) }}{% endif %}</span>
     <div class="regua">
       <div class="eixo"></div>
       {% set igual = mostra and a.real|estado(a.prev, 1) == "neutro" %}
