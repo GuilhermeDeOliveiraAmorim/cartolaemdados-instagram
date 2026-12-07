@@ -24,12 +24,13 @@
 .lista.densa .item { max-height: none; }
 .lista.densa .rot { min-width: 0; }
 .lista.densa .pilula { height: 36px; width: 84px; font-size: 24px; }
-.lista.densa .item { grid-template-columns: auto minmax(0, 1fr) 150px 70px 112px; }
 .lista.densa .item .selo { height: 40px; padding: 0 var(--esp-2); border-width: 3px; font-size: 32px; }
 .lista.densa .anel, .lista.densa .disco { width: 22px; height: 22px; margin-left: -11px; border-width: 5px; }
 .lista.densa .regua { height: 22px; } .lista.densa .eixo { top: 9px; } .lista.densa .barra { top: 8px; }
 .lista.densa .cap { width: 36px; height: 36px; font-size: 24px; }
 .lista.densa .item { grid-template-columns: auto minmax(0, 1fr) 104px 70px 112px; }
+.item .nome .entrou { flex: none; font: 600 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); color: var(--cor-texto-2); text-transform: uppercase; }
+.lista.densa .nome .entrou { font-size: 16px; }
 .item .nome .luxo { flex: none; overflow: visible; text-overflow: clip; }
 .lista.densa .nome .luxo { padding: 4px 6px; font-size: 16px; }
 .lista.densa .nome { gap: var(--esp-1, 6px); }
@@ -44,7 +45,7 @@
   {% set mostra = loop.index <= rev and a.real is not none %}
   <div class="item{% if a.real is none %} nj{% endif %}">
     {% if a.get("clube") %}{{ pilula(a.clube) }}{% else %}<span class="rot">{{ a.rotulo }}</span>{% endif %}
-    <span class="nome"><span>{{ a.nome }}</span>{% if a.cap_vazado %}{{ cap(True) }}{% elif a.capitao %}{{ cap() }}{% endif %}{% if a.entrou == 'luxo' %}{{ luxo('Luxo') }}{% elif a.entrou %}{{ luxo('Entrou', fora=True) }}{% endif %}</span>
+    <span class="nome"><span>{{ a.nome }}</span>{% if a.cap_vazado %}{{ cap(True) }}{% elif a.capitao %}{{ cap() }}{% endif %}{% if a.entrou == 'luxo' %}{{ luxo('Luxo') }}{% elif a.entrou %}<span class="entrou">Entrou</span>{% endif %}</span>
     <div class="regua">
       <div class="eixo"></div>
       {% set igual = mostra and a.real|estado(a.prev, 1) == "neutro" %}

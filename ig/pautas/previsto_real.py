@@ -42,6 +42,10 @@ def dados(t, n, opcoes):
         comp.append({"texto": "Substituições automáticas do banco", "valor": str(subs)})
 
     marcas = marcar_trocas(d)
+    # capitania herdada: o cartão e a legenda seguem o herdeiro. Se ele é o Reserva de Luxo, o cartão duplicaria o jogador: fica o escalado (dúvida em aberto)
+    herdeiro = next((a for a in d["atletas"] if marcas[a["atleta_id"]]["capitao"] and a["atleta_id"] != cap["atleta_id"]), None)
+    if herdeiro and herdeiro["papel"] != "reserva_de_luxo":
+        cap = herdeiro
     por_id = {a["atleta_id"]: a for a in d["atletas"]}
 
     def item(a):
