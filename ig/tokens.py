@@ -31,6 +31,23 @@ def carregar():
     return d
 
 
+def _lum(hex_):
+    c = [int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def razao(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def precisa_contorno(fundo_clube, d):
+    """Pílula com razão de luminância abaixo de 3:1 contra o cartão ou o fundo ganha contorno neutro (decisão de 07/12/2026)."""
+    cor = d["cor"]["escuro"]
+    return min(razao(fundo_clube, cor["cartao"]), razao(fundo_clube, cor["fundo"])) < 3
+
+
 def css(d=None):
     """O :root do Instagram (tema escuro e escala do feed) e a cor de cada clube, nas variáveis `--{grupo}-{chave}`."""
     d = d or carregar()
@@ -51,8 +68,9 @@ def css(d=None):
         v[f"--clube-{sigla.lower()}-fundo"] = c["fundo"]
         v[f"--clube-{sigla.lower()}-texto"] = c["texto"]
     raiz = ":root {\n" + "".join(f"  {k}: {x};\n" for k, x in v.items()) + "}\n"
-    clubes = "".join(f'.pilula[data-clube="{s}"] {{ background: var(--clube-{s.lower()}-fundo); color: var(--clube-{s.lower()}-texto); }}\n'
-                     for s in d["clubes"])
+    clubes = "".join(f'.pilula[data-clube="{s}"] {{ background: var(--clube-{s.lower()}-fundo); color: var(--clube-{s.lower()}-texto);'
+                     + (" box-shadow: inset 0 0 0 var(--fio-linha) var(--cor-texto-2);" if precisa_contorno(c["fundo"], d) else "") + " }\n"
+                     for s, c in d["clubes"].items())
     return raiz + clubes
 
 
