@@ -52,16 +52,20 @@ def dados(t, n, opcoes):
     pior = min(jogaram, key=lambda a: a["pontos"])
     cartoes = [
         {"etiqueta": "Melhor do time", "nome": melhor["apelido"], "linha": f"{melhor['posicao']} · {melhor['clube']} x {melhor['adversario']}",
-         "valor": num(melhor["pontos"], 1), "sub": f"proj. {num(melhor['proj'], 1)}", "classe": "pos"},
+         "valor": num(melhor["pontos"], 1), "sub": f"proj. {num(melhor['proj'], 1)}", "classe": "pos",
+         "real": melhor["pontos"], "prev": melhor["proj"]},
         {"etiqueta": "Pior do time", "nome": pior["apelido"], "linha": f"{pior['posicao']} · {pior['clube']} x {pior['adversario']}",
-         "valor": num(pior["pontos"], 1), "sub": f"proj. {num(pior['proj'], 1)}", "classe": "neg" if pior["pontos"] < 0 else ""},
+         "valor": num(pior["pontos"], 1), "sub": f"proj. {num(pior['proj'], 1)}", "classe": "neg" if pior["pontos"] < 0 else "",
+         "real": pior["pontos"], "prev": pior["proj"]},
         {"etiqueta": "Capitão (1,5×)", "nome": cap["apelido"], "linha": f"{cap['clube']} x {cap['adversario']} · fez {num(cap['pontos'], 1)}",
          "valor": num(cap["pontos"] * 1.5, 1) if cap["pontos"] is not None else "–", "sub": f"proj. {num(cap['proj'] * 1.5, 1)}",
-         "classe": "neg" if (cap["pontos"] or 0) < 0 else ""},
+         "classe": "neg" if (cap["pontos"] or 0) < 0 else "",
+         "real": cap["pontos"] * 1.5 if cap["pontos"] is not None else None, "prev": cap["proj"] * 1.5},
     ]
     if luxo:
         cartoes.append({"etiqueta": "Reserva de Luxo", "nome": luxo["apelido"], "linha": f"{luxo['posicao']} · {luxo['clube']} x {luxo['adversario']}",
-                        "valor": num(luxo["pontos"], 1), "sub": f"proj. {num(luxo['proj'], 1)}"})
+                        "valor": num(luxo["pontos"], 1), "sub": f"proj. {num(luxo['proj'], 1)}",
+                        "real": luxo["pontos"], "prev": luxo["proj"]})
 
     return {"d": d, "real": real, "proj": proj, "saldo": real - proj, "comp": comp, "sp": sp, "itens": itens, "x": x,
             "cap": cap, "melhor": melhor, "pior": pior, "cartoes": cartoes}
