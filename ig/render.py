@@ -1,7 +1,8 @@
 """Renderiza slides HTML (Jinja2) em JPEG com o Chrome headless.
 
-Feed: 1080x1350 (4:5). Vertical (stories e reels): 1080x1920 (9:16), com o conteúdo
-dentro da área segura (config.FAIXA_TOPO e config.FAIXA_BASE).
+Feed: 1080x1350 (4:5), margens 96/108/88. Vertical (stories e reels): 1080x1920 (9:16), com o conteúdo
+dentro da área segura (y 288 a 1472: config.FAIXA_TOPO e FAIXA_BASE mais config.MARGEM_VERTICAL).
+Os tokens vêm de templates/tokens.json, injetados em base.html por TOKENS_CSS (ig/tokens.py).
 """
 import html as htmllib
 import json
@@ -13,13 +14,13 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 
-from . import config, fonte, formato
+from . import config, fonte, formato, tokens
 
 _env = Environment(loader=FileSystemLoader(config.TEMPLATES), undefined=StrictUndefined, autoescape=True)
-_env.filters.update(num=formato.num, sinal=formato.sinal, cartoletas=formato.cartoletas)
+_env.filters.update(num=formato.num, sinal=formato.sinal, cartoletas=formato.cartoletas, estado=formato.estado)
 _env.globals.update(MANDO=formato.MANDO, POSICAO=formato.POSICAO, POSICAO_PLURAL=formato.POSICAO_PLURAL,
                     DOMINIO=config.DOMINIO, PERFIL=config.PERFIL,
-                    FONTES=(config.TEMPLATES / "fontes").as_uri())
+                    FONTES=(config.TEMPLATES / "fontes").as_uri(), TOKENS_CSS=tokens.css())
 
 
 class Estouro(fonte.ErroFonte):
@@ -75,9 +76,11 @@ def tamanho(vertical=False):
 def html(template, vertical=False, reel=False, **ctx):
     vertical = vertical or reel
     w, h = tamanho(vertical)
-    tela = {"largura": w, "altura": h, "vertical": vertical,
-            "faixa_topo": config.FAIXA_TOPO if vertical else 0, "faixa_base": config.FAIXA_BASE if vertical else 0,
-            "faixa_direita": config.FAIXA_DIREITA_REEL if reel else 0}
+    topo, lateral, base = config.MARGEM_FEED
+    if vertical:
+        topo, base = config.FAIXA_TOPO + config.MARGEM_VERTICAL, config.FAIXA_BASE + config.MARGEM_VERTICAL
+    tela = {"largura": w, "altura": h, "vertical": vertical, "reel": reel,
+            "margem_topo": topo, "margem_lateral": lateral, "margem_base": base}
     ctx.setdefault("pagina", None)
     ctx.setdefault("paginas", None)
     ctx.setdefault("chamada", None)

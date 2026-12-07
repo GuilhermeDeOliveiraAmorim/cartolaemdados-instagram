@@ -18,7 +18,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from ig import config, fila, fonte, render, video
+from ig import config, fila, fonte, render, tokens, video
 from ig.pautas import PAUTAS, POS, PRE
 from ig.pautas.comum import agora
 
@@ -138,6 +138,10 @@ def main():
     ap.add_argument("--pr", action="store_true", help="commita numa branch e abre o PR de aprovação")
     a = ap.parse_args()
 
+    try:
+        tokens.checar()  # só aqui: o CI de publicação não tem o clone do site (ver ig/tokens.py)
+    except fonte.ErroFonte as e:
+        sys.exit(str(e))
     nomes = PRE if a.o_que == "pre" else POS if a.o_que == "pos" else [a.o_que]
     if any(x not in PAUTAS for x in nomes):
         sys.exit(f"pauta desconhecida: {a.o_que}")

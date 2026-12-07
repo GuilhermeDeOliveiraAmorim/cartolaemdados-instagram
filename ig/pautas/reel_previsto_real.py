@@ -4,7 +4,7 @@ Gancho com a projeção e o real escondido (também é a capa, para não repetir
 na grade), revelação do placar, titulares um a um no gráfico de halteres, destaques e
 chamada para o site. Os números são os mesmos do carrossel.
 Sai às 19:00 do dia do previsto-real; com --quando, 2 min depois do horário dado.
-Renderizado com margem direita para a coluna de botões do Reels (config.FAIXA_DIREITA_REEL).
+Renderizado na área útil do 9:16 (y 288 a 1472, laterais de 108), que já cobre a coluna de botões do Reels.
 """
 from datetime import timedelta
 
