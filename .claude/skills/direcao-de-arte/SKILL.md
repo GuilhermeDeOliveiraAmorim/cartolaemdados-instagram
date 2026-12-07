@@ -37,6 +37,9 @@ Garantir que a peça seja lida em 1 segundo num celular, com uma mão, na fila d
 - Capa de Reels é a vitrine permanente. Título legível em miniatura, mesmo sistema visual em todas.
 - Avalie a grade do perfil como peça única, de 9 em 9.
 
+## Sistema do perfil
+No @cartolaemdados o sistema visual (tokens, componentes, regra de cor e mapa de clubes) está em `../cartola-hub/docs/design-system.md`. Leia antes de especificar; esta skill continua genérica.
+
 ## Checklist antes de aprovar um layout
 - [ ] Legível em miniatura de 150px
 - [ ] Um único ponto focal
@@ -45,6 +48,9 @@ Garantir que a peça seja lida em 1 segundo num celular, com uma mão, na fila d
 - [ ] Ativos distintivos da marca presentes
 - [ ] Texto dentro das margens de segurança
 - [ ] Mesma proporção em todos os slides do carrossel
+- [ ] Regra de cor de 3 (verde, vermelho, neutro) aplicada em toda linha em que o real aparece ao lado do previsto
+- [ ] Pílula cheia só para clube e contorno só para função
+- [ ] No máximo 7 linhas e 3 elementos amarelos por slide
 
 ## Antipadrões a recusar
 - Peça lotada por medo de espaço vazio

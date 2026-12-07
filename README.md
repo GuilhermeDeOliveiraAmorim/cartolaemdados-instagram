@@ -4,7 +4,7 @@ Automação do [@cartolaemdados](https://www.instagram.com/cartolaemdados/): ger
 
 ## Conceito
 
-O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai **antes** da bola rolar e o resultado **depois**, acerte ou erre. Como no site, o time do modelo não sai com o mercado aberto: os posts pré só publicam a partir do fechamento. Pautas sem o time podem sair com o mercado aberto. A identidade visual é a do site: papel quadriculado, marca-texto amarelo, caneta azul para o previsto.
+O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai **antes** da bola rolar e o resultado **depois**, acerte ou erre. Como no site, o time do modelo não sai com o mercado aberto: os posts pré só publicam a partir do fechamento. Pautas sem o time podem sair com o mercado aberto. A identidade visual é a do site (direção Placar: fundo escuro, cartão com aba, selo de cor por função, número grande); a fonte é `../cartola-hub/docs/design-system.md` e os tokens vêm de `templates/tokens.json`, cópia de `design/tokens.json` do `../cartola` conferida por `ig/tokens.py` no `gerar.py` (`TOKENS_REF` troca o ref do site, padrão `origin/master`).
 
 | Momento | Pauta | Formato | Quando publica | O que mostra |
 | --- | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python gerar.py testamos --episodio xg --quando "2027-04-04 11:00" --pr   # episódio da reserva
 ```
 
-- `gerar.py` lê `../cartola-dados` e `../cartola` (troque com `CARTOLA_DADOS` e `CARTOLA_SITE`) e precisa do Google Chrome (`CHROME`) e do ffmpeg (`FFMPEG`, só para reel).
+- `gerar.py` lê `../cartola-dados` e `../cartola` (troque com `CARTOLA_DADOS` e `CARTOLA_SITE`; `FILA` troca a pasta de saída) e precisa do Google Chrome (`CHROME`) e do ffmpeg (`FFMPEG`, só para reel).
 - Cada post vira `fila/<temporada>-<rodada>-<pauta>/` (na entressafra, `fila/2026-entressafra-<pauta>[-<episódio ou variante>]/`) com `post.json` e, conforme o formato:
   - carrossel: `legenda.txt` e `01.jpg`, `02.jpg`... (1080×1350)
   - story: `01.jpg` (1080×1920), sem legenda, porque a API não aceita legenda em story
   - reel: `legenda.txt`, `video.mp4` (1080×1920, H.264, 30 fps, áudio AAC silencioso) e `capa.jpg`
-- No 9:16, o conteúdo fica entre 240 px do topo e 400 px da base, fora da interface do Instagram (`FAIXA_TOPO` e `FAIXA_BASE` em `ig/config.py`; medida a verificar no aparelho).
+- No 9:16, o conteúdo fica entre y 288 e 1472, dentro das faixas de interface do Instagram de 240 px no topo e 400 px na base mais 48 px de respiro (`FAIXA_TOPO`, `FAIXA_BASE` e `MARGEM_VERTICAL` em `ig/config.py`; medida a verificar no aparelho).
 - Regerar um post não publicado sobrescreve a pasta. Post publicado não é regerado.
 - `publicar.py --simular` mostra o que seria publicado agora.
 - `metricas.py --so-relatorio` regrava o relatório sem chamar a API.
