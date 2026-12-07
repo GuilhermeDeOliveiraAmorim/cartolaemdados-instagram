@@ -6,7 +6,8 @@
 .cap-linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: var(--esp-2); }
 .cap-linha .adv { color: var(--cor-texto-2); font: 500 var(--tam-texto)/1 var(--fonte-sans); white-space: nowrap; }
 .cap-linha .selo { margin-left: auto; }
-{% if tela.vertical %}.corpo > h1 { margin-bottom: var(--esp-7); }{% endif %}
+.nota-1-5 { margin-top: var(--esp-3); }
+{% if tela.vertical %}.corpo > h1 { margin-bottom: var(--esp-6); }{% endif %}
 {% endblock %}
 {% block corpo %}
 {% from "componentes.html" import duas_vozes, selo, pilula, cap %}
@@ -26,4 +27,5 @@
   <span class="adv">x {{ capitao.adversario }}</span>
   {{ selo(capitao.proj|num, "previsto", "Previsto") }}
 </div>
+<p class="nota nota-1-5">Pontos sem o 1,5× do capitão</p>
 {% endblock %}

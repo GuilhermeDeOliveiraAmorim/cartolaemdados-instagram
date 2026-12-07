@@ -69,7 +69,7 @@ def css(d=None):
         v[f"--clube-{sigla.lower()}-texto"] = c["texto"]
     raiz = ":root {\n" + "".join(f"  {k}: {x};\n" for k, x in v.items()) + "}\n"
     clubes = "".join(f'.pilula[data-clube="{s}"] {{ background: var(--clube-{s.lower()}-fundo); color: var(--clube-{s.lower()}-texto);'
-                     + (" box-shadow: inset 0 0 0 var(--fio-linha) var(--cor-texto-2);" if precisa_contorno(c["fundo"], d) else "") + " }\n"
+                     + (" outline: var(--fio-linha) solid var(--cor-texto-2); outline-offset: calc(-1 * var(--fio-linha));" if precisa_contorno(c["fundo"], d) else "") + " }\n"
                      for s, c in d["clubes"].items())
     return raiz + clubes
 

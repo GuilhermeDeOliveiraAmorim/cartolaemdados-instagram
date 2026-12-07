@@ -77,5 +77,14 @@ h1 .v2 { color: var(--cor-marca); }
   {% if chamada %}<div class="chamada">{{ chamada }} →</div>{% endif %}
   <footer class="rodape"><span>{{ DOMINIO }}</span><span>{% block rodape_dir %}{% if pagina %}{{ pagina }}/{{ paginas }}{% if pagina < paginas %} · arraste →{% endif %}{% endif %}{% endblock %}</span></footer>
 </div>
+<script>
+/* Título em duas vozes: voz que não cabe em 1 linha a 92 px (largura medida) leva o h1 a 72 px (h1.longo). */
+document.fonts.ready.then(() => document.querySelectorAll('h1').forEach(h => {
+  const largura = h.clientWidth;
+  for (const v of h.children) { v.style.display = 'inline-block'; v.style.whiteSpace = 'nowrap';
+    if (v.getBoundingClientRect().width > largura) h.classList.add('longo');
+    v.style.display = ''; v.style.whiteSpace = ''; }
+}));
+</script>
 </body>
 </html>
