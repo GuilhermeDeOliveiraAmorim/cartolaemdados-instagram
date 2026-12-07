@@ -82,6 +82,9 @@ def segundos(tempo):
 
 # Limites de caracteres da seção 4 do conteudo/ESPEC-fase2.md, (feed, reel). Passou, volta ao copywriter.
 # A guarda do render (estouro medido no Chrome) vale além destes.
+# Placar (07/12/2026): título em duas vozes a 92 px comporta cerca de 18 caracteres por voz em 1 linha (medido na Archivo
+# 75%: 46 px por caractere em caixa alta); voz com mais de 16 cai para 72 px (h1.longo), cerca de 23 por linha. Os valores
+# abaixo ainda passam com os textos aprovados; para o título caber em 2 linhas a 92 px, cada voz teria de ter até 18.
 LIMITES = {
     "capa_pergunta.html": {"pergunta": (72, 55), "selo.etiqueta": (40, 40), "selo.texto": (38, 38)},
     "texto.html": {"titulo": (44, 40), "texto": (220, 180), "texto com lista": (110, 60), "nota": (85, 75)},
