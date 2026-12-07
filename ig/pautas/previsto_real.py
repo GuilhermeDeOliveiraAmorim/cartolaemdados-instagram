@@ -5,10 +5,6 @@ from .. import config, fonte
 from ..formato import num, sinal
 from .comum import ctx, legenda, numerar, proximo
 
-# Estouro esperado até o time ir em dois slides (design-system.md, 4.4: no máximo 7 linhas por slide): o halteres.html
-# do time inteiro (12 linhas) cai no modo compacto e pode passar do rodapé. Até a pauta dividir (decisão do estrategista), só avisa.
-GUARDA_ESTRITA = False
-
 ORDEM = {"GOL": 0, "LAT": 1, "ZAG": 2, "MEI": 3, "ATA": 4, "TEC": 5}
 
 
