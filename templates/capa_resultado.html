@@ -1,31 +1,28 @@
 {% extends "base.html" %}
 {% block estilo %}
-.duo { display: flex; flex-direction: column; gap: 28px; margin-top: 52px; }
-.duo > div { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--linha); padding-bottom: 12px; }
-.duo .v { font: 700 132px/0.95 var(--f-dado); letter-spacing: -.04em; }
-.duo .etiqueta { font-size: 24px; }
-.duo .v.prev { color: var(--previsto); }
-.saldo { margin-top: 28px; font: 600 40px/1.2 var(--f-dado); }
-.saldo.pos { color: var(--gramado); } .saldo.neg { color: var(--erro); }
-table { width: 100%; border-collapse: collapse; margin-top: auto; border-top: 2px solid var(--tinta); }
-td { padding: 24px 0; border-bottom: 1px solid var(--linha); font: 400 32px/1.25 var(--f-texto); color: var(--tinta2); }
-td.num { text-align: right; font: 700 38px/1 var(--f-dado); color: var(--tinta); white-space: nowrap; padding-left: 24px; }
+.corpo > h1 { margin-bottom: var(--esp-8); }
+.base { display: flex; align-items: center; justify-content: space-between; }
+.prev { display: flex; align-items: center; gap: var(--esp-2); font: 600 var(--tam-texto)/1 var(--fonte-sans); color: var(--cor-previsto); }
+.comp { margin-top: 44px; display: flex; flex-direction: column; gap: var(--esp-1); }
+.comp > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-4); font: 500 var(--tam-texto)/1.3 var(--fonte-sans); color: var(--cor-texto-2); }
+.comp b { font-weight: 700; color: var(--cor-texto); white-space: nowrap; }
 {% endblock %}
 {% block corpo %}
+{% from "componentes.html" import titulo, selo %}
 {% set oculto = ocultar_real is defined and ocultar_real %}
-{% if gancho is defined and gancho %}
-<div class="chapeu">{{ gancho.chapeu }}</div>
-<h1>{{ gancho.titulo }} <span class="marca">{{ gancho.marca }}</span></h1>
-{% else %}
-<div class="chapeu">Depois da rodada</div>
-<h1>Previsto <span class="marca">× real</span></h1>
-{% endif %}
-<div class="duo">
-  <div><span class="etiqueta">O time fez</span><div class="v">{% if oculto %}<span class="marca">?</span>{% else %}{{ real|num }}{% endif %}</div></div>
-  <div><span class="etiqueta previsto">O modelo projetou</span><div class="v prev">{{ projecao|num }}</div></div>
+{% if gancho is defined and gancho %}{{ titulo(gancho.titulo, gancho.marca) }}{% else %}{{ titulo("Previsto × real", "Rodada " ~ rodada) }}{% endif %}
+{% set hero = "?" if oculto else real|num %}
+<div class="cartao">
+  <span class="aba">O time fez</span>
+  <div class="heroi{% if hero|length > 5 %} h6{% endif %}">{{ hero }}</div>
+  <div class="divisoria base">
+    <span class="prev"><i class="anel"></i>{{ projecao|num }} previsto</span>
+    <span{% if oculto %} style="visibility:hidden"{% endif %}>{{ selo(saldo|sinal, real|estado(projecao)) }}</span>
+  </div>
 </div>
-<div{% if oculto %} style="visibility:hidden"{% endif %} class="saldo {{ 'pos' if saldo >= 0 else 'neg' }}">{{ saldo|abs|num }} pts {{ "acima" if saldo >= 0 else "abaixo" }} da projeção</div>
-<table{% if oculto %} style="visibility:hidden"{% endif %}>
-  {% for l in comparacoes %}<tr><td>{{ l.texto }}</td><td class="num">{{ l.valor }}</td></tr>{% endfor %}
-</table>
+{% if comparacoes %}
+<div class="comp"{% if oculto %} style="visibility:hidden"{% endif %}>
+  {% for l in comparacoes %}<div><span>{{ l.texto }}</span><b>{{ l.valor }}</b></div>{% endfor %}
+</div>
+{% endif %}
 {% endblock %}
