@@ -6,13 +6,13 @@
 .linha { flex: 1; min-height: 0; max-height: 200px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--esp-4); border-bottom: var(--fio-linha) solid var(--cor-fio); }
 .linha:last-child { border-bottom: 0; }
 .linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
-.linha .apoio { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linha .apoio { overflow-wrap: anywhere; }
 .dir { display: flex; align-items: center; gap: var(--esp-3); }
 .sub { font: 600 var(--tam-texto)/1 var(--fonte-sans); color: var(--cor-texto-2); }
 .sub.prev { color: var(--cor-previsto); }
 {% endblock %}
 {% block corpo %}
-{% from "componentes.html" import duas_vozes, selo %}
+{% from "componentes.html" import duas_vozes, selo, luxo %}
 {{ duas_vozes(titulo, chapeu) }}
 <div class="cartao sem-aba">
   {% for c in cartoes %}
@@ -20,7 +20,7 @@
   <div class="linha">
     <div>
       <div class="rotulo">{{ c.etiqueta }}</div>
-      <div class="nome">{{ c.nome }}</div>
+      <div class="nome">{{ c.nome }}{% if c.get('luxo') %} {{ luxo('Luxo') }}{% endif %}</div>
       <div class="apoio">{{ c.linha }}</div>
     </div>
     <div class="dir">

@@ -50,7 +50,7 @@ No @cartolaemdados o sistema visual (tokens, componentes, regra de cor e mapa de
 - [ ] Mesma proporção em todos os slides do carrossel
 - [ ] Regra de cor de 3 (verde, vermelho, neutro) aplicada em toda linha em que o real aparece ao lado do previsto
 - [ ] Pílula cheia só para clube e contorno só para função
-- [ ] No máximo 7 linhas e 3 elementos amarelos por slide
+- [ ] No máximo 7 linhas e 3 elementos amarelos por slide (elemento só de contorno amarelo, como o C vazado, não conta)
 
 ## Antipadrões a recusar
 - Peça lotada por medo de espaço vazio
