@@ -32,7 +32,7 @@
   {% set mostra = loop.index <= rev and a.real is not none %}
   <div class="item{% if a.real is none %} nj{% endif %}">
     {% if a.get("clube") %}{{ pilula(a.clube) }}{% else %}<span class="rot">{{ a.rotulo }}</span>{% endif %}
-    <span class="nome"><span>{{ a.nome }}</span>{% if a.cap_vazado %}{{ cap(True) }}{% elif a.capitao %}{{ cap() }}{% endif %}{% if a.entrou == 'luxo' %}{{ luxo('Luxo') }}{% elif a.entrou %}<span class="entrou">Entrou</span>{% endif %}</span>
+    <span class="nome"><span>{{ a.nome }}</span>{% if a.get('cap_vazado') %}{{ cap(True) }}{% elif a.get('capitao') %}{{ cap() }}{% endif %}{% if a.get('entrou') == 'luxo' %}{{ luxo('Luxo') }}{% elif a.get('entrou') %}<span class="entrou">Entrou</span>{% endif %}</span>
     <div class="regua">
       <div class="eixo"></div>
       {% set igual = mostra and a.real|estado(a.prev, 1) == "neutro" %}

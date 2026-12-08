@@ -23,7 +23,7 @@ def montar(t, n, opcoes):
     d = v["d"]
     capa = ctx(d, real=v["real"], projecao=v["proj"], saldo=v["saldo"], comparacoes=v["comp"][:2])
     grafs = [ctx(d, chapeu="Jogador a jogador", titulo="Onde o modelo acertou e errou", itens=p, x=v["x"],
-                 nota_legenda="sem o 1,5× do capitão" + (f" · {nome}" if nome else ""), rodape_texto=None) for nome, p in v["partes"]]
+                 nota_legenda="sem o 1,5× do capitão", rodape_texto=nome.capitalize() if nome else None) for nome, p in v["partes"]]
     gancho = {**capa, "ocultar_real": True,
               "gancho": {"chapeu": f"O modelo projetou {num(v['proj'])}", "titulo": "Quanto o time", "marca": "fez?"}}
 

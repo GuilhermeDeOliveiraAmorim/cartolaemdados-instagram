@@ -5,7 +5,7 @@ Sai depois do fechamento do mercado, como no site.
 
 from .. import config, fonte
 from ..formato import num, cartoletas
-from .comum import apos_fechamento, ctx, legenda, marcar_trocas, numerar
+from .comum import apos_fechamento, ctx, legenda, numerar
 
 # Estouro medido em 2026-11-27: o banco.html passa até 24 px do rodapé quando o consenso que ficou de fora tem texto longo. Até a revisão de arte, só avisa
 # (render.slide estrito=False), para não travar a rodada.
@@ -23,8 +23,8 @@ def montar(t, n, opcoes):
     d = fonte.diario(t, n)
     if d["estado"] != "aberta" and not opcoes.get("forcar"):
         raise fonte.ErroFonte(f"rodada {n} já está fechada; o time do modelo sai entre o fechamento e o pós")
-    marcas = marcar_trocas(d)  # rodada aberta ou v1: sem trocas, nada muda
-    atletas = [{**a, **{k: marcas[a["atleta_id"]][k] for k in ("capitao", "cap_vazado")}} for a in d["atletas"]]
+    # peça pré-rodada: não aplica trocas; capitão e Luxo ficam como escalados (com --forcar numa rodada fechada também)
+    atletas = [{**a, "capitao": bool(a["capitao"]), "cap_vazado": False} for a in d["atletas"]]
     tit = [a for a in atletas if a["papel"] == "titular"]
     banco = [a for a in atletas if a["papel"] != "titular"]
     tec = next((a for a in tit if a["posicao"] == "TEC"), None)
@@ -38,8 +38,8 @@ def montar(t, n, opcoes):
         ("campo.html", ctx(d, time=tm, linhas=_linhas([a for a in tit if a['posicao'] != 'TEC']), tecnico=tec),
          "Campo com os titulares: " + "; ".join(f"{a['posicao']} {a['apelido']} ({a['clube']}), projeção {num(a['proj'])}" for a in tit) + "."),
         ("banco.html", ctx(d, banco=banco, consenso=consenso[:4]),
-         "Banco: " + "; ".join(f"{a['posicao']} {a['apelido']}" for a in banco) + ". "
-         + ("Consenso fora do time: " + "; ".join(f"{c['apelido']} em {c['times']} times" for c in consenso[:4]) + "." if consenso else "")),
+         ("Banco: " + "; ".join(f"{a['posicao']} {a['apelido']}" for a in banco) + ". "
+          + ("Consenso fora do time: " + "; ".join(f"{c['apelido']} em {c['times']} times" for c in consenso[:4]) + "." if consenso else "")).strip()),
         ("cta.html", ctx(d, chapeu="Depois da rodada", titulo="Previsto × real",
                          texto="Depois do jogo a gente volta com o resultado: quanto o time fez contra o que o modelo projetou.",
                          itens=["Projeção é a pontuação média esperada, não garantia.",
