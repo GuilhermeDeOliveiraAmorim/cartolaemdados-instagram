@@ -1,37 +1,28 @@
 # Identidade visual
 
-A do site (cartolaemdados.com.br), aplicada nos slides de `templates/`. Fonte da verdade: as variáveis em `templates/base.html`; se mudar lá, atualize aqui.
+Direção "Placar", a mesma do site (cartolaemdados.com.br). A fonte da verdade é `../cartola-hub/docs/design-system.md` (tokens, componentes, regra de cor, clubes, acessibilidade). Este arquivo só resume o que o Instagram usa; se divergir, vale o doc do hub. Os tokens vêm do site: `templates/tokens.json` é cópia de `design/tokens.json` do `../cartola`, injetada em `templates/base.html` por `ig/render.py` e conferida por `ig/tokens.py` no `gerar.py`.
 
 ## Tipografia
-- Título: Archivo, peso 800, condensada (font-stretch 75%), caixa alta. `h1` 112px, `h2` 76px.
-- Corpo: Source Serif 4. Texto de apoio (`.lead`) 36px, entrelinha 1,35.
-- Dado: IBM Plex Mono, para números, rótulos, topo e rodapé (22 a 26px, caixa alta com espaçamento nos rótulos).
-
-São três famílias, uma acima do limite da skill `direcao-de-arte`. É decisão herdada do site: a mono só aparece em número e rótulo, papel fixo, e não deve ganhar texto corrido.
+- Archivo variável (eixo `wdth` 62 a 125 e `wght`) para título, nome e número, com algarismos tabulares. Título em caixa alta a 75%, nome a 87%, número a 100%.
+- IBM Plex Mono 500, 600 e 700 só em rótulo, aba, sigla, moldura e nota de fonte.
+- Sai a serifa. Duas famílias.
 
 ## Paleta
-- Fundo: papel `#F3F5F1`, papel 2 `#E8ECE5`, quadriculado `rgba(30,58,46,.07)`
-- Texto: tinta `#14231C`, tinta 2 `#3D5248`, tinta 3 `#5E6F66`, linha `#C9D2CA`
-- Destaque: marca-texto amarelo `#F2D43A` (fundo `rgba(242,212,58,.55)`)
-- Função fixa: previsto em azul caneta `#2546A8`, gramado `#1F7A3A`, erro `#B4332A`
+Só o tema escuro, com os tokens de 2.1 do doc: fundo `#0E1311`, cartão `#18201C`, fio `#2C3832`, texto `#F2F5F3`, texto 2 `#A3B0A9`, previsto `#7C9BFF`, acima `#3DDC84`, abaixo `#FF6B5E`, marca `#FFD23F`. Fundo liso, sem textura. Cor de clube só em pílula de sigla.
 
 ## Ativos distintivos
-Elementos que aparecem em toda peça e fazem o perfil ser reconhecido sem logo:
-- Papel quadriculado de 24px no fundo
-- Marca-texto amarelo sobre o número ou palavra principal
-- Caneta azul para tudo que é previsto; preto (bola cheia) para o real
-- Topo com "Cartola em Dados" e "Rodada N · temporada" sobre fio preto; rodapé com o domínio e a paginação "arraste →"
-- Capitão marcado com círculo amarelo de borda preta
-- Clube por sigla ou pelo nome por extenso, nunca escudo ou foto
+- Cartão com aba amarela
+- Régua com anel (previsto) e disco (real)
+- Selo de contorno na cor de função (verde acima, vermelho abaixo, neutro igual ou sem real)
+- Pílula de sigla do clube (cheia é clube; contorno é função; contorno neutro quando a luminância fica abaixo de 3:1)
+- Título em duas vozes (a segunda em amarelo)
+- C amarelo do capitão. O C vazado (capitão que saiu, só contorno amarelo) não conta nos 3 elementos amarelos do slide.
+- Clube por sigla, nunca escudo ou foto. Saem quadriculado, marca-texto e caneta azul como metáfora.
 
-## Grade padrão
-- Feed 4:5, 1080 x 1350 px
-- Story e reel 9:16, 1080 x 1920 px: o quadriculado cobre a tela inteira e a peça de feed fica na área segura, de 240 px do topo a 400 px da base (1280 px de altura, quase a do feed). A mesma área cabe no recorte 3:4 da grade do perfil. Medidas a verificar no aparelho; ficam em `ig/config.py`
-- Story e reel não têm paginação no rodapé; a chamada para o post vai numa faixa amarela acima do rodapé (`chamada` em `base.html`)
-- Margem: 72px nas laterais e no topo, 64px na base (6,7%, abaixo dos 10% da skill)
-- Colunas: coluna única; tabelas e campinho definem a própria grade no template
-- Calha: 36px entre itens de legenda de gráfico
+## Grade
+- Feed 4:5, 1080 x 1350, margens 96 (topo), 108 (laterais) e 88 (base).
+- Story e reel 9:16, 1080 x 1920: conteúdo na área útil de y 288 a 1472 (faixas de 240 e 400 mais 48 de respiro), laterais de 108. Medidas das faixas a verificar no aparelho; ficam em `ig/config.py`.
+- No máximo 7 linhas e 3 elementos amarelos por slide (o C vazado, só contorno, não conta); corpo a 32 px ou mais. Time com mais de 7 linhas no halteres divide em dois slides: defesa e técnico, depois meio e ataque; quem entrou do banco aparece na posição de quem saiu.
 
-## Referências
-- Templates: `templates/capa_time.html`, `capa_raiox.html`, `capa_resultado.html`, `campo.html`, `banco.html`, `posicao.html`, `cartoes.html`, `halteres.html`, `cta.html`
-- Peças publicadas: `fila/*/01.jpg` em diante; reels em `fila/*/video.mp4` e `capa.jpg`
+## Templates
+`capa_resultado`, `halteres`, `cartoes`, `cta`, `capa_time`, `campo`, `banco`, `capa_raiox`, `posicao`, `capa_pergunta`, `texto` e `barras`, em `templates/`, com os componentes em `templates/base.html` e `templates/componentes.html`.

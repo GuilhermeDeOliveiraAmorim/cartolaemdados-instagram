@@ -4,18 +4,16 @@ Gancho com a projeção e o real escondido (também é a capa, para não repetir
 na grade), revelação do placar, titulares um a um no gráfico de halteres, destaques e
 chamada para o site. Os números são os mesmos do carrossel.
 Sai às 19:00 do dia do previsto-real; com --quando, 2 min depois do horário dado.
-Renderizado com margem direita para a coluna de botões do Reels (config.FAIXA_DIREITA_REEL).
+Renderizado na área útil do 9:16 (y 288 a 1472, laterais de 108), que já cobre a coluna de botões do Reels.
 """
 from datetime import timedelta
 
 from .. import config
 from ..formato import num, sinal
 from .comum import ctx, legenda, proximo
-from .previsto_real import dados
+from .previsto_real import dados, frase_capitao
 
-# Estouro medido em 2026-11-27: o halteres.html do reel passa até 31 px do rodapé com o título em 2 linhas e 12 linhas. Até a revisão de arte, só avisa
-# (render.slide estrito=False), para não travar a rodada.
-GUARDA_ESTRITA = False
+GUARDA_ESTRITA = True  # com o time em dois slides (até 7 linhas cada), o halteres do reel cabe na área útil
 
 PASSO = 0.4  # segundos por titular revelado
 
@@ -24,27 +22,27 @@ def montar(t, n, opcoes):
     v = dados(t, n, opcoes)
     d = v["d"]
     capa = ctx(d, real=v["real"], projecao=v["proj"], saldo=v["saldo"], comparacoes=v["comp"][:2])
-    graf = ctx(d, chapeu="Jogador a jogador", titulo="Onde o modelo acertou e errou", itens=v["itens"], x=v["x"],
-               nota_legenda="sem o 1,5× do capitão", rodape_texto=None)
-    total = len(v["itens"])
+    grafs = [ctx(d, chapeu="Jogador a jogador", titulo="Onde o modelo acertou e errou", itens=p, x=v["x"],
+                 nota_legenda="sem o 1,5× do capitão", rodape_texto=nome.capitalize() if nome else None) for nome, p in v["partes"]]
     gancho = {**capa, "ocultar_real": True,
               "gancho": {"chapeu": f"O modelo projetou {num(v['proj'])}", "titulo": "Quanto o time", "marca": "fez?"}}
 
     cenas = [
         ("capa_resultado.html", gancho, 2.5, False),
         ("capa_resultado.html", capa, 3.5, True),
-        ("halteres.html", {**graf, "revelados": 0}, 1.5, True),
-        *[("halteres.html", {**graf, "revelados": i}, 3.5 if i == total else PASSO, False) for i in range(1, total + 1)],
+        *[c for k, graf in enumerate(grafs) for c in (
+            ("halteres.html", {**graf, "revelados": 0}, 1.5 if k == 0 else PASSO, k == 0),
+            *[("halteres.html", {**graf, "revelados": i}, (3.5 if k == len(grafs) - 1 else 2.0) if i == len(graf["itens"]) else PASSO, False)
+              for i in range(1, len(graf["itens"]) + 1)])],
         ("cartoes.html", ctx(d, chapeu="Quem decidiu", titulo="Destaques da rodada", cartoes=v["cartoes"]), 4.0, True),
         ("cta.html", ctx(d, chapeu="Toda rodada", titulo="Acerte ou erre, a gente mostra",
                          texto="Previsto × real de todas as rodadas no site.", itens=[]), 3.0, True),
     ]
-    cap, melhor, pior = v["cap"], v["melhor"], v["pior"]
+    melhor, pior = v["melhor"], v["pior"]
     texto = legenda(
         f"Rodada {n}: o modelo projetou {num(v['proj'])} pontos e o time fez {num(v['real'])} ({sinal(v['saldo'])}).",
         f"Melhor: {melhor['apelido']} ({num(melhor['pontos'], 1)}). Pior: {pior['apelido']} ({num(pior['pontos'], 1)}). "
-        f"Capitão {cap['apelido']}: {num(cap['pontos'], 1)} pontos, "
-        f"{num(cap['pontos'] * 1.5, 1) if cap['pontos'] is not None else '–'} com o 1,5×.",
+        + frase_capitao(v),
         "Toda rodada o time é escalado antes do fechamento do mercado e publicado depois. O resultado sai depois do jogo, acerte ou erre. "
         "Times de especialistas entram só agregados, sem nome.",
         f"Todas as rodadas em {config.DOMINIO} (link na bio).",

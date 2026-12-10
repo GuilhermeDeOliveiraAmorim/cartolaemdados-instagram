@@ -1,18 +1,27 @@
 {% extends "base.html" %}
 {% block estilo %}
-table { width: 100%; border-collapse: collapse; margin-top: auto; border-top: 2px solid var(--tinta); }
-td { padding: 22px 0; border-bottom: 1px solid var(--linha); font: 500 26px/1.2 var(--f-dado); color: var(--tinta2); vertical-align: baseline; }
-td.pos { width: 100px; font-weight: 600; color: var(--tinta3); }
-td.nome { font: 800 44px/1 var(--f-titulo); font-stretch: 70%; text-transform: uppercase; color: var(--tinta); }
-td.num { text-align: right; font-weight: 700; color: var(--previsto); font-size: 36px; width: 130px; }
+.corpo { padding-bottom: var(--esp-4); }
+.corpo > h1 { margin-bottom: var(--esp-5); }
+.apoio { margin-bottom: var(--esp-7); max-width: 34ch; }
+.cartao { padding: var(--esp-7) var(--esp-6) var(--esp-3); }
+.linha { display: grid; grid-template-columns: auto 56px minmax(0, 1fr) auto; align-items: center; column-gap: var(--esp-3); padding: 12px 0; border-bottom: var(--fio-linha) solid var(--cor-fio); }
+.linha:last-child { border-bottom: 0; }
+.linha .pos { font: 600 var(--tam-rotulo)/1 var(--fonte-mono); color: var(--cor-texto-2); letter-spacing: var(--tracking-rotulo); }
+.linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linha .selo { height: 56px; padding: 0 var(--esp-3); }
 {% endblock %}
 {% block corpo %}
-<div class="chapeu">Projeções antes do fechamento</div>
-<h1>Raio-X<br><span class="marca">rodada {{ rodada }}</span></h1>
-<p class="lead" style="margin-top:32px;max-width:32ch">As maiores projeções do modelo em cada posição, entre os {{ candidatos }} jogadores prováveis.</p>
-<table>
+{% from "componentes.html" import duas_vozes, selo, pilula %}
+{{ duas_vozes("Raio-X", "Rodada " ~ rodada) }}
+<p class="apoio">As maiores projeções do modelo em cada posição, entre os <b>{{ candidatos }}</b> jogadores prováveis.</p>
+<div class="cartao">
+  <span class="aba">Maior projeção por posição</span>
   {% for l in lideres %}
-  <tr><td class="pos">{{ l.posicao }}</td><td class="nome">{{ l.apelido }}</td><td>{{ l.clube }} x {{ l.adversario or "?" }}</td><td class="num">{{ l.proj|num }}</td></tr>
+  <div class="linha">
+    {{ pilula(l.clube) }}<span class="pos">{{ l.posicao }}</span>
+    <span class="nome">{{ l.apelido }}</span>
+    {{ selo(l.proj|num(1), "previsto") }}
+  </div>
   {% endfor %}
-</table>
+</div>
 {% endblock %}

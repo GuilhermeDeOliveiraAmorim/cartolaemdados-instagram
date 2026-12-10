@@ -4,7 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
-FILA = RAIZ / "fila"
+FILA = Path(os.environ.get("FILA", RAIZ / "fila"))  # FILA=/tmp/x gera sem tocar na fila versionada (teste de arte)
 METRICAS = RAIZ / "metricas"
 TEMPLATES = RAIZ / "templates"
 
@@ -29,10 +29,14 @@ IG_USER_ID = os.environ.get("IG_USER_ID")  # opcional; sem ele, descobre pela AP
 LARGURA, ALTURA = 1080, 1350  # 4:5, o maior formato vertical do feed
 ALTURA_VERTICAL = 1920        # 9:16, stories e reels
 # Faixas de interface no 9:16 (topo: barra de progresso e perfil; base: legenda, resposta e botões).
-# Suposição a verificar: o conteúdo fica entre 240 e 1520 px, o que também cabe no recorte 3:4 da grade.
+# Suposição a verificar no aparelho: 240 no topo e 400 na base. Dentro delas, MARGEM_VERTICAL de respiro em cima
+# e embaixo, então o conteúdo fica entre y 288 e 1472 (1184 px), que também cabe no recorte 3:4 (y 240 a 1680)
+# da grade do perfil. As laterais são as do feed (108): a margem já cobre a coluna de botões do reel (cerca de
+# 100 px, a verificar), então o reel não desloca mais a peça.
 FAIXA_TOPO, FAIXA_BASE = 240, 400
-# Reel: coluna de curtir, comentar e compartilhar na borda direita (a verificar no aparelho). Story não tem.
-FAIXA_DIREITA_REEL = 100
+MARGEM_VERTICAL = 48
+# Margens do feed (design-system.md, seção 2.5): topo 96, laterais 108, base 88.
+MARGEM_FEED = (96, 108, 88)
 FPS = 30
 
 HASHTAGS = "#CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience"

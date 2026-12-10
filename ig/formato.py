@@ -22,3 +22,11 @@ def cartoletas(v):
 MANDO = {"casa": "em casa", "fora": "fora", None: ""}
 POSICAO = {"GOL": "Goleiro", "LAT": "Laterais", "ZAG": "Zagueiros", "MEI": "Meias", "ATA": "Atacantes", "TEC": "Técnico"}
 POSICAO_PLURAL = {"GOL": "Goleiros", "LAT": "Laterais", "ZAG": "Zagueiros", "MEI": "Meias", "ATA": "Atacantes", "TEC": "Técnicos"}
+
+
+def estado(real, previsto, casas=2):
+    """Cor de função do selo do real ao lado do previsto: acima, abaixo ou neutro (igual depois de arredondar, ou sem real)."""
+    if real is None or previsto is None:
+        return "neutro"
+    r, p = round(real, casas), round(previsto, casas)
+    return "acima" if r > p else "abaixo" if r < p else "neutro"

@@ -4,16 +4,16 @@ Automação do [@cartolaemdados](https://www.instagram.com/cartolaemdados/): ger
 
 ## Conceito
 
-O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai **antes** da bola rolar e o resultado **depois**, acerte ou erre. Como no site, o time do modelo não sai com o mercado aberto: os posts pré só publicam a partir do fechamento. Pautas sem o time podem sair com o mercado aberto. A identidade visual é a do site: papel quadriculado, marca-texto amarelo, caneta azul para o previsto.
+O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai **antes** da bola rolar e o resultado **depois**, acerte ou erre. Como no site, o time do modelo não sai com o mercado aberto: os posts pré só publicam a partir do fechamento. Pautas sem o time podem sair com o mercado aberto. A identidade visual é a do site (direção Placar: fundo escuro, cartão com aba, selo de cor por função, número grande); a fonte é `../cartola-hub/docs/design-system.md` e os tokens vêm de `templates/tokens.json`, cópia de `design/tokens.json` do `../cartola` conferida por `ig/tokens.py` no `gerar.py` (`TOKENS_REF` troca o ref do site, padrão `origin/master`).
 
 | Momento | Pauta | Formato | Quando publica | O que mostra |
 | --- | --- | --- | --- | --- |
 | Depois do fechamento | `time-modelo` | carrossel, 4 slides | no fechamento do mercado (ou ao aprovar, se for depois) | capa com a projeção, campinho, banco, Luxo e consenso que ficou de fora |
 | Depois do fechamento | `story-time` | story, 1 imagem 9:16 | 1 min depois do `time-modelo` | projeção, esquema e capitão, chamando para o post |
 | Depois do fechamento | `raio-x` | carrossel, 8 slides | 2 h depois do fechamento (ou ao aprovar, se for depois) | top 5 de projeção por posição, com teto e quem está no time |
-| Depois da rodada | `previsto-real` | carrossel, 4 slides | próximo 12:00 | pontos contra projeção, jogador a jogador, destaques |
+| Depois da rodada | `previsto-real` | carrossel, 5 slides (o time no halteres divide em defesa e técnico, meio e ataque; 4 slides se couber em 7 linhas) | próximo 12:00 | pontos contra projeção, jogador a jogador, destaques |
 | Depois da rodada | `story-resultado` | story, 1 imagem 9:16 | 1 min depois do `previsto-real` | placar previsto × real, média do Cartola e mediana dos especialistas |
-| Depois da rodada | `reel-previsto-real` | reel, uns 22 s | 19:00 do dia do `previsto-real` | o previsto × real em cenas: gancho com o real escondido, revelação, titulares um a um, destaques |
+| Depois da rodada | `reel-previsto-real` | reel, uns 25 s | 19:00 do dia do `previsto-real` | o previsto × real em cenas: gancho com o real escondido, revelação, titulares um a um, destaques |
 | Depois da rodada | `temporada` | carrossel, 3 slides | dia seguinte, 18:00 | acumulado previsto × real das rodadas registradas ao vivo |
 | Entressafra | `apresentacao` | carrossel, 5 slides (`--variante entressafra`) ou reel, 15,5 s (`--variante volta`) | data da grade (10/12 18:00 e 30/03 18:00) | quem somos: os 3 passos, o que o modelo olha, a rodada boa e a ruim (35 e 36 de 2026, lidas do diário) e o que vem até 2027 |
 | Entressafra | `testamos` | carrossel, 5 slides, ou reel, 17 a 20 s, conforme o episódio (`--episodio <id>`) | data da grade do episódio; da reserva, só com `--quando` | uma crença de cartoleiro posta à prova nas temporadas passadas |
@@ -70,12 +70,12 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python gerar.py testamos --episodio xg --quando "2027-04-04 11:00" --pr   # episódio da reserva
 ```
 
-- `gerar.py` lê `../cartola-dados` e `../cartola` (troque com `CARTOLA_DADOS` e `CARTOLA_SITE`) e precisa do Google Chrome (`CHROME`) e do ffmpeg (`FFMPEG`, só para reel).
+- `gerar.py` lê `../cartola-dados` e `../cartola` (troque com `CARTOLA_DADOS` e `CARTOLA_SITE`; `FILA` troca a pasta de saída) e precisa do Google Chrome (`CHROME`) e do ffmpeg (`FFMPEG`, só para reel).
 - Cada post vira `fila/<temporada>-<rodada>-<pauta>/` (na entressafra, `fila/2026-entressafra-<pauta>[-<episódio ou variante>]/`) com `post.json` e, conforme o formato:
   - carrossel: `legenda.txt` e `01.jpg`, `02.jpg`... (1080×1350)
   - story: `01.jpg` (1080×1920), sem legenda, porque a API não aceita legenda em story
   - reel: `legenda.txt`, `video.mp4` (1080×1920, H.264, 30 fps, áudio AAC silencioso) e `capa.jpg`
-- No 9:16, o conteúdo fica entre 240 px do topo e 400 px da base, fora da interface do Instagram (`FAIXA_TOPO` e `FAIXA_BASE` em `ig/config.py`; medida a verificar no aparelho).
+- No 9:16, o conteúdo fica entre y 288 e 1472, dentro das faixas de interface do Instagram de 240 px no topo e 400 px na base mais 48 px de respiro (`FAIXA_TOPO`, `FAIXA_BASE` e `MARGEM_VERTICAL` em `ig/config.py`; medida a verificar no aparelho).
 - Regerar um post não publicado sobrescreve a pasta. Post publicado não é regerado.
 - `publicar.py --simular` mostra o que seria publicado agora.
 - `metricas.py --so-relatorio` regrava o relatório sem chamar a API.
@@ -132,4 +132,4 @@ Os subagentes servem para pauta nova, mudança de legenda ou arte e análise de 
 
 Pauta nova: um arquivo em `ig/pautas/` com `montar(temporada, rodada, opcoes)` e o registro em `ig/pautas/__init__.py`. Pauta sem rodada declara `SEM_RODADA = True`, recebe `rodada` `None` e devolve o próprio `id`. O formato sai do campo `formato` do dict (carrossel por padrão, `story` ou `reel`); o contrato de cada um está no docstring de `ig/pautas/__init__.py`. Reel é uma sequência de cenas estáticas (template, contexto, segundos, fusão); a animação vem de renderizar o mesmo template em passos, como o `revelados` de `halteres.html`.
 
-Guarda de estouro: o `render.slide` mede cada slide no Chrome e falha a geração (`render.Estouro`) quando o conteúdo passa do fio do rodapé (ou fica a menos de `data-folga` px dele; 24 no `barras.html`), passa da lateral ou transborda a própria caixa; a pasta do post é apagada. Pauta com `GUARDA_ESTRITA = False` só recebe o aviso: hoje `time-modelo`, `story-time` e `reel-previsto-real`, com estouros já medidos (`banco.html`, `capa_time.html` do story e `halteres.html` do reel) à espera da revisão de arte.
+Guarda de estouro: o `render.slide` mede cada slide no Chrome e falha a geração (`render.Estouro`) quando o conteúdo passa do fio do rodapé (ou fica a menos de `data-folga` px dele; 24 no `barras.html`), passa da lateral ou transborda a própria caixa; a pasta do post é apagada. Pauta com `GUARDA_ESTRITA = False` só recebe o aviso: hoje `time-modelo` e `story-time`, com estouros já medidos (`banco.html` e `capa_time.html` do story) à espera da revisão de arte.

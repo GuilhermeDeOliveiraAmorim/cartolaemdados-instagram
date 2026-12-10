@@ -23,10 +23,12 @@ def montar(t, n, opcoes):
     d = fonte.diario(t, n)
     if d["estado"] != "aberta" and not opcoes.get("forcar"):
         raise fonte.ErroFonte(f"rodada {n} já está fechada; o time do modelo sai entre o fechamento e o pós")
-    tit = [a for a in d["atletas"] if a["papel"] == "titular"]
-    banco = [a for a in d["atletas"] if a["papel"] != "titular"]
+    # peça pré-rodada: não aplica trocas; capitão e Luxo ficam como escalados (com --forcar numa rodada fechada também)
+    atletas = [{**a, "capitao": bool(a["capitao"]), "cap_vazado": False} for a in d["atletas"]]
+    tit = [a for a in atletas if a["papel"] == "titular"]
+    banco = [a for a in atletas if a["papel"] != "titular"]
     tec = next((a for a in tit if a["posicao"] == "TEC"), None)
-    cap = next(a for a in tit if a["capitao"])
+    cap = next(a for a in d["atletas"] if a["papel"] == "titular" and a["capitao"])  # o capitão escalado, mesmo que tenha saído
     tm = d["time"]
     consenso = d.get("consenso") or []
 
@@ -36,8 +38,8 @@ def montar(t, n, opcoes):
         ("campo.html", ctx(d, time=tm, linhas=_linhas([a for a in tit if a['posicao'] != 'TEC']), tecnico=tec),
          "Campo com os titulares: " + "; ".join(f"{a['posicao']} {a['apelido']} ({a['clube']}), projeção {num(a['proj'])}" for a in tit) + "."),
         ("banco.html", ctx(d, banco=banco, consenso=consenso[:4]),
-         "Banco: " + "; ".join(f"{a['posicao']} {a['apelido']}" for a in banco) + ". "
-         + ("Consenso fora do time: " + "; ".join(f"{c['apelido']} em {c['times']} times" for c in consenso[:4]) + "." if consenso else "")),
+         ("Banco: " + "; ".join(f"{a['posicao']} {a['apelido']}" for a in banco) + ". "
+          + ("Consenso fora do time: " + "; ".join(f"{c['apelido']} em {c['times']} times" for c in consenso[:4]) + "." if consenso else "")).strip()),
         ("cta.html", ctx(d, chapeu="Depois da rodada", titulo="Previsto × real",
                          texto="Depois do jogo a gente volta com o resultado: quanto o time fez contra o que o modelo projetou.",
                          itens=["Projeção é a pontuação média esperada, não garantia.",

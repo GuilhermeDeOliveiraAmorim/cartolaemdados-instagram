@@ -26,14 +26,15 @@ def montar(t, n, opcoes):
     ultima = fechadas[-1]
 
     itens = [{"rotulo": f"R{d['rodada']}", "nome": sinal(d["resultado"]["pontos"] - d["time"]["projecao"], 1),
-              "capitao": False, "prev": d["time"]["projecao"], "real": d["resultado"]["pontos"]} for d in fechadas]
+              "capitao": False, "prev": d["time"]["projecao"], "real": d["resultado"]["pontos"]} for d in fechadas[-7:]]  # no máximo 7 linhas por slide
     x = escala([v for i in itens for v in (i["prev"], i["real"])])
 
     cartoes = [
         {"etiqueta": "Rodadas", "nome": "Registradas ao vivo", "linha": "time publicado antes do fechamento",
          "valor": str(len(fechadas))},
         {"etiqueta": "Média por rodada", "nome": "Pontos reais", "linha": f"projeção média {num(statistics.mean(proj))}",
-         "valor": num(statistics.mean(real), 1), "sub": sinal(statistics.mean(real) - statistics.mean(proj), 1)},
+         "valor": num(statistics.mean(real), 1), "sub": sinal(statistics.mean(real) - statistics.mean(proj), 1),
+         "real": statistics.mean(real), "prev": statistics.mean(proj)},
         {"etiqueta": "Projeção", "nome": "Rodadas acima", "linha": "o time fez mais que o previsto",
          "valor": f"{acima}/{len(fechadas)}"},
     ]
@@ -48,7 +49,7 @@ def montar(t, n, opcoes):
         ("halteres.html", ctx(ultima, chapeu="Rodada a rodada", titulo="Previsto × real", itens=itens, x=x,
                               nota_legenda="total do time · saldo ao lado", rodape_texto="Só rodadas com o time registrado antes do fechamento."),
          "Gráfico por rodada: " + "; ".join(f"rodada {d['rodada']}: previsto {num(p, 1)}, real {num(r, 1)}"
-                                            for d, p, r in zip(fechadas, proj, real)) + "."),
+                                            for d, p, r in zip(fechadas[-7:], proj[-7:], real[-7:])) + "."),
         ("cta.html", ctx(ultima, chapeu="Transparência", titulo="Nenhuma rodada some",
                          texto="Cada escalação fica registrada com data, hora e versão do modelo antes de a bola rolar.",
                          itens=["Diário completo no site.", "Backtest de 2023 a 2026 na página do modelo.",

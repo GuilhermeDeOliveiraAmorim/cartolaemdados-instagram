@@ -3,56 +3,88 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family: "Archivo"; src: url("{{ FONTES }}/Archivo.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
-@font-face { font-family: "Source Serif 4"; src: url("{{ FONTES }}/SourceSerif4.ttf"); font-weight: 200 900; }
-@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Medium.ttf"); font-weight: 500; }
-@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
-@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Bold.ttf"); font-weight: 700; }
-:root {
-  --papel: #F3F5F1; --papel2: #E8ECE5; --grade: rgba(30,58,46,.07);
-  --tinta: #14231C; --tinta2: #3D5248; --tinta3: #5E6F66; --linha: #C9D2CA;
-  --previsto: #2546A8; --gramado: #1F7A3A; --marca: #F2D43A; --marca-fundo: rgba(242,212,58,.55); --erro: #B4332A;
-  --f-titulo: "Archivo", "Arial Narrow", sans-serif; --f-texto: "Source Serif 4", Georgia, serif; --f-dado: "Plex Mono", monospace;
-}
+@font-face { font-family: "Archivo"; src: url("{{ FONTES }}/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "IBM Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "IBM Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "IBM Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; }
+{{ TOKENS_CSS }}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: {{ tela.largura }}px; height: {{ tela.altura }}px; overflow: hidden; }
 body {
-  background-color: var(--papel); color: var(--tinta); font-family: var(--f-texto);
-  background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px);
-  background-size: 24px 24px; background-position: -1px -1px;
-  -webkit-font-smoothing: antialiased;
+  background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-sans); font-weight: 500; font-stretch: 100%;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
 }
-.slide { position: absolute; inset: {{ tela.faixa_topo }}px {{ tela.faixa_direita }}px {{ tela.faixa_base }}px 0; padding: 72px 72px 64px; display: flex; flex-direction: column; }
-.chamada { margin-top: 32px; padding: 22px 28px; border: 2px solid var(--tinta); background: var(--marca); font: 600 30px/1.25 var(--f-dado); color: var(--tinta); }
-.topo { display: flex; justify-content: space-between; align-items: baseline; font: 500 22px/1 var(--f-dado); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta2); padding-bottom: 20px; border-bottom: 2px solid var(--tinta); }
-.topo b { color: var(--tinta); font-weight: 700; }
-.corpo { flex: 1; display: flex; flex-direction: column; padding-top: 48px; min-height: 0; }
-.rodape { display: flex; justify-content: space-between; align-items: baseline; font: 500 22px/1 var(--f-dado); color: var(--tinta3); padding-top: 20px; border-top: 1px solid var(--linha); }
-.rodape .site { color: var(--tinta); font-weight: 600; }
-.chapeu { font: 600 26px/1 var(--f-dado); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta2); margin-bottom: 20px; }
-h1 { font: 800 112px/0.94 var(--f-titulo); font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; }
-h2 { font: 800 76px/0.98 var(--f-titulo); font-stretch: 75%; text-transform: uppercase; letter-spacing: -.005em; }
-.marca { background: linear-gradient(transparent 12%, var(--marca-fundo) 12%, var(--marca-fundo) 92%, transparent 92%); padding: 0 .08em; }
-.previsto { color: var(--previsto); }
-.dado { font-family: var(--f-dado); }
-.lead { font: 400 36px/1.35 var(--f-texto); color: var(--tinta2); max-width: 26ch; }
-.nota { font: italic 400 26px/1.4 var(--f-texto); color: var(--tinta3); }
-.etiqueta { font: 600 20px/1 var(--f-dado); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3); }
-.cap { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--marca); color: var(--tinta); font: 700 22px/1 var(--f-dado); border: 2px solid var(--tinta); }
-.legenda-graf { display: flex; gap: 36px; font: 500 22px/1 var(--f-dado); color: var(--tinta2); align-items: center; }
-.legenda-graf i { display: inline-block; vertical-align: middle; margin-right: 10px; }
-.bola-prev { width: 22px; height: 22px; border-radius: 50%; border: 4px solid var(--previsto); background: var(--papel); }
-.bola-real { width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); }
+.slide { position: absolute; left: 0; top: 0; width: {{ tela.largura }}px; height: {{ tela.altura }}px;  /* tamanho explícito: no --dump-dom a janela do Chrome é ~87 px mais baixa e inset:0 faria a medida divergir da imagem */
+   padding: {{ tela.margem_topo }}px {{ tela.margem_lateral }}px {{ tela.margem_base }}px; display: flex; flex-direction: column; }
+
+/* Moldura fixa (4.11) */
+.topo { display: flex; justify-content: space-between; align-items: baseline; font: 600 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; color: var(--cor-texto-2); }
+.corpo { flex: 1; display: flex; flex-direction: column; padding-top: var(--esp-7); min-height: 0; }
+.rodape { display: flex; justify-content: space-between; align-items: baseline; font: 600 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; color: var(--cor-texto-2); padding-top: 20px; border-top: var(--fio-cartao) solid var(--cor-fio); }
+.chamada { margin-top: var(--esp-5); margin-bottom: var(--esp-5); font: 500 var(--tam-texto)/1.3 var(--fonte-sans); color: var(--cor-texto); }
+
+/* Título em duas vozes (4.9): a segunda é a marca */
+h1 { font: 800 var(--tam-titulo)/.95 var(--fonte-sans); font-stretch: var(--largura-titulo); text-transform: uppercase; }
+h1 > span { display: block; }
+h1.longo { font-size: 72px; }
+h1 .v2 { color: var(--cor-marca); }
+
+/* Texto (4.10) */
+.rotulo { font: 600 var(--tam-rotulo)/1.4 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; color: var(--cor-texto-2); }
+.nota { font: 500 var(--tam-rotulo)/1.4 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cor-texto-2); }
+.apoio { font: 500 var(--tam-texto)/1.3 var(--fonte-sans); color: var(--cor-texto-2); }
+.apoio b { font-weight: 700; color: var(--cor-texto); }
+.nome { font: 700 var(--tam-nome)/1.1 var(--fonte-sans); font-stretch: var(--largura-nome); text-transform: uppercase; }
+.num { font-weight: 800; font-stretch: var(--largura-numero); letter-spacing: var(--tracking-numero); }
+.heroi { font: 800 var(--tam-heroi)/1 var(--fonte-sans); font-stretch: var(--largura-numero); letter-spacing: var(--tracking-numero); white-space: nowrap; }
+.heroi.h6 { font-size: var(--tam-heroi-6); }
+.heroi.previsto { color: var(--cor-previsto); }
+.heroi.acima { color: var(--cor-acima); } .heroi.abaixo { color: var(--cor-abaixo); }
+.previsto { color: var(--cor-previsto); }
+
+/* Cartão com aba (4.1) */
+.cartao { position: relative; background: var(--cor-cartao); border: var(--fio-cartao) solid var(--cor-fio); border-radius: var(--raio-cartao); padding: var(--esp-7) var(--esp-6) var(--esp-6); }
+.cartao.sem-aba { padding-top: var(--esp-6); }
+.cartao.capitao { border-color: var(--cor-marca); }
+.aba { position: absolute; top: -26px; left: 36px; background: var(--cor-marca); color: var(--cor-sobre-marca); padding: 12px 20px; border-radius: var(--raio-aba); font: 700 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.divisoria { border-top: var(--fio-cartao) solid var(--cor-fio); margin-top: var(--esp-5); padding-top: var(--esp-5); }
+
+/* Selo de valor (4.2): contorno é função */
+.selo { display: inline-flex; align-items: center; height: 68px; padding: 0 28px; border: var(--fio-selo) solid var(--cor-fio); border-radius: var(--raio-pilula); background: var(--cor-cartao); font: 800 var(--tam-valor)/1 var(--fonte-sans); font-stretch: var(--largura-numero); color: var(--cor-texto); white-space: nowrap; }
+.selo small { font: 600 26px/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; color: var(--cor-texto-2); margin-right: 16px; }
+.selo.acima { border-color: var(--cor-acima); } .selo.abaixo { border-color: var(--cor-abaixo); } .selo.previsto { border-color: var(--cor-previsto); color: var(--cor-texto); }
+
+/* Pílula de sigla (4.3): cheia é clube; a cor vem de tokens.json (data-clube) */
+.pilula { display: inline-flex; align-items: center; justify-content: center; width: 104px; height: 48px; flex: none; border-radius: var(--raio-pilula); background: var(--cor-fio); color: var(--cor-texto); font: 700 var(--tam-sigla)/1 var(--fonte-mono); letter-spacing: .04em; text-transform: uppercase; }
+
+/* Capitão (4.7) e Reserva de Luxo (4.8) */
+.cap { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--cor-marca); color: var(--cor-sobre-marca); font: 800 24px/1 var(--fonte-sans); letter-spacing: 0; }
+.cap.vazado { background: var(--cor-cartao); border: var(--fio-selo) solid var(--cor-marca); color: var(--cor-texto-2); }
+.cap.grande { position: absolute; top: -24px; right: 36px; width: 48px; height: 48px; font-size: 28px; }
+.luxo { display: inline-block; background: var(--cor-marca); color: var(--cor-sobre-marca); padding: 6px 12px; border-radius: var(--raio-etiqueta); font: 700 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.luxo.fora { background: var(--cor-cartao); border: var(--fio-linha) solid var(--cor-fio); color: var(--cor-texto-2); }
+
+/* Régua: anel é o previsto, disco é o real (4.6) */
+.anel { display: inline-block; flex: none; width: 32px; height: 32px; border-radius: 50%; border: var(--fio-anel) solid var(--cor-previsto); background: var(--cor-cartao); }
+.disco { display: inline-block; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--cor-texto); }
 {% block estilo %}{% endblock %}
 </style>
 </head>
 <body>
 <div class="slide">
-  <header class="topo"><span><b>Cartola em Dados</b></span><span>{% block topo_dir %}{% if topo_dir is defined and topo_dir %}{{ topo_dir }}{% else %}Rodada {{ rodada }} · {{ temporada }}{% endif %}{% endblock %}</span></header>
+  <header class="topo"><span>Cartola em Dados</span><span>{% block topo_dir %}{% if topo_dir is defined and topo_dir %}{{ topo_dir }}{% else %}Rodada {{ rodada }} · {{ temporada }}{% endif %}{% endblock %}</span></header>
   <main class="corpo" data-folga="{% block folga %}0{% endblock %}">{% block corpo %}{% endblock %}</main>
-  {% if chamada %}<div class="chamada">{{ chamada }}</div>{% endif %}
-  <footer class="rodape"><span class="site">{{ DOMINIO }}</span><span>{% block rodape_dir %}{% if pagina %}{{ pagina }}/{{ paginas }}{% if pagina < paginas %} &nbsp;arraste →{% endif %}{% endif %}{% endblock %}</span></footer>
+  {% if chamada %}<div class="chamada">{{ chamada }} →</div>{% endif %}
+  <footer class="rodape"><span>{{ DOMINIO }}</span><span>{% block rodape_dir %}{% if pagina %}{{ pagina }}/{{ paginas }}{% if pagina < paginas %} · arraste →{% endif %}{% endif %}{% endblock %}</span></footer>
 </div>
+<script>
+/* Título em duas vozes: voz que não cabe em 1 linha a 92 px (largura medida) leva o h1 a 72 px (h1.longo). */
+document.fonts.ready.then(() => document.querySelectorAll('h1').forEach(h => {
+  const largura = h.clientWidth;
+  for (const v of h.children) { v.style.display = 'inline-block'; v.style.whiteSpace = 'nowrap';
+    if (v.getBoundingClientRect().width > largura) h.classList.add('longo');
+    v.style.display = ''; v.style.whiteSpace = ''; }
+}));
+</script>
 </body>
 </html>

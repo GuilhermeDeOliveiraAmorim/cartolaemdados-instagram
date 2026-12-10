@@ -3,8 +3,10 @@ import statistics
 
 from .. import config, fonte
 from ..formato import num, sinal
-from .comum import ctx, legenda, numerar, proximo
+from .comum import ctx, legenda, marcar_trocas, numerar, proximo
 
+MAX_LINHAS = 7
+DEFESA = ("GOL", "LAT", "ZAG", "TEC")
 ORDEM = {"GOL": 0, "LAT": 1, "ZAG": 2, "MEI": 3, "ATA": 4, "TEC": 5}
 
 
@@ -41,26 +43,81 @@ def dados(t, n, opcoes):
     if subs is not None:
         comp.append({"texto": "Substituições automáticas do banco", "valor": str(subs)})
 
-    itens = [{"rotulo": a["posicao"], "nome": a["apelido"], "capitao": a["capitao"], "prev": a["proj"], "real": a["pontos"]} for a in tit]
+    marcas = marcar_trocas(d)
+    # capitania herdada: o cartão e a legenda seguem o herdeiro, inclusive o Reserva de Luxo (com a marca LUXO e o 1,5× dele)
+    herdeiro = next((a for a in d["atletas"] if marcas[a["atleta_id"]]["capitao"] and a["atleta_id"] != cap["atleta_id"]), None)
+    troca_cap, cap_luxo = None, False
+    if herdeiro:
+        # PROVISÓRIA: frase da troca de capitão, à espera da revisão do copywriter
+        troca_cap = f"{cap['apelido']} saiu e {herdeiro['apelido']} herdou a capitania"
+        cap_luxo = herdeiro["papel"] == "reserva_de_luxo"
+        cap = herdeiro
+    por_id = {a["atleta_id"]: a for a in d["atletas"]}
+
+    def item(a):
+        m = marcas[a["atleta_id"]]
+        return {"rotulo": a["posicao"], "clube": a["clube"], "nome": a["apelido"], "capitao": m["capitao"], "cap_vazado": m["cap_vazado"],
+                "saiu": m["saiu"], "entrou": m["entrou"], "prev": a["proj"], "real": a["pontos"]}
+
+    # quem entrou fica logo abaixo de quem saiu, na posição dele; mais de 7 linhas divide o time em dois slides
+    itens = []
+    for a in tit:
+        itens.append(item(a))
+        for t in fonte.trocas(d) or []:
+            if t["saiu"] == a["atleta_id"]:
+                itens.append(item(por_id[t["entrou"]]))
+    if len(itens) > MAX_LINHAS:
+        partes = [("defesa e técnico", [i for i in itens if i["rotulo"] in DEFESA]),
+                  ("meio e ataque", [i for i in itens if i["rotulo"] not in DEFESA])]
+        for nome, p in partes:
+            if len(p) > MAX_LINHAS:
+                raise fonte.ErroFonte(f"rodada {n}: {len(p)} linhas em {nome}; o slide comporta {MAX_LINHAS}")
+    else:
+        partes = [(None, itens)]
     x = escala([v for i in itens for v in (i["prev"], i["real"]) if v is not None])
 
     melhor = max(jogaram, key=lambda a: a["pontos"])
     pior = min(jogaram, key=lambda a: a["pontos"])
     cartoes = [
         {"etiqueta": "Melhor do time", "nome": melhor["apelido"], "linha": f"{melhor['posicao']} · {melhor['clube']} x {melhor['adversario']}",
-         "valor": num(melhor["pontos"], 1), "sub": f"proj. {num(melhor['proj'], 1)}", "classe": "pos"},
+         "valor": num(melhor["pontos"], 1), "sub": f"proj. {num(melhor['proj'], 1)}", "classe": "pos",
+         "real": melhor["pontos"], "prev": melhor["proj"]},
         {"etiqueta": "Pior do time", "nome": pior["apelido"], "linha": f"{pior['posicao']} · {pior['clube']} x {pior['adversario']}",
-         "valor": num(pior["pontos"], 1), "sub": f"proj. {num(pior['proj'], 1)}", "classe": "neg" if pior["pontos"] < 0 else ""},
-        {"etiqueta": "Capitão (1,5×)", "nome": cap["apelido"], "linha": f"{cap['clube']} x {cap['adversario']} · fez {num(cap['pontos'], 1)}",
+         "valor": num(pior["pontos"], 1), "sub": f"proj. {num(pior['proj'], 1)}", "classe": "neg" if pior["pontos"] < 0 else "",
+         "real": pior["pontos"], "prev": pior["proj"]},
+        {"etiqueta": "Capitão (1,5×)", "nome": cap["apelido"], "luxo": cap_luxo,
+         "linha": troca_cap or f"{cap['clube']} x {cap['adversario']} · fez {num(cap['pontos'], 1)}",
          "valor": num(cap["pontos"] * 1.5, 1) if cap["pontos"] is not None else "–", "sub": f"proj. {num(cap['proj'] * 1.5, 1)}",
-         "classe": "neg" if (cap["pontos"] or 0) < 0 else ""},
+         "classe": "neg" if (cap["pontos"] or 0) < 0 else "",
+         "real": cap["pontos"] * 1.5 if cap["pontos"] is not None else None, "prev": cap["proj"] * 1.5},
     ]
-    if luxo:
+    if luxo and not cap_luxo:  # o Luxo capitão já aparece no cartão do capitão
         cartoes.append({"etiqueta": "Reserva de Luxo", "nome": luxo["apelido"], "linha": f"{luxo['posicao']} · {luxo['clube']} x {luxo['adversario']}",
-                        "valor": num(luxo["pontos"], 1), "sub": f"proj. {num(luxo['proj'], 1)}"})
+                        "valor": num(luxo["pontos"], 1), "sub": f"proj. {num(luxo['proj'], 1)}",
+                        "real": luxo["pontos"], "prev": luxo["proj"]})
 
     return {"d": d, "real": real, "proj": proj, "saldo": real - proj, "comp": comp, "sp": sp, "itens": itens, "x": x,
-            "cap": cap, "melhor": melhor, "pior": pior, "cartoes": cartoes}
+            "cap": cap, "troca_cap": troca_cap, "cap_luxo": cap_luxo, "partes": partes, "melhor": melhor, "pior": pior, "cartoes": cartoes}
+
+
+def frase_capitao(v):
+    """Capitão na legenda, com a troca quando a capitania mudou (frase PROVISÓRIA, à espera do copywriter)."""
+    cap = v["cap"]
+    com = f"{num(cap['pontos'] * 1.5, 1)} com o 1,5×" if cap["pontos"] is not None else "– com o 1,5×"
+    marca = " (Reserva de Luxo)" if v["cap_luxo"] else ""
+    return f"Capitão {cap['apelido']}{marca}: {num(cap['pontos'], 1)} pontos, {com}." + (f" {v['troca_cap']}." if v["troca_cap"] else "")
+
+
+def slides_halteres(v, d):
+    """Um slide de halteres por parte do time (o time inteiro cabe em um só até 7 linhas)."""
+    saida = []
+    for nome, p in v["partes"]:
+        nota = "pontos sem o 1,5× do capitão" + (f" · {nome}" if nome else "")
+        saida.append(("halteres.html", ctx(d, chapeu="Jogador a jogador", titulo="Onde o modelo acertou e errou", itens=p, x=v["x"],
+                                           nota_legenda=nota, rodape_texto=None),
+                      "Gráfico de previsto contra real por titular" + (f" ({nome})" if nome else "") + ": " + "; ".join(
+                          f"{i['nome']} previsto {num(i['prev'], 1)}, real {num(i['real'], 1) if i['real'] is not None else 'não jogou'}" for i in p) + "."))
+    return saida
 
 
 def montar(t, n, opcoes):
@@ -70,10 +127,7 @@ def montar(t, n, opcoes):
     slides = numerar([
         ("capa_resultado.html", ctx(d, real=real, projecao=proj, saldo=saldo, comparacoes=comp),
          f"Rodada {n}: o time do modelo fez {num(real)} pontos contra {num(proj)} projetados ({sinal(saldo)})."),
-        ("halteres.html", ctx(d, chapeu="Jogador a jogador", titulo="Onde o modelo acertou e errou", itens=itens, x=x,
-                              nota_legenda="pontos sem o 1,5× do capitão", rodape_texto=None),
-         "Gráfico de previsto contra real por titular: " + "; ".join(
-             f"{i['nome']} previsto {num(i['prev'], 1)}, real {num(i['real'], 1) if i['real'] is not None else 'não jogou'}" for i in itens) + "."),
+        *slides_halteres(v, d),
         ("cartoes.html", ctx(d, chapeu="Quem decidiu", titulo="Destaques da rodada", cartoes=cartoes),
          "Destaques: " + "; ".join(f"{c['etiqueta']} {c['nome']} {c['valor']}" for c in cartoes) + "."),
         ("cta.html", ctx(d, chapeu="Toda rodada", titulo="Acerte ou erre, a gente mostra",
@@ -86,7 +140,7 @@ def montar(t, n, opcoes):
     texto = legenda(
         f"Rodada {n}: o time do modelo fez {num(real)} pontos. A projeção era {num(proj)} ({sinal(saldo)}).",
         f"Melhor: {melhor['apelido']} ({num(melhor['pontos'], 1)}). Pior: {pior['apelido']} ({num(pior['pontos'], 1)}). "
-        f"Capitão {cap['apelido']}: {num(cap['pontos'], 1)} pontos, {num(cap['pontos'] * 1.5, 1) if cap['pontos'] is not None else '–'} com o 1,5×.",
+        + frase_capitao(v),
         (f"Entre {len(sp)} times de especialistas que acompanhamos, a mediana foi {num(statistics.median(sp))}." if sp else ""),
         f"Todas as rodadas, previsto × real, em {config.DOMINIO} (link na bio).",
         f"Quanto seu time fez? {config.HASHTAGS}",

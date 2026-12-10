@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 {% block estilo %}
-h1.pergunta { font-size: 104px; line-height: .96; margin-top: 8px; }
-.selo { margin-top: auto; border-top: 2px solid var(--tinta); padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
-.selo strong { font: 700 36px/1.2 var(--f-dado); }
+.corpo { padding-bottom: var(--esp-4); }
+.corpo > .rotulo { margin-bottom: var(--esp-3); }
+.v2.apagada { color: var(--cor-texto); }
+.cartao { margin-top: var(--esp-8); }
+.cartao .texto { font: 800 var(--tam-valor)/1.15 var(--fonte-sans); font-stretch: var(--largura-nome); text-transform: uppercase; }
 {% endblock %}
 {% block corpo %}
 {% set apagada = marca_apagada is defined and marca_apagada %}
-<div class="chapeu">{{ chapeu }}</div>
-<h1 class="pergunta">{{ titulo }}{% if marca %} <span class="{{ '' if apagada else 'marca' }}">{{ marca }}</span>{% endif %}</h1>
-{% if selo %}<div class="selo"><span class="etiqueta">{{ selo.etiqueta }}</span><strong>{{ selo.texto }}</strong></div>{% endif %}
+<div class="rotulo">{{ chapeu }}</div>
+<h1><span>{{ titulo }}</span>{% if marca %}<span class="v2{{ ' apagada' if apagada else '' }}">{{ marca }}</span>{% endif %}</h1>
+{% if selo %}<div class="cartao">
+  <span class="aba">{{ selo.etiqueta }}</span>
+  <div class="texto">{{ selo.texto }}</div>
+</div>{% endif %}
 {% endblock %}

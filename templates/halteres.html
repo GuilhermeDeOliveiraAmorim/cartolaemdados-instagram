@@ -1,44 +1,51 @@
 {% extends "base.html" %}
 {% block estilo %}
-.legenda-graf { margin-top: 24px; }
-.lista { margin-top: 24px; border-top: 2px solid var(--tinta); flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
-.item { max-height: 150px; display: grid; grid-template-columns: 64px 290px 1fr 104px; align-items: center; border-bottom: 1px solid var(--linha); padding: 0; flex: 1; }
-.pos { font: 600 20px/1 var(--f-dado); color: var(--tinta3); letter-spacing: .06em; }
-.nome { font: 800 34px/1 var(--f-titulo); font-stretch: 65%; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; }
-.nome.longo { font-size: 29px; }
-.nome .cap { width: 30px; height: 30px; font-size: 17px; flex: none; }
-.graf { position: relative; height: 100%; }
-.zero { position: absolute; top: 12%; bottom: 12%; width: 2px; background: var(--linha); }
-.haste { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: rgba(20,35,28,.28); border-radius: 2px; }
-.ponto { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; }
-.ponto.prev { border: 4px solid var(--previsto); background: var(--papel); box-shadow: 0 0 0 2px var(--papel); }
-.ponto.real { background: var(--tinta); box-shadow: 0 0 0 2px var(--papel); }
-.valor { text-align: right; font: 700 32px/1 var(--f-dado); }
-.valor small { display: block; font: 500 18px/1 var(--f-dado); color: var(--previsto); margin-top: 6px; }
-.nj { font: italic 400 24px/1 var(--f-texto); color: var(--tinta3); }
+.corpo { padding-bottom: var(--esp-4); }
+.corpo > h1 { margin-bottom: var(--esp-8); }
+.lista { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: var(--esp-2) var(--esp-4); }
+.item { flex: 1; max-height: 104px; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 150px 72px 124px; align-items: center; column-gap: var(--esp-2); border-bottom: var(--fio-linha) solid var(--cor-fio); }
+.item:last-child { border-bottom: 0; }
+.rot { min-width: 104px; font: 600 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); color: var(--cor-texto-2); }
+.item .nome { font-size: var(--tam-texto); display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--esp-2); }
+.item .nome > span:first-child { white-space: nowrap; }
+.item .cap { width: 40px; height: 40px; font-size: 24px; }
+.item.nj .nome { color: var(--cor-texto-2); }
+.regua { position: relative; height: 32px; }
+.eixo { position: absolute; left: 0; right: 0; top: 14px; height: var(--fio-cartao); background: var(--cor-fio); }
+.barra { position: absolute; top: 13px; height: 6px; }
+.barra.acima { background: var(--cor-acima); } .barra.abaixo { background: var(--cor-abaixo); }
+.regua .anel, .regua .disco { position: absolute; top: 0; margin-left: -16px; }
+.anel.grande { width: 44px; height: 44px; margin-left: -22px !important; top: -6px !important; }
+.pv { font: 600 var(--tam-texto)/1 var(--fonte-sans); color: var(--cor-previsto); text-align: right; }
+.item > span:last-child { justify-self: end; }
+.item .selo { height: 56px; padding: 0 var(--esp-3); border-width: var(--fio-selo); }
+.item .nome .entrou { flex: none; font: 600 var(--tam-rotulo)/1 var(--fonte-mono); letter-spacing: var(--tracking-rotulo); color: var(--cor-texto-2); text-transform: uppercase; font-size: 24px; }
+.item .nome .luxo { flex: none; font-size: 24px; }
 {% endblock %}
 {% block corpo %}
+{% from "componentes.html" import duas_vozes, pilula, selo, cap, luxo %}
 {% set rev = revelados if revelados is defined and revelados is not none else itens|length %}
-<div class="chapeu">{{ chapeu }}</div>
-<h2>{{ titulo }}</h2>
-<div class="legenda-graf"><span><i class="bola-prev"></i>previsto</span><span><i class="bola-real"></i>real</span>{% if nota_legenda %}<span>{{ nota_legenda }}</span>{% endif %}</div>
+{{ duas_vozes(titulo, chapeu) }}
+<div class="cartao sem-aba" style="padding: 0; display:flex; flex-direction:column; flex:1; min-height:0">
 <div class="lista">
   {% for a in itens %}
-  {% set mostra = loop.index <= rev %}
-  <div class="item">
-    <span class="pos">{{ a.rotulo }}</span>
-    <span class="nome{% if a.nome|length > 15 %} longo{% endif %}">{{ a.nome }}{% if a.capitao %}<span class="cap">C</span>{% endif %}</span>
-    <div class="graf">
-      <div class="zero" style="left: {{ x(0) }}%"></div>
-      {% if mostra and a.real is not none %}
-      <div class="haste" style="left: {{ [x(a.prev), x(a.real)]|min }}%; width: {{ ((x(a.prev) - x(a.real))|abs)|round(2) }}%"></div>
-      {% endif %}
-      <div class="ponto prev" style="left: {{ x(a.prev) }}%"></div>
-      {% if mostra and a.real is not none %}<div class="ponto real" style="left: {{ x(a.real) }}%"></div>{% endif %}
+  {% set mostra = loop.index <= rev and a.real is not none %}
+  <div class="item{% if a.real is none %} nj{% endif %}">
+    {% if a.get("clube") %}{{ pilula(a.clube) }}{% else %}<span class="rot">{{ a.rotulo }}</span>{% endif %}
+    <span class="nome"><span>{{ a.nome }}</span>{% if a.get('cap_vazado') %}{{ cap(True) }}{% elif a.get('capitao') %}{{ cap() }}{% endif %}{% if a.get('entrou') == 'luxo' %}{{ luxo('Luxo') }}{% elif a.get('entrou') %}<span class="entrou">Entrou</span>{% endif %}</span>
+    <div class="regua">
+      <div class="eixo"></div>
+      {% set igual = mostra and a.real|estado(a.prev, 1) == "neutro" %}
+      {% set perto = mostra and not igual and ((x(a.prev) - x(a.real))|abs) < 24 %}
+      {% if mostra and not igual and not perto %}<div class="barra {{ a.real|estado(a.prev, 1) }}" style="left: {{ [x(a.prev), x(a.real)]|min }}%; width: {{ ((x(a.prev) - x(a.real))|abs)|round(2) }}%"></div>{% endif %}
+      <i class="anel{{ ' grande' if igual else '' }}" style="left: {{ x(a.prev) }}%"></i>
+      {% if mostra %}<i class="disco" style="left: {{ x(a.real) }}%"></i>{% endif %}
     </div>
-    <span class="valor">{% if not mostra %}&nbsp;{% elif a.real is not none %}{{ a.real|num(1) }}{% else %}<span class="nj">não jogou</span>{% endif %}<small>{{ a.prev|num(1) }}</small></span>
+    <span class="pv">{{ a.prev|num(1) }}</span>
+    <span>{% if loop.index > rev %}<span class="selo" style="visibility:hidden">–</span>{% else %}{{ selo(a.real|num(1) if a.real is not none else "–", a.real|estado(a.prev, 1)) }}{% endif %}</span>
   </div>
   {% endfor %}
 </div>
-{% if rodape_texto %}<p class="nota" style="margin-top:20px">{{ rodape_texto }}</p>{% endif %}
+</div>
+<p class="nota" style="margin-top: var(--esp-4)">Anel = previsto · disco = real{% if nota_legenda %} · {{ nota_legenda }}{% endif %}{% if rodape_texto %}<br>{{ rodape_texto }}{% endif %}</p>
 {% endblock %}
