@@ -1,0 +1,127 @@
+# Pauta "fim-do-cartola": texto do copywriter para o dev-pautas transformar em ig/pautas/fim_do_cartola.py.
+# Ficha: ../cartola-hub/docs/pauta-fim-do-cartola.md, seções 1 a 3. Substitui a `apresentacao` (entressafra) de qui 10/12/2026.
+# Mesmas regras de apresentacao.yaml: número com fonte, sem travessão, ausência como "–".
+# Não mostra o time do modelo: pode publicar com o mercado aberto. Sem escudo, foto ou marca da Globo ou do Cartola na arte
+# (o nome por extenso, em texto, pode).
+#
+# Contagem: o diário do site publica 8 rodadas de 2026 (30, 31 e 33 a 38). O texto não cita número de rodadas.
+#
+# Checklist da skill copy-persuasiva:
+#   [x] hook sem som e sem imagem: a capa dá o fato (com a fonte: a Globo) e a consequência (o diário fica)
+#   [x] uma ideia: o Cartola acaba, o diário fica
+#   [x] número no lugar de adjetivo: 2027
+#   [x] voz ativa, "a gente" para o projeto, terceira pessoa para o modelo
+#   [x] sem jargão
+#   [x] um CTA: a pergunta final (o tom proíbe "siga", "acesse"); o site entra como informação
+#   [x] duas primeiras linhas da legenda funcionam antes do "mais"
+#   [x] nada sem prova, nada do que a seção 3 da pauta proíbe: sem data de desligamento, Cartola Pro, substituto,
+#       motivo, futuro do projeto, "última temporada do modelo", "o modelo volta", "fique ligado"
+#   [x] sem travessão
+
+pauta: fim-do-cartola
+topo_dir: "Aviso"
+hashtags: "#CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience"
+
+carrossel:
+  id: fim-do-cartola
+  formato: carrossel
+  grade: "qui 10/12/2026, 18:00 (grade da pauta-fim-do-cartola.md; o aviso no site sai antes)"
+  fixar_no_perfil: false
+  hooks:
+    vencedor: "A Globo anunciou que o Cartola não volta em 2027. O diário fica."
+    reservas:
+      - "O time saía antes do fechamento. O resultado, depois."
+      - "O Cartola acaba. O diário do modelo fica."
+    por_que:
+      - "Vencedor: dá o fato com a fonte (a Globo) e a consequência para quem acompanha, tudo sem imagem; a notícia sai uma vez e o diário é a resposta à pergunta 'e agora?'."
+      - "Reserva 1: troca a notícia pelo número do que foi feito; bom para teste A/B contra a capa de notícia."
+      - "Reserva 2: curta e com o mesmo contraste, mas 'acaba' sozinho é mais seco que o anúncio e vai sem a fonte na capa."
+    descartados:
+      - "O Cartola não volta em 2027."
+      - "Obrigado, Cartola."
+      - "Teve rodada de 101,69 e de 62,23. As duas ficam no ar."
+      - "O que acontece com o que você acompanhou aqui?"
+      - "Mitou, errou, fechou o mercado. Foi um ano."
+      - "Não volta em 2027, segundo a Globo."
+      - "Última rodada do Cartola?"
+  slides:
+    - template: capa_pergunta.html
+      campos:
+        topo_dir: "Aviso"
+        chapeu: "Para quem joga Cartola"
+        titulo: "A Globo anunciou que o Cartola não volta em 2027."
+        marca: "O diário fica."
+        selo: {etiqueta: "Diário de 2026", texto: "Segue no site"}
+      alt: "Capa: a Globo anunciou que o Cartola não volta em 2027. O diário fica."
+    - template: texto.html
+      campos:
+        topo_dir: "Aviso"
+        chapeu: "O que a gente fez em 2026"
+        titulo: "Time antes, resultado depois"
+        texto: "Nas rodadas do diário, o modelo escalou antes do fechamento do mercado. O resultado saiu depois, de todas elas."
+        itens:
+          - "O time saiu antes de o mercado fechar."
+          - "O que o modelo esperava e o que aconteceu saíram depois da rodada."
+          - "Rodada ruim saiu do mesmo tamanho que a boa."
+      alt: "O que a gente fez em 2026: nas rodadas do diário, o modelo escalou antes do fechamento e mostrou o resultado de todas, a ruim do mesmo tamanho que a boa."
+    - template: texto.html
+      campos:
+        topo_dir: "Aviso"
+        chapeu: "Sem enrolação"
+        titulo: "O que a gente ainda não sabe"
+        texto: "Quando tiver resposta, a gente diz aqui."
+        itens:
+          - "Até quando o jogo fica no ar."
+          - "O que vem depois para o Cartola em Dados."
+      alt: "O que a gente ainda não sabe: até quando o jogo fica no ar e o que vem depois para o Cartola em Dados. Quando tiver resposta, a gente diz."
+    - template: cta.html
+      campos:
+        topo_dir: "Aviso"
+        chapeu: "O diário fica"
+        titulo: "O diário segue no site"
+        texto: "Cada rodada do diário, com o time do modelo, o que ele esperava e o que aconteceu."
+        itens: []
+      alt: "O diário fica: as rodadas de 2026 do diário seguem em cartolaemdados.com.br, com o time do modelo, o que ele esperava e o que aconteceu."
+  legenda: |
+    A Globo anunciou que o Cartola não volta em 2027. O diário fica.
+
+    Em 2026, o modelo escalou antes do fechamento do mercado e a gente mostrou o resultado de cada rodada do diário, as boas e as ruins do mesmo tamanho.
+
+    O que acontece depois, a gente ainda não sabe. Quando souber, diz aqui.
+
+    O diário do modelo em 2026 segue em cartolaemdados.com.br (link na bio).
+
+    Qual foi a sua melhor rodada em 2026? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
+  numeros:
+    - {valor: "2027", o_que: "ano em que o Cartola não volta, segundo a Globo", fonte: "anúncio da Globo de 09/12/2026, via ../cartola-hub/docs/pauta-fim-do-cartola.md (fato de partida)"}
+  divergencias:
+    - "O diário do site tem 8 rodadas de 2026, não 38. O texto não cita contagem. A pauta do hub dizia 38 e foi corrigida."
+    - "A pauta (seção 1) diz 'foram 38 rodadas registradas antes do fechamento'; o texto reproduz isso e não afirma 'última temporada do modelo', como manda a seção 3."
+    - "Não há cartões de pontos (rodadas 35 e 36) neste carrossel: a notícia sai uma vez e o diário mostra os números. A regra do erro está dita no slide 2 e vale de fato na série de balanço."
+    - "Tema do chapéu da capa ('Para quem joga Cartola') repete o da apresentacao; o topo_dir 'Aviso' evita 'Quem somos', que fixaria o post como apresentação."
+
+story_chamada:
+  id: story-chamada-fim-do-cartola
+  formato: story
+  grade: "qui 10/12/2026, mesmo dia do carrossel, depois dele"
+  # A caixa de pergunta é adesivo do Instagram, posto à mão no app. O texto abaixo é o que vai na arte.
+  # Só coleta: nenhuma frase promete atender, responder ou publicar o que for pedido.
+  hooks:
+    vencedor: "O que você quer ver do arquivo de 2026?"
+    reservas:
+      - "Qual rodada de 2026 você quer rever?"
+      - "O que você quer ver do arquivo de 2026? Uma resposta por pessoa já ajuda."
+    por_que:
+      - "Vencedor: a pergunta combinada na pauta, em segunda pessoa, sem ordem; funciona sem imagem."
+      - "Reserva 1: mais específica, mas limita a resposta a rodada e deixa de fora clube, posição e jogador."
+      - "Reserva 2: pede esforço e sugere que a contagem importa; descartada."
+  campos:
+    topo_dir: "Aviso"
+    chapeu: "Arquivo de 2026"
+    titulo: "O que você quer ver do arquivo de 2026?"
+    texto: ""
+  adesivo: "Caixa de pergunta, sem texto adicional além do título."
+  alt: "Story: o que você quer ver do arquivo de 2026? Caixa de pergunta."
+  nao_dizer:
+    - "Qualquer frase que prometa atender, 'vamos fazer', 'a mais pedida vira post' ou 'fique de olho'."
+  numeros: []
