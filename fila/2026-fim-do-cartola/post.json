@@ -1,0 +1,27 @@
+{
+  "id": "2026-fim-do-cartola",
+  "pauta": "fim-do-cartola",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg"
+  ],
+  "alt_text": [
+    "Capa: a Globo anunciou que o Cartola não volta em 2027. O diário fica.",
+    "O que a gente fez em 2026: nas rodadas do diário, o modelo escalou antes do fechamento e mostrou o resultado de todas, a ruim do mesmo tamanho que a boa.",
+    "O que a gente ainda não sabe: até quando o jogo fica no ar e o que vem depois para o Cartola em Dados. Quando tiver resposta, a gente diz.",
+    "O diário fica: as rodadas de 2026 do diário seguem em cartolaemdados.com.br, com o time do modelo, o que ele esperava e o que aconteceu."
+  ],
+  "agendado_para": "2026-12-10T18:00:00-03:00",
+  "expira_em": null,
+  "legenda": "A Globo anunciou que o Cartola não volta em 2027. O diário fica.\n\nEm 2026, o modelo escalou antes do fechamento do mercado e a gente mostrou o resultado de cada rodada do diário, as boas e as ruins do mesmo tamanho.\n\nO que acontece depois, a gente ainda não sabe. Quando souber, diz aqui.\n\nO diário do modelo em 2026 segue em cartolaemdados.com.br (link na bio).\n\nQual foi a sua melhor rodada em 2026? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience",
+  "gerado_em": "2026-12-09T22:15:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/fim-do-cartola.yaml"
+  },
+  "depende_de": null
+}

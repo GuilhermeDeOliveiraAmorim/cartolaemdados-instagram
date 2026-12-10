@@ -75,7 +75,7 @@ def gerar_post(nome, t, n, opcoes):
         "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": n, **midia,
         "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
         "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
-        "depende_de": f"{t}-{n:02d}-{spec['depende_de']}" if spec.get("depende_de") else None,
+        "depende_de": spec.get("depende_de_id") or (f"{t}-{n:02d}-{spec['depende_de']}" if spec.get("depende_de") else None),
     })
     if spec["legenda"]:
         (p / "legenda.txt").write_text(spec["legenda"] + "\n", encoding="utf-8")

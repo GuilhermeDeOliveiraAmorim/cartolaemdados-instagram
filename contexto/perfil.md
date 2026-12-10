@@ -21,7 +21,7 @@ Para quem joga Cartola, é o perfil que mostra o time de um modelo estatístico 
 Definido em 2026-11-26 (Fase 2 do `cartola-hub`, `../cartola-hub/docs/fase2-pautas.md`):
 - Métrica principal: seguidores (`metricas/conta.csv`). Apoio: `seguiu` por post e alcance médio por pauta.
 - Meta: 100 seguidores. É o piso a partir do qual a API devolve as métricas de conta que hoje vêm vazias. Aposta declarada, sem histórico que a sustente.
-- Prazo: rodada 1 de 2027 ou 31/03/2027, o que vier primeiro. Revisão em 31/01/2027: se a curva não andar, rever pauta e formato antes da meta.
+- Prazo: 31/03/2027 (o Cartola não volta em 2027, anúncio da Globo de 09/12/2026; a rodada 1 deixou de existir). Revisão em 31/01/2027: se a curva não andar, rever pauta e formato antes da meta.
 - Grade da entressafra: `../cartola-hub/docs/calendario.md`.
 
 ## Histórico

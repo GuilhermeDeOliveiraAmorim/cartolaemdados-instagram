@@ -11,8 +11,8 @@ montar(temporada, rodada, opcoes) devolve um dict com:
 Pauta com SEM_RODADA = True (entressafra) não depende de rodada: recebe rodada None, devolve o próprio
 id e lê o texto de conteudo/<pauta>.yaml.
 """
-from . import (apresentacao, previsto_real, raio_x, reel_previsto_real, story_resultado, story_time, temporada,
-               testamos, time_modelo)
+from . import (apresentacao, fim_do_cartola, previsto_real, raio_x, reel_previsto_real, story_fim_do_cartola,
+               story_resultado, story_time, temporada, testamos, time_modelo)
 
 PAUTAS = {
     "time-modelo": time_modelo,
@@ -24,6 +24,8 @@ PAUTAS = {
     "temporada": temporada,
     "apresentacao": apresentacao,
     "testamos": testamos,
+    "fim-do-cartola": fim_do_cartola,
+    "story-fim-do-cartola": story_fim_do_cartola,
 }
 # O que gerar em cada momento da rodada.
 PRE = ["time-modelo", "story-time", "raio-x"]

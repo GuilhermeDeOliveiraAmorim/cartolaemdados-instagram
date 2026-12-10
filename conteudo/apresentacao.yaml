@@ -22,7 +22,7 @@ hashtags: "#CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience"
 carrossel:
   id: apresentacao
   formato: carrossel
-  grade: "qui 10/12/2026, 18:00 (decisão do usuário, 2026-11-27)"
+  grade: "suspensa (era qui 10/12, que passou para a pauta fim-do-cartola). O texto promete 2027 e diário completo: reescrever antes de reagendar, conforme a fase 2 da pauta-fim-do-cartola.md"
   fixar_no_perfil: true
   hooks:
     vencedor: "Um modelo escala o Cartola. A gente mostra o resultado, acerte ou erre."
