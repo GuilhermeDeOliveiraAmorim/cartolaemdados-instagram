@@ -1,0 +1,118 @@
+# Pauta "arquivo": texto do copywriter para o dev-pautas transformar em ig/pautas/arquivo.py.
+# Ficha: ../cartola-hub/docs/pauta-fim-do-cartola.md, linha de dom 03/01/2027. Fixado no perfil à mão, no lugar da `apresentacao`.
+# Conteúdo conferido em ../cartola/src/app: home (page.tsx), /rodada/[temporada]/[rodada], /temporada, /como-funciona.
+# Não mostra o time do modelo. Sem escudo, foto ou marca da Globo ou do Cartola na arte.
+# O texto não cita contagem de rodadas (o diário tem só parte da temporada), data de desligamento, Pro, reembolso,
+# substituto, motivo nem futuro do projeto.
+#
+# Checklist da skill copy-persuasiva:
+#   [x] hook sem som e sem imagem: a capa diz o que o post entrega (onde está cada coisa)
+#   [x] uma ideia: o mapa do site
+#   [x] número no lugar de adjetivo: nenhum número de dado; o que existe é o nome das páginas
+#   [x] voz ativa, "a gente" para o projeto, terceira pessoa para o modelo
+#   [x] sem jargão (nada de backtest, LightGBM, ensemble)
+#   [x] um CTA: a pergunta final (sem "siga", "acesse")
+#   [x] duas primeiras linhas da legenda funcionam antes do "mais"
+#   [x] nada sem prova: cada slide descreve página que existe no código do site
+#   [x] sem travessão
+#   [x] limites do ESPEC seção 4 respeitados (conferidos na tabela abaixo)
+
+pauta: arquivo
+topo_dir: "Arquivo"
+hashtags: "#CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience"
+
+carrossel:
+  id: arquivo
+  formato: carrossel
+  grade: "dom 03/01/2027, 11:00 (grade da pauta-fim-do-cartola.md)"
+  fixar_no_perfil: true   # à mão, no app; no lugar da `apresentacao`
+  hooks:
+    vencedor: "Onde está cada coisa no site."
+    reservas:
+      - "Por onde começar no diário do modelo."
+    por_que:
+      - "Vencedor: diz o que o post entrega, sem imagem; é um post fixado, quem chega ao perfil quer saber onde clicar."
+      - "Reserva 1: dá o número de páginas (4: home, rodada, temporada, como funciona), mas 'inteiro' promete mais do que o diário tem; descartável por isso."
+      - "Reserva 2: serve a quem chega do zero, mas é menos específica que o vencedor."
+    descartados:
+      - "Tudo o que ficou no ar."
+      - "O arquivo de 2026, página por página."
+      - "Onde achar o time do modelo de cada rodada."
+      - "O mapa do diário."
+      - "Perdeu uma rodada? Está no site."
+      - "O que tem em cada página do diário."
+      - "Guia do diário do modelo."
+  slides:
+    - template: capa_pergunta.html
+      campos:
+        topo_dir: "Arquivo"
+        chapeu: "Arquivo de 2026"
+        titulo: "Onde está cada coisa no site."
+        marca: "Um guia do diário."
+        selo: {etiqueta: "Diário do modelo", texto: "cartolaemdados.com.br"}
+      alt: "Capa: onde está cada coisa no site. Um guia do diário do modelo, em cartolaemdados.com.br."
+    - template: texto.html
+      campos:
+        topo_dir: "Arquivo"
+        chapeu: "Home e rodadas"
+        titulo: "A home e o diário"
+        texto: "Só entram as rodadas em que o modelo escalou ao vivo. Cada uma tem a sua página."
+        itens:
+          - "Antes de o mercado fechar: o time, o esquema e o que o modelo esperava."
+          - "Quem os especialistas que acompanhamos escalaram e o modelo não."
+          - "Depois dos jogos: o que o time fez e o time do meio entre os especialistas."
+      alt: "A home do site mostra a rodada mais recente e a lista do diário. Cada rodada tem página própria com o time antes do fechamento, quem os especialistas escalaram e o modelo não, e o resultado depois dos jogos."
+    - template: texto.html
+      campos:
+        topo_dir: "Arquivo"
+        chapeu: "Rodada a rodada"
+        titulo: "A tabela da temporada"
+        texto: "Em /temporada, o que o modelo esperava e o que o time fez em cada rodada do diário."
+        itens:
+          - "O que ele esperava, o que fez e a diferença, rodada a rodada."
+          - "O time do meio entre os especialistas que acompanhamos."
+          - "O capitão de cada rodada e os pontos dele."
+      alt: "A página temporada tem a tabela rodada a rodada do diário: o que o modelo esperava, o que o time fez, a diferença, o time do meio entre os especialistas e o capitão."
+    - template: texto.html
+      campos:
+        topo_dir: "Arquivo"
+        chapeu: "O modelo e os testes"
+        titulo: "Como funciona"
+        texto: "Como o modelo monta o time e tudo o que a gente testou, inclusive o que não deu certo."
+        itens:
+          - "As regras do jogo que o modelo segue."
+          - "Quanto ele fez quando testamos nas temporadas passadas."
+          - "Cada teste com hipótese, resultado e decisão: aceito ou rejeitado."
+      alt: "A página como funciona explica como o modelo monta o time, as regras do jogo que ele segue, quanto ele fez nas temporadas passadas e cada teste, aceito ou rejeitado."
+    - template: cta.html
+      campos:
+        topo_dir: "Arquivo"
+        chapeu: "Seu palpite"
+        titulo: "Qual rodada você abre primeiro?"
+        texto: "Está tudo em cartolaemdados.com.br (link na bio)."
+        itens: []
+      alt: "Qual rodada você abre primeiro? O diário, a temporada e o como funciona estão em cartolaemdados.com.br, link na bio."
+  legenda: |
+    Onde está cada coisa no diário do modelo, no site.
+
+    Home: a rodada mais recente e a lista do diário. Cada rodada tem página própria, com o time antes de o mercado fechar e o resultado depois. Só entram as rodadas em que o modelo escalou ao vivo.
+
+    Temporada: o que o modelo esperava e o que o time fez, rodada a rodada, com o time do meio entre os especialistas que acompanhamos.
+
+    Como funciona: como o modelo monta o time e tudo o que a gente testou, inclusive o que não deu certo.
+
+    Está tudo em cartolaemdados.com.br (link na bio).
+
+    Qual rodada você abre primeiro? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience
+  numeros: []
+  limites_conferidos:
+    - "capa: titulo + marca = 29 + 1 + 26 = 56 (limite 72); selo.etiqueta 16 (40); selo.texto 22 (38); chapeu 15 (30)"
+    - "slide 2: titulo 17 (24 com lista); texto 82 (110); itens 71, 66 e 77 (120, 3 itens sem nota); chapeu 24 (30)"
+    - "slide 3: titulo 21 (24); texto 84 (110); itens 62, 56 e 42 (120); chapeu 21 (30)"
+    - "slide 4: titulo 13 (24); texto 87 (110); itens 37, 54 e 63 (120); chapeu 24 (30)"
+    - "slide 5: titulo 31 (40); texto 47 (120); chapeu 10 (30)"
+  divergencias:
+    - "O diário do site tem só parte da temporada de 2026; o texto diz 'só entram as rodadas em que o modelo escalou ao vivo' e não cita contagem."
+    - "A pauta chama a pauta de 'rodada a rodada, temporada, como funciona'. No site a rodada é /rodada/2026/N e a lista do diário fica na home; por isso o slide 2 junta home e rodada."
+    - "/temporada mostra a temporada até aqui, com a tabela só das rodadas do diário. O texto do slide 3 diz isso, para ninguém esperar as outras rodadas."
+    - "Decisão do hub: a capa não conta páginas ('Um guia do diário.'); a reserva 'Quatro páginas, o diário inteiro.' foi descartada por prometer 'inteiro'."

@@ -17,6 +17,7 @@ O perfil é a vitrine do diário do modelo (`cartolaemdados.com.br`): o time sai
 | Depois da rodada | `temporada` | carrossel, 3 slides | dia seguinte, 18:00 | acumulado previsto × real das rodadas registradas ao vivo |
 | Entressafra | `apresentacao` | carrossel, 5 slides (`--variante entressafra`) ou reel, 15,5 s (`--variante volta`) | suspensa (a de 10/12 passou para o `fim-do-cartola`; o texto promete 2027 e precisa ser reescrito) | quem somos: os 3 passos, o que o modelo olha, a rodada boa e a ruim (35 e 36 de 2026, lidas do diário) e o que vem até 2027 |
 | Entressafra | `fim-do-cartola` | carrossel, 4 slides, e `story-fim-do-cartola` (caixa de pergunta posta à mão no app, depois do carrossel) | qui 10/12/2026 18:00 (story 1 min depois) | a Globo anunciou que o Cartola não volta em 2027 e o diário fica; sem número, sem time do modelo |
+| Entressafra | `arquivo` | carrossel, 5 slides; fixar no perfil à mão no app (no lugar da `apresentacao`) | dom 03/01/2027 11:00 | onde está cada coisa no diário do site: home e rodadas, temporada e como funciona; sem número, sem time do modelo |
 | Entressafra | `testamos` | carrossel, 5 slides, ou reel, 17 a 20 s, conforme o episódio (`--episodio <id>`) | data da grade do episódio; da reserva, só com `--quando` | uma crença de cartoleiro posta à prova nas temporadas passadas |
 
 Com `--quando`, todas as pautas usam o horário dado; o story sai 1 min depois e o reel 2 min depois (menos nas pautas de entressafra, que usam o horário exato).
@@ -68,6 +69,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python gerar.py apresentacao --pr                      # carrossel (suspenso: reescrever sem 2027)
 .venv/bin/python gerar.py fim-do-cartola --pr                  # carrossel de 10/12
 .venv/bin/python gerar.py story-fim-do-cartola --pr            # story da pergunta
+.venv/bin/python gerar.py arquivo --pr                         # carrossel de 03/01/2027 (fixar no perfil à mão)
 .venv/bin/python gerar.py apresentacao --variante volta --pr     # reel de 30/03
 .venv/bin/python gerar.py testamos --episodio media-simples --pr
 .venv/bin/python gerar.py testamos --episodio xg --quando "2027-04-04 11:00" --pr   # episódio da reserva

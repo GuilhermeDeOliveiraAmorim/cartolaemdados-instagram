@@ -1,0 +1,11 @@
+Onde está cada coisa no diário do modelo, no site.
+
+Home: a rodada mais recente e a lista do diário. Cada rodada tem página própria, com o time antes de o mercado fechar e o resultado depois. Só entram as rodadas em que o modelo escalou ao vivo.
+
+Temporada: o que o modelo esperava e o que o time fez, rodada a rodada, com o time do meio entre os especialistas que acompanhamos.
+
+Como funciona: como o modelo monta o time e tudo o que a gente testou, inclusive o que não deu certo.
+
+Está tudo em cartolaemdados.com.br (link na bio).
+
+Qual rodada você abre primeiro? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience

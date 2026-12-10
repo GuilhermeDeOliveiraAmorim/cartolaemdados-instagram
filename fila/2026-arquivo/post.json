@@ -1,0 +1,29 @@
+{
+  "id": "2026-arquivo",
+  "pauta": "arquivo",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
+  ],
+  "alt_text": [
+    "Capa: onde está cada coisa no site. Um guia do diário do modelo, em cartolaemdados.com.br.",
+    "A home do site mostra a rodada mais recente e a lista do diário. Cada rodada tem página própria com o time antes do fechamento, quem os especialistas escalaram e o modelo não, e o resultado depois dos jogos.",
+    "A página temporada tem a tabela rodada a rodada do diário: o que o modelo esperava, o que o time fez, a diferença, o time do meio entre os especialistas e o capitão.",
+    "A página como funciona explica como o modelo monta o time, as regras do jogo que ele segue, quanto ele fez nas temporadas passadas e cada teste, aceito ou rejeitado.",
+    "Qual rodada você abre primeiro? O diário, a temporada e o como funciona estão em cartolaemdados.com.br, link na bio."
+  ],
+  "agendado_para": "2027-01-03T11:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Onde está cada coisa no diário do modelo, no site.\n\nHome: a rodada mais recente e a lista do diário. Cada rodada tem página própria, com o time antes de o mercado fechar e o resultado depois. Só entram as rodadas em que o modelo escalou ao vivo.\n\nTemporada: o que o modelo esperava e o que o time fez, rodada a rodada, com o time do meio entre os especialistas que acompanhamos.\n\nComo funciona: como o modelo monta o time e tudo o que a gente testou, inclusive o que não deu certo.\n\nEstá tudo em cartolaemdados.com.br (link na bio).\n\nQual rodada você abre primeiro? #CartolaFC #Cartola #Brasileirao #FantasyFootball #DataScience",
+  "gerado_em": "2026-12-09T22:44:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/arquivo.yaml"
+  },
+  "depende_de": null
+}
