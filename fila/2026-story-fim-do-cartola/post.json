@@ -1,0 +1,21 @@
+{
+  "id": "2026-story-fim-do-cartola",
+  "pauta": "story-fim-do-cartola",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "story",
+  "imagens": [
+    "01.jpg"
+  ],
+  "alt_text": [
+    "Story: o que você quer ver do arquivo de 2026? Caixa de pergunta."
+  ],
+  "agendado_para": "2026-12-10T18:01:00-03:00",
+  "expira_em": null,
+  "legenda": "",
+  "gerado_em": "2026-12-09T22:15:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/fim-do-cartola.yaml"
+  },
+  "depende_de": "2026-fim-do-cartola"
+}

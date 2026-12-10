@@ -57,8 +57,8 @@ carrossel:
       campos:
         topo_dir: "Aviso"
         chapeu: "O que a gente fez em 2026"
-        titulo: "Time antes, resultado depois"
-        texto: "Nas rodadas do diário, o modelo escalou antes do fechamento do mercado. O resultado saiu depois, de todas elas."
+        titulo: "Antes do mercado fechar"
+        texto: "Nas rodadas do diário, o modelo escalou antes do fechamento do mercado. O resultado saiu depois, de todas."
         itens:
           - "O time saiu antes de o mercado fechar."
           - "O que o modelo esperava e o que aconteceu saíram depois da rodada."
@@ -68,7 +68,7 @@ carrossel:
       campos:
         topo_dir: "Aviso"
         chapeu: "Sem enrolação"
-        titulo: "O que a gente ainda não sabe"
+        titulo: "O que ainda não sabemos"
         texto: "Quando tiver resposta, a gente diz aqui."
         itens:
           - "Até quando o jogo fica no ar."
