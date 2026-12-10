@@ -69,6 +69,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python gerar.py apresentacao --pr                      # carrossel (suspenso: reescrever sem 2027)
 .venv/bin/python gerar.py fim-do-cartola --pr                  # carrossel de 10/12
 .venv/bin/python gerar.py story-fim-do-cartola --pr            # story da pergunta
+.venv/bin/python gerar.py arquivo --pr                         # carrossel de 03/01/2027 (fixar no perfil à mão)
 .venv/bin/python gerar.py apresentacao --variante volta --pr     # reel de 30/03
 .venv/bin/python gerar.py testamos --episodio media-simples --pr
 .venv/bin/python gerar.py testamos --episodio xg --quando "2027-04-04 11:00" --pr   # episódio da reserva
