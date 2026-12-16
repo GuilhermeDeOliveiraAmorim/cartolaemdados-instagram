@@ -1,6 +1,6 @@
 # Relatório do Instagram
 
-Gerado em 16/12/2026 02:31 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
+Gerado em 16/12/2026 17:43 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
 
 ## Conta
 
@@ -13,7 +13,7 @@ Gerado em 16/12/2026 02:31 (Brasília). Métricas da coleta mais recente de cada
 
 | Post | Formato | Publicado | Alcance | Curtidas | Coment. | Salvos | Compart. | Seguiu | Interação/alcance |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|
-| 2026-entressafra-testamos-media-simples | carrossel | 13/12 dom 13:21 | 2 | 1 | 0 | 0 | 0 | 0 | 50,0% |
+| 2026-entressafra-testamos-media-simples | carrossel | 13/12 dom 13:21 | 3 | 1 | 0 | 0 | 0 | 0 | 33,3% |
 | 2026-story-fim-do-cartola | story | 10/12 qui 23:59 | – | – | – | – | – | – | – |
 | 2026-fim-do-cartola | carrossel | 10/12 qui 23:58 | 5 | 1 | 0 | 0 | 0 | 0 | 20,0% |
 | 2026-38-reel-previsto-real | reel | 05/12 sáb 23:55 | 98 | 1 | 0 | 0 | 0 | – | 1,0% |
@@ -41,7 +41,7 @@ Gerado em 16/12/2026 02:31 (Brasília). Métricas da coleta mais recente de cada
 | story-fim-do-cartola | 1 | – | – | – | – |
 | story-resultado | 2 | – | – | – | – |
 | temporada | 5 | 3 | 0,0% | 0,0% | 0,0 |
-| testamos | 1 | 2 | 0,0% | 0,0% | 0,0 |
+| testamos | 1 | 3 | 0,0% | 0,0% | 0,0 |
 
 ## Reels e stories
 
@@ -50,9 +50,9 @@ Story só tem métrica nas primeiras 24 h; o número é o da última coleta ante
 | Post | Formato | Horas | Views | Tempo médio assistido | Taxa de pulo | Respostas |
 |---|---|--:|--:|--:|--:|--:|
 | 2026-story-fim-do-cartola | story | 2 | – | – | – | – |
-| 2026-38-reel-previsto-real | reel | 243 | 121 | 3,3 s | 77,7% | – |
+| 2026-38-reel-previsto-real | reel | 258 | 121 | 3,3 s | 77,7% | – |
 | 2026-38-story-resultado | story | 22 | – | – | – | – |
-| 2026-37-reel-previsto-real | reel | 306 | 103 | 3,5 s | 73,6% | – |
+| 2026-37-reel-previsto-real | reel | 321 | 103 | 3,5 s | 73,6% | – |
 | 2026-37-story-resultado | story | 17 | – | – | – | – |
 
 ## Para olhar
