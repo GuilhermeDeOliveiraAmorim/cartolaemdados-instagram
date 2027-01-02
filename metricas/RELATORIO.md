@@ -1,10 +1,10 @@
 # Relatório do Instagram
 
-Gerado em 01/01/2027 16:23 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
+Gerado em 02/01/2027 14:50 (Brasília). Métricas da coleta mais recente de cada post. Taxas sobre o alcance.
 
 ## Conta
 
-- Seguidores: **8** em 2026-12-31 (+0 desde 2026-11-12).
+- Seguidores: **8** em 2027-01-01 (+0 desde 2026-11-12).
 - Alcance, últimos 7 dias: 0.
 - Visitas ao perfil, últimos 7 dias: 0.
 - Cliques no link, últimos 7 dias: 0.
@@ -51,7 +51,7 @@ Story só tem métrica nas primeiras 24 h; o número é o da última coleta ante
 | Post | Formato | Horas | Views | Tempo médio assistido | Taxa de pulo | Respostas |
 |---|---|--:|--:|--:|--:|--:|
 | 2026-story-fim-do-cartola | story | 2 | – | – | – | – |
-| 2026-38-reel-previsto-real | reel | 640 | 121 | 3,3 s | 77,7% | – |
+| 2026-38-reel-previsto-real | reel | 663 | 121 | 3,3 s | 77,7% | – |
 | 2026-38-story-resultado | story | 22 | – | – | – | – |
 | 2026-37-reel-previsto-real | reel | 704 | 103 | 3,5 s | 73,6% | – |
 | 2026-37-story-resultado | story | 17 | – | – | – | – |
